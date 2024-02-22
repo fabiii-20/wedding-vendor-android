@@ -1,0 +1,127 @@
+import {
+  View,
+  StatusBar,
+  StyleSheet,
+  Text,
+  Image,
+  TouchableOpacity,
+} from "react-native";
+import { Entypo, Ionicons } from "@expo/vector-icons";
+import { Display, Seperator } from "../../util";
+import { COLORS, FONTS } from "../../constants";
+import { Searchbar } from "react-native-paper";
+import * as Location from "expo-location";
+import { requestLocationcoordinates } from "../../hooks/useLocation";
+import { useDispatch } from "react-redux";
+import { registerUpdateForms } from "../../store/actions/registerActions";
+import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplete";
+
+const LocationPage = ({ navigation }) => {
+  const dispatch = useDispatch();
+
+  const reverseGeocoding = async (location) => {
+    const place = await Location.reverseGeocodeAsync({
+      latitude: location?.coords?.latitude,
+      longitude: location?.coords?.longitude,
+    });
+    dispatch(registerUpdateForms("location", place));
+  };
+  const handleLocationpress = () => {
+    requestLocationcoordinates()
+      .then((coordinates) => reverseGeocoding(coordinates))
+      .catch((e) => alert(e));
+  };
+  return (
+    <View style={Styles.container}>
+      <StatusBar translucent barStyle="dark-content" backgroundColor="white" />
+      <Seperator height={StatusBar.currentHeight} />
+      <Seperator height={Display.setHeight(2)} />
+      <View style={Styles.headerCont}>
+        <TouchableOpacity onPress={() => navigation.goBack()}>
+          <Ionicons name="arrow-back-sharp" size={24} color="black" />
+        </TouchableOpacity>
+        <Text style={Styles.headerTxt}>Select a Location</Text>
+        <View></View>
+      </View>
+      <Seperator height={Display.setHeight(2)} />
+
+      <GooglePlacesAutocomplete
+        placeholder="Search"
+        onPress={(data, details = null) => {
+          // 'details' is provided when fetchDetails = true
+          console.log(data, details);
+        }}
+        fetchDetails
+        query={{
+          key: "AIzaSyA5E_Q38Ywq_gHdL5ikMdSXVVec9VqNTHE",
+          language: "en",
+        }}
+        inbetweenCompo={
+          <TouchableOpacity
+            style={Styles.locationCont}
+            onPress={handleLocationpress}
+          >
+            <Entypo name="location-pin" size={24} color={COLORS.primary} />
+            <Text style={Styles.locationTxt}>Use Your Current Location</Text>
+          </TouchableOpacity>
+        }
+        styles={Styles.autosearchContainer}
+      />
+    </View>
+  );
+};
+
+const Styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "white",
+  },
+  headerCont: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginHorizontal: 15,
+  },
+  headerTxt: {
+    fontFamily: FONTS.Poppins_700Bold,
+    fontSize: 21,
+    textAlign: "center",
+  },
+  searchbar: {},
+  locationCont: {
+    marginHorizontal: 15,
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 5,
+    marginVertical: 5,
+  },
+  locationTxt: {
+    fontFamily: FONTS.Poppins_600SemiBold,
+    fontSize: 16,
+    color: COLORS.primary,
+  },
+  autosearchContainer: {
+    textInputContainer: {
+      marginHorizontal: 15,
+      marginVertical: 10,
+    },
+    textInput: {
+      fontFamily: FONTS.Poppins_400Regular,
+      borderWidth: 1,
+      borderRadius: 5,
+      height: "auto",
+      borderColor: COLORS.border,
+      flex: 1,
+      paddingHorizontal: 15,
+      paddingVertical: 10,
+      fontSize: 16,
+    },
+
+    description: {
+      fontFamily: FONTS.Poppins_400Regular,
+      paddingVertical: 5,
+    },
+  },
+});
+
+export default LocationPage;

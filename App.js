@@ -1,20 +1,29 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from "react-native";
+import Navigator from "./src/navigation";
+import store from "./src/store/store";
+import { Provider } from "react-redux";
+import { ToastProvider } from "react-native-toast-notifications";
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <ToastProvider
+      placement={"bottom" || "top"}
+      duration={5000}
+      animationType={"slide-in" || "zoom-in"}
+      animationDuration={250}
+      style={{ zIndex: 100, width: "100%" }}
+      successColor="#3BB77E"
+      dangerColor="#EE0D0D"
+      warningColor="orange"
+      textStyle={{ fontSize: 14 }}
+      // offset={50}
+      // offsetTop={30}
+      // offsetBottom={40}
+      swipeEnabled={true}
+    >
+      <Provider store={store}>
+        <Navigator></Navigator>
+      </Provider>
+    </ToastProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});

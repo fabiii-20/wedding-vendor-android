@@ -1,0 +1,112 @@
+import { NavigationContainer } from "@react-navigation/native";
+import { createStackNavigator } from "@react-navigation/stack";
+import LoginPage from "../screens/Auth/LoginEmail";
+import {
+  useFonts,
+  Poppins_100Thin,
+  Poppins_100Thin_Italic,
+  Poppins_200ExtraLight,
+  Poppins_200ExtraLight_Italic,
+  Poppins_300Light,
+  Poppins_300Light_Italic,
+  Poppins_400Regular,
+  Poppins_400Regular_Italic,
+  Poppins_500Medium,
+  Poppins_500Medium_Italic,
+  Poppins_600SemiBold,
+  Poppins_600SemiBold_Italic,
+  Poppins_700Bold,
+  Poppins_700Bold_Italic,
+  Poppins_800ExtraBold,
+  Poppins_800ExtraBold_Italic,
+  Poppins_900Black,
+  Poppins_900Black_Italic,
+} from "@expo-google-fonts/poppins";
+import { ActivityIndicator } from "react-native";
+import LoginOTP from "../screens/Auth/LoginOTP";
+import VerifyOTP from "../screens/Auth/VerifyOTP";
+import ResetPasswordpage from "../screens/Auth/ResetPassword";
+import ChangePassword from "../components/Auth/ChangePassword";
+import Register from "../screens/Auth/Register";
+import BusinessType from "../components/Auth/Register/businessType";
+import ListingCreation from "../components/Auth/Register/listingCreation";
+
+import { MaterialIcons, Ionicons, Entypo, Feather } from "@expo/vector-icons";
+import LocationPage from "../screens/Location";
+import ScheduleListing from "../components/Auth/Register/scheduleListing";
+import Bottomtabs from "./Bottom/bottom";
+import { useDispatch, useSelector } from "react-redux";
+import { getTokenFromAsyncStorage } from "../store/auth/authSlice";
+import { useEffect } from "react";
+import ListingsPage from "../screens/Listings";
+
+MaterialIcons.loadFont();
+Ionicons.loadFont();
+Entypo.loadFont();
+Feather.loadFont();
+
+const Stack = createStackNavigator();
+
+function MyTabs() {
+  let [fontsLoaded] = useFonts({
+    Poppins_100Thin,
+    Poppins_100Thin_Italic,
+    Poppins_200ExtraLight,
+    Poppins_200ExtraLight_Italic,
+    Poppins_300Light,
+    Poppins_300Light_Italic,
+    Poppins_400Regular,
+    Poppins_400Regular_Italic,
+    Poppins_500Medium,
+    Poppins_500Medium_Italic,
+    Poppins_600SemiBold,
+    Poppins_600SemiBold_Italic,
+    Poppins_700Bold,
+    Poppins_700Bold_Italic,
+    Poppins_800ExtraBold,
+    Poppins_800ExtraBold_Italic,
+    Poppins_900Black,
+    Poppins_900Black_Italic,
+  });
+
+  const { isLoading, isAuthenticated, token } = useSelector(
+    (state) => state.auth
+  );
+  const dispatch = useDispatch();
+
+  console.log(token);
+
+  useEffect(() => {
+    dispatch(getTokenFromAsyncStorage());
+  }, [dispatch]);
+
+  if (!fontsLoaded) {
+    return <ActivityIndicator size="large" />;
+  }
+
+  return (
+    <NavigationContainer>
+      <Stack.Navigator screenOptions={{ headerShown: false }}>
+        {isAuthenticated ? (
+          <>
+            <Stack.Screen name="Bottommenu" component={Bottomtabs} />
+          </>
+        ) : (
+          <>
+            <Stack.Screen name="LoginwithEmail" component={LoginPage} />
+            <Stack.Screen name="LoginwithOTP" component={LoginOTP} />
+            <Stack.Screen name="VerifyOTP" component={VerifyOTP} />
+            <Stack.Screen name="ResetPassword" component={ResetPasswordpage} />
+            <Stack.Screen name="ChangePassword" component={ChangePassword} />
+            <Stack.Screen name="Register" component={Register} />
+          </>
+        )}
+        <Stack.Screen name="BusinessType" component={BusinessType} />
+        <Stack.Screen name="Listingcreate" component={ListingCreation} />
+        <Stack.Screen name="Location" component={LocationPage} />
+        <Stack.Screen name="ScheduleListing" component={ScheduleListing} />
+      </Stack.Navigator>
+    </NavigationContainer>
+  );
+}
+export default MyTabs;
