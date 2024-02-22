@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.eventplanner.app-mergeDebugResources-47:/values-en-rCA/values-en-rCA.xml",
+            "outputFile": "com.eventplanner.app-mergeDebugResources-51:/values-en-rCA/values-en-rCA.xml",
             "map": [
                 {
                     "source": "C:\\Users\\vidhu\\.gradle\\caches\\transforms-3\\0d9081b1defcfc12625845badd9b93a6\\transformed\\core-1.9.0\\res\\values-en-rCA\\values-en-rCA.xml",

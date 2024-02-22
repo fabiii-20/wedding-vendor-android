@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.eventplanner.app-mergeDebugResources-47:/values-ur/values-ur.xml",
+            "outputFile": "com.eventplanner.app-mergeDebugResources-51:/values-ur/values-ur.xml",
             "map": [
                 {
                     "source": "C:\\Users\\vidhu\\.gradle\\caches\\transforms-3\\0d9081b1defcfc12625845badd9b93a6\\transformed\\core-1.9.0\\res\\values-ur\\values-ur.xml",
@@ -18,6 +18,23 @@
                         "startOffsets": "5736",
                         "endColumns": "100",
                         "endOffsets": "5832"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\vidhu\\.gradle\\caches\\transforms-3\\e73be098fac7349c7cf35216b264da0d\\transformed\\jetified-play-services-basement-18.1.0\\res\\values-ur\\values.xml",
+                    "from": {
+                        "startLines": "4",
+                        "startColumns": "0",
+                        "startOffsets": "195",
+                        "endColumns": "147",
+                        "endOffsets": "342"
+                    },
+                    "to": {
+                        "startLines": "37",
+                        "startColumns": "4",
+                        "startOffsets": "3824",
+                        "endColumns": "151",
+                        "endOffsets": "3971"
                     }
                 },
                 {
@@ -55,7 +72,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\vidhu\\.gradle\\caches\\transforms-3\\7d1b5b6f102300498731ab14d844f513\\transformed\\jetified-play-services-base-18.0.1\\res\\values-ur\\values.xml",
+                    "source": "C:\\Users\\vidhu\\.gradle\\caches\\transforms-3\\2287b39a4f6c30ed570231c25f712319\\transformed\\jetified-play-services-base-18.1.0\\res\\values-ur\\values.xml",
                     "from": {
                         "startLines": "4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20",
                         "startColumns": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
@@ -69,23 +86,6 @@
                         "startOffsets": "2832,2940,3104,3230,3341,3481,3608,3720,3976,4128,4238,4410,4538,4684,4853,4916,4983",
                         "endColumns": "107,163,125,110,139,126,111,103,151,109,171,127,145,168,62,66,87",
                         "endOffsets": "2935,3099,3225,3336,3476,3603,3715,3819,4123,4233,4405,4533,4679,4848,4911,4978,5066"
-                    }
-                },
-                {
-                    "source": "C:\\Users\\vidhu\\.gradle\\caches\\transforms-3\\e2e17468f6ae725a00ee7f7ef2630efc\\transformed\\jetified-play-services-basement-18.0.0\\res\\values-ur\\values.xml",
-                    "from": {
-                        "startLines": "4",
-                        "startColumns": "0",
-                        "startOffsets": "195",
-                        "endColumns": "147",
-                        "endOffsets": "342"
-                    },
-                    "to": {
-                        "startLines": "37",
-                        "startColumns": "4",
-                        "startOffsets": "3824",
-                        "endColumns": "151",
-                        "endOffsets": "3971"
                     }
                 }
             ]

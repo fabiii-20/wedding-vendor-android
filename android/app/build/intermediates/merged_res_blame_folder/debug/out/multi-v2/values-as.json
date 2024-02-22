@@ -1,10 +1,27 @@
 {
     "logs": [
         {
-            "outputFile": "com.eventplanner.app-mergeDebugResources-47:/values-as/values-as.xml",
+            "outputFile": "com.eventplanner.app-mergeDebugResources-51:/values-as/values-as.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\vidhu\\.gradle\\caches\\transforms-3\\7d1b5b6f102300498731ab14d844f513\\transformed\\jetified-play-services-base-18.0.1\\res\\values-as\\values.xml",
+                    "source": "C:\\Users\\vidhu\\.gradle\\caches\\transforms-3\\e73be098fac7349c7cf35216b264da0d\\transformed\\jetified-play-services-basement-18.1.0\\res\\values-as\\values.xml",
+                    "from": {
+                        "startLines": "4",
+                        "startColumns": "0",
+                        "startOffsets": "195",
+                        "endColumns": "121",
+                        "endOffsets": "316"
+                    },
+                    "to": {
+                        "startLines": "37",
+                        "startColumns": "4",
+                        "startOffsets": "3819",
+                        "endColumns": "125",
+                        "endOffsets": "3940"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\vidhu\\.gradle\\caches\\transforms-3\\2287b39a4f6c30ed570231c25f712319\\transformed\\jetified-play-services-base-18.1.0\\res\\values-as\\values.xml",
                     "from": {
                         "startLines": "4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20",
                         "startColumns": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
@@ -52,23 +69,6 @@
                         "startOffsets": "5053",
                         "endColumns": "100",
                         "endOffsets": "5149"
-                    }
-                },
-                {
-                    "source": "C:\\Users\\vidhu\\.gradle\\caches\\transforms-3\\e2e17468f6ae725a00ee7f7ef2630efc\\transformed\\jetified-play-services-basement-18.0.0\\res\\values-as\\values.xml",
-                    "from": {
-                        "startLines": "4",
-                        "startColumns": "0",
-                        "startOffsets": "195",
-                        "endColumns": "121",
-                        "endOffsets": "316"
-                    },
-                    "to": {
-                        "startLines": "37",
-                        "startColumns": "4",
-                        "startOffsets": "3819",
-                        "endColumns": "125",
-                        "endOffsets": "3940"
                     }
                 }
             ]

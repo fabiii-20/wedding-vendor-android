@@ -20,7 +20,13 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "package": "com.eventplanner.app"
+
+      "package": "com.eventplanner.app",
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyA5E_Q38Ywq_gHdL5ikMdSXVVec9VqNTHE"
+        }
+      }
     },
     "web": {
       "favicon": "./assets/favicon.png"

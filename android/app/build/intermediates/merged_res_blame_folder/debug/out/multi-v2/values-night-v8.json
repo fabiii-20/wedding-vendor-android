@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.eventplanner.app-mergeDebugResources-47:/values-night-v8/values-night-v8.xml",
+            "outputFile": "com.eventplanner.app-mergeDebugResources-51:/values-night-v8/values-night-v8.xml",
             "map": [
                 {
                     "source": "D:\\Riolabz project\\eventplanner\\node_modules\\@react-native-community\\datetimepicker\\android\\build\\intermediates\\packaged_res\\debug\\values-night-v8\\values-night-v8.xml",

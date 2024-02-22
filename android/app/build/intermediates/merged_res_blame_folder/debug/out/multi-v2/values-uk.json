@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.eventplanner.app-mergeDebugResources-47:/values-uk/values-uk.xml",
+            "outputFile": "com.eventplanner.app-mergeDebugResources-51:/values-uk/values-uk.xml",
             "map": [
                 {
                     "source": "C:\\Users\\vidhu\\.gradle\\caches\\transforms-3\\a0b6ea719f8a5b245a49ddd9545c67bd\\transformed\\appcompat-1.6.1\\res\\values-uk\\values-uk.xml",
@@ -18,23 +18,6 @@
                         "startOffsets": "105,214,316,424,510,615,733,814,893,984,1077,1172,1266,1366,1459,1554,1649,1740,1831,1930,2036,2142,2240,2347,2454,2559,2729,5055",
                         "endColumns": "108,101,107,85,104,117,80,78,90,92,94,93,99,92,94,94,90,90,98,105,105,97,106,106,104,169,99,81",
                         "endOffsets": "209,311,419,505,610,728,809,888,979,1072,1167,1261,1361,1454,1549,1644,1735,1826,1925,2031,2137,2235,2342,2449,2554,2724,2824,5132"
-                    }
-                },
-                {
-                    "source": "C:\\Users\\vidhu\\.gradle\\caches\\transforms-3\\e2e17468f6ae725a00ee7f7ef2630efc\\transformed\\jetified-play-services-basement-18.0.0\\res\\values-uk\\values.xml",
-                    "from": {
-                        "startLines": "4",
-                        "startColumns": "0",
-                        "startOffsets": "195",
-                        "endColumns": "141",
-                        "endOffsets": "336"
-                    },
-                    "to": {
-                        "startLines": "37",
-                        "startColumns": "4",
-                        "startOffsets": "3840",
-                        "endColumns": "145",
-                        "endOffsets": "3981"
                     }
                 },
                 {
@@ -55,7 +38,24 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\vidhu\\.gradle\\caches\\transforms-3\\7d1b5b6f102300498731ab14d844f513\\transformed\\jetified-play-services-base-18.0.1\\res\\values-uk\\values.xml",
+                    "source": "C:\\Users\\vidhu\\.gradle\\caches\\transforms-3\\e73be098fac7349c7cf35216b264da0d\\transformed\\jetified-play-services-basement-18.1.0\\res\\values-uk\\values.xml",
+                    "from": {
+                        "startLines": "4",
+                        "startColumns": "0",
+                        "startOffsets": "195",
+                        "endColumns": "141",
+                        "endOffsets": "336"
+                    },
+                    "to": {
+                        "startLines": "37",
+                        "startColumns": "4",
+                        "startOffsets": "3840",
+                        "endColumns": "145",
+                        "endOffsets": "3981"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\vidhu\\.gradle\\caches\\transforms-3\\2287b39a4f6c30ed570231c25f712319\\transformed\\jetified-play-services-base-18.1.0\\res\\values-uk\\values.xml",
                     "from": {
                         "startLines": "4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20",
                         "startColumns": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",

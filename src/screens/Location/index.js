@@ -49,7 +49,10 @@ const LocationPage = ({ navigation }) => {
         placeholder="Search"
         onPress={(data, details = null) => {
           // 'details' is provided when fetchDetails = true
-          console.log(data, details);
+
+          navigation.navigate("MapView", {
+            coordinates: details?.geometry?.location,
+          });
         }}
         fetchDetails
         query={{
@@ -65,6 +68,10 @@ const LocationPage = ({ navigation }) => {
             <Text style={Styles.locationTxt}>Use Your Current Location</Text>
           </TouchableOpacity>
         }
+        textInputProps={{
+          InputComp: Searchbar,
+          errorStyle: { color: "red" },
+        }}
         styles={Styles.autosearchContainer}
       />
     </View>
@@ -112,14 +119,19 @@ const Styles = StyleSheet.create({
       height: "auto",
       borderColor: COLORS.border,
       flex: 1,
-      paddingHorizontal: 15,
-      paddingVertical: 10,
+      paddingHorizontal: 5,
+      paddingVertical: 0,
       fontSize: 16,
+    },
+    separator: {
+      height: "auto",
+      borderWidth: 0.4,
+      borderColor: "#c8c7cc",
     },
 
     description: {
       fontFamily: FONTS.Poppins_400Regular,
-      paddingVertical: 5,
+      paddingVertical: 10,
     },
   },
 });

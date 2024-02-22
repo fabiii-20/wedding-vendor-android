@@ -25,6 +25,8 @@ import com.swmansion.gesturehandler.RNGestureHandlerPackage;
 import com.th3rdwave.safeareacontext.SafeAreaContextPackage;
 // react-native-screens
 import com.swmansion.rnscreens.RNScreensPackage;
+// react-native-maps
+import com.rnmaps.maps.MapsPackage;
 
 public class PackageList {
   private Application application;
@@ -76,7 +78,8 @@ public class PackageList {
       new ExpoModulesPackage(),
       new RNGestureHandlerPackage(),
       new SafeAreaContextPackage(),
-      new RNScreensPackage()
+      new RNScreensPackage(),
+      new MapsPackage()
     ));
   }
 }

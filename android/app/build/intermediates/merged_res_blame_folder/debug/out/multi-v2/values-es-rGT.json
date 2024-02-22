@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.eventplanner.app-mergeDebugResources-47:/values-es-rGT/values-es-rGT.xml",
+            "outputFile": "com.eventplanner.app-mergeDebugResources-51:/values-es-rGT/values-es-rGT.xml",
             "map": [
                 {
                     "source": "C:\\Users\\vidhu\\.gradle\\caches\\transforms-3\\a48a213d95cbe39ce9590bfeff0ee82b\\transformed\\jetified-Android-Image-Cropper-4.3.1\\res\\values-es-rGT\\values-es-rGT.xml",

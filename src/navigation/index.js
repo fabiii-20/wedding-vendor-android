@@ -39,6 +39,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { getTokenFromAsyncStorage } from "../store/auth/authSlice";
 import { useEffect } from "react";
 import ListingsPage from "../screens/Listings";
+import Mapview from "../components/Location/mapView";
 
 MaterialIcons.loadFont();
 Ionicons.loadFont();
@@ -105,6 +106,7 @@ function MyTabs() {
         <Stack.Screen name="Listingcreate" component={ListingCreation} />
         <Stack.Screen name="Location" component={LocationPage} />
         <Stack.Screen name="ScheduleListing" component={ScheduleListing} />
+        <Stack.Screen name="MapView" component={Mapview} />
       </Stack.Navigator>
     </NavigationContainer>
   );

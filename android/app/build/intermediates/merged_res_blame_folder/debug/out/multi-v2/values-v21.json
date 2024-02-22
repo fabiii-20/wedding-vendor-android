@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.eventplanner.app-mergeDebugResources-47:/values-v21/values-v21.xml",
+            "outputFile": "com.eventplanner.app-mergeDebugResources-51:/values-v21/values-v21.xml",
             "map": [
                 {
                     "source": "C:\\Users\\vidhu\\.gradle\\caches\\transforms-3\\33515c94ab0dd71e7cd5cdadd943ba7f\\transformed\\media-1.0.0\\res\\values-v21\\values-v21.xml",
