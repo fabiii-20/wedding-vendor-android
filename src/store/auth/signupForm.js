@@ -23,7 +23,7 @@ const initialState = {
   confirmPassword: "",
 
   selectedImages: [],
-  location: [],
+  location: null,
   selectedAddons: [
     {
       price: "",

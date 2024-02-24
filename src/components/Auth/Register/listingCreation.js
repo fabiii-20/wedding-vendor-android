@@ -201,15 +201,7 @@ const ListingCreation = ({ navigation }) => {
           placeholderTextColor="#A1A1A1"
           editable={false}
           selectionColor="black"
-          value={
-            location.length > 0
-              ? location[0]?.name +
-                ", " +
-                location[0]?.city +
-                ", " +
-                location[0]?.country
-              : ""
-          }
+          value={location ? location?.formattedAddress : ""}
           style={styles.placeHolderText}
         />
 

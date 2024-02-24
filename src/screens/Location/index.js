@@ -15,19 +15,31 @@ import { requestLocationcoordinates } from "../../hooks/useLocation";
 import { useDispatch } from "react-redux";
 import { registerUpdateForms } from "../../store/actions/registerActions";
 import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplete";
+import { FetchReverseGeocodeData } from "../../store/location/reverseGeocode";
+import { useState } from "react";
+
+const GOOGLE_MAPS_API_KEY = process.env.EXPO_PUBLIC_API_KEY;
 
 const LocationPage = ({ navigation }) => {
   const dispatch = useDispatch();
 
   const reverseGeocoding = async (location) => {
-    const place = await Location.reverseGeocodeAsync({
-      latitude: location?.coords?.latitude,
-      longitude: location?.coords?.longitude,
+    dispatch(
+      FetchReverseGeocodeData({
+        latitude: location?.coords?.latitude,
+        longitude: location?.coords?.longitude,
+      })
+    );
+    navigation.navigate("MapView", {
+      coordinates: {
+        latitude: location?.coords?.latitude,
+        longitude: location?.coords?.longitude,
+      },
     });
-    dispatch(registerUpdateForms("location", place));
   };
-  const handleLocationpress = () => {
-    requestLocationcoordinates()
+
+  const handleLocationpress = async () => {
+    await requestLocationcoordinates()
       .then((coordinates) => reverseGeocoding(coordinates))
       .catch((e) => alert(e));
   };
@@ -47,16 +59,24 @@ const LocationPage = ({ navigation }) => {
 
       <GooglePlacesAutocomplete
         placeholder="Search"
+        nearbyPlacesAPI="GooglePlacesSearch"
         onPress={(data, details = null) => {
-          // 'details' is provided when fetchDetails = true
-
+          dispatch(
+            FetchReverseGeocodeData({
+              latitude: details?.geometry?.location?.lat,
+              longitude: details?.geometry?.location?.lng,
+            })
+          );
           navigation.navigate("MapView", {
-            coordinates: details?.geometry?.location,
+            coordinates: {
+              latitude: details?.geometry?.location?.lat,
+              longitude: details?.geometry?.location?.lng,
+            },
           });
         }}
         fetchDetails
         query={{
-          key: "AIzaSyA5E_Q38Ywq_gHdL5ikMdSXVVec9VqNTHE",
+          key: GOOGLE_MAPS_API_KEY,
           language: "en",
         }}
         inbetweenCompo={
@@ -70,8 +90,8 @@ const LocationPage = ({ navigation }) => {
         }
         textInputProps={{
           InputComp: Searchbar,
-          errorStyle: { color: "red" },
         }}
+        keepResultsAfterBlur
         styles={Styles.autosearchContainer}
       />
     </View>

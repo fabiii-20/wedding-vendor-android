@@ -15,18 +15,22 @@ import java.util.ArrayList;
 import com.reactnativecommunity.asyncstorage.AsyncStoragePackage;
 // @react-native-community/datetimepicker
 import com.reactcommunity.rndatetimepicker.RNDateTimePickerPackage;
+// @react-native-masked-view/masked-view
+import org.reactnative.maskedview.RNCMaskedViewPackage;
 // @react-native-picker/picker
 import com.reactnativecommunity.picker.RNCPickerPackage;
 // expo
 import expo.modules.ExpoModulesPackage;
 // react-native-gesture-handler
 import com.swmansion.gesturehandler.RNGestureHandlerPackage;
+// react-native-linear-gradient
+import com.BV.LinearGradient.LinearGradientPackage;
+// react-native-maps
+import com.rnmaps.maps.MapsPackage;
 // react-native-safe-area-context
 import com.th3rdwave.safeareacontext.SafeAreaContextPackage;
 // react-native-screens
 import com.swmansion.rnscreens.RNScreensPackage;
-// react-native-maps
-import com.rnmaps.maps.MapsPackage;
 
 public class PackageList {
   private Application application;
@@ -74,12 +78,14 @@ public class PackageList {
       new MainReactPackage(mConfig),
       new AsyncStoragePackage(),
       new RNDateTimePickerPackage(),
+      new RNCMaskedViewPackage(),
       new RNCPickerPackage(),
       new ExpoModulesPackage(),
       new RNGestureHandlerPackage(),
+      new LinearGradientPackage(),
+      new MapsPackage(),
       new SafeAreaContextPackage(),
-      new RNScreensPackage(),
-      new MapsPackage()
+      new RNScreensPackage()
     ));
   }
 }
