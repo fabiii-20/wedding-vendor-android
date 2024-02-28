@@ -11,13 +11,20 @@ import {
   StyleSheet,
   Pressable,
   FlatList,
+  StatusBar,
+  RefreshControl,
 } from "react-native";
 import { COLORS, FONTS, images } from "../../../constants";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { Display, Seperator } from "../../../util";
 import { Checkbox } from "react-native-paper";
 import { useNavigation } from "@react-navigation/native";
+import { Toast, useToast } from "react-native-toast-notifications";
+import { registerUpdateForms } from "../../../store/actions/registerActions";
+import { useDispatch, useSelector } from "react-redux";
+import { Fetchcategorylist } from "../../../store/categories/catergoryListslice";
+import EmptyStateMessage from "../../Common/emptyData";
 
 const items = [
   {
@@ -44,52 +51,94 @@ const BusinessType = ({
     params: { isSkip = false },
   },
 }) => {
-  const [selectedItem, setSelectedItem] = useState();
+  const dispatch = useDispatch();
+  const { categoryName } = useSelector((state) => state.signupForm);
+  const { categoryList_data, categoryList_loading, categoryList_error } =
+    useSelector((state) => state.CategoryList);
+
+  const toast = useToast();
+
+  const [refreshing, setRefreshing] = useState(false);
+
+  useEffect(() => {
+    dispatch(Fetchcategorylist());
+  }, []);
+
+  const onRefresh = async () => {
+    dispatch(Fetchcategorylist()).then(() => setRefreshing(false));
+  };
+
+  const onhandleNextEvent = () => {
+    if (categoryName) {
+      navigation.navigate("Listingcreate");
+    } else {
+      toast.show("Please any one of business type", {
+        type: "danger",
+        placement: "top",
+      });
+    }
+  };
 
   const renderItems = ({ item, index }) => {
     return (
       <TouchableOpacity
         key={index}
         style={
-          item.value === selectedItem?.value
+          item._id === categoryName?._id
             ? styles.selectedContainer
             : styles.searchContainer
         }
-        onPress={() => setSelectedItem(item)}
+        onPress={() => {
+          dispatch(registerUpdateForms("categoryName", item));
+        }}
       >
         <Text
           style={
-            item.value === selectedItem?.value
-              ? styles.labelTxt2
-              : styles.labelTxt
+            item._id === categoryName?._id ? styles.labelTxt2 : styles.labelTxt
           }
         >
-          {item?.label}
+          {item?.name}
         </Text>
       </TouchableOpacity>
     );
   };
 
+  const renderHeader = () => {
+    return (
+      <>
+        <Image
+          source={images.ellipse}
+          style={styles.ellipseImg}
+          resizeMode="stretch"
+        />
+        <Seperator height={Display.setHeight(5)} />
+        <Text style={styles.headingTxt}>Select Your</Text>
+        <Text style={styles.headingTxt2}>Business</Text>
+        <Seperator height={Display.setHeight(2)} />
+      </>
+    );
+  };
+
   return (
     <View style={styles.container}>
-      <Image
-        source={images.ellipse}
-        style={styles.ellipseImg}
-        resizeMode="stretch"
-      />
-      <Seperator height={Display.setHeight(5)} />
-      <Text style={styles.headingTxt}>Select Your</Text>
-      <Text style={styles.headingTxt2}>Business</Text>
-      <Seperator height={Display.setHeight(2)} />
+      <StatusBar translucent backgroundColor="transparent" />
+
       <FlatList
-        data={items}
-        keyExtractor={(item) => item.value}
+        data={categoryList_data}
+        keyExtractor={(item) => item.name}
+        ListHeaderComponent={renderHeader}
         renderItem={renderItems}
+        refreshControl={
+          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+        }
+        ListEmptyComponent={() => {
+          return <EmptyStateMessage onLoading={categoryList_loading} />;
+        }}
       />
       <TouchableOpacity
         style={styles.LoginButtonCont}
         activeOpacity={0.7}
-        onPress={() => navigation.navigate("Listingcreate")}
+        onPress={onhandleNextEvent}
       >
         <Text style={styles.LoginButton}>Next</Text>
       </TouchableOpacity>

@@ -13,6 +13,7 @@ import {
   REGISTER_UPDATE_SCHEDULE,
   REGISTER_UPDATE_TEXTINPUT_SCHEDULE,
   REMOVE_SELECTED_SCHEDULE,
+  REGISTER_CATERGORY_ANSWERS,
 } from "../actions/actiontypes";
 
 const initialState = {
@@ -21,7 +22,7 @@ const initialState = {
   phoneNo: "",
   password: "",
   confirmPassword: "",
-
+  categoryName: "",
   selectedImages: [],
   location: null,
   selectedAddons: [
@@ -46,6 +47,7 @@ const initialState = {
       price: "",
     },
   ],
+  categoryQuestions: [],
 };
 
 const signUpreducer = (state = initialState, action) => {
@@ -167,6 +169,46 @@ const signUpreducer = (state = initialState, action) => {
           (_, index) => index !== action.payload.index
         ),
       };
+    //
+    case REGISTER_CATERGORY_ANSWERS:
+      const { question, answer, type } = action.payload;
+
+      const existingQuestionIndex = state.categoryQuestions.findIndex(
+        (item) => item.question === question
+      );
+
+      if (existingQuestionIndex !== -1) {
+        // If the question exists, update the answer
+        return {
+          ...state,
+          categoryQuestions: state.categoryQuestions.map((item, index) => {
+            if (index === existingQuestionIndex) {
+              return {
+                ...item,
+                answer:
+                  type === "checkbox"
+                    ? item.answer.includes(answer)
+                      ? item.answer.filter((value) => value !== answer)
+                      : [...item.answer, answer]
+                    : answer,
+              };
+            }
+            return item;
+          }),
+        };
+      } else {
+        // If the question doesn't exist, add a new entry
+        return {
+          ...state,
+          categoryQuestions: [
+            ...state.categoryQuestions,
+            {
+              question: question,
+              answer: type === "checkbox" ? [answer] : answer,
+            },
+          ],
+        };
+      }
 
     default:
       return state;

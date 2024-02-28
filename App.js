@@ -3,6 +3,7 @@ import Navigator from "./src/navigation";
 import store from "./src/store/store";
 import { Provider } from "react-redux";
 import { ToastProvider } from "react-native-toast-notifications";
+import { FONTS } from "./src/constants";
 
 export default function App() {
   return (
@@ -15,9 +16,9 @@ export default function App() {
       successColor="#3BB77E"
       dangerColor="#EE0D0D"
       warningColor="orange"
-      textStyle={{ fontSize: 14 }}
+      textStyle={{ fontSize: 14, fontFamily: FONTS.Poppins_500Medium }}
       // offset={50}
-      // offsetTop={30}
+      offsetTop={30}
       // offsetBottom={40}
       swipeEnabled={true}
     >

@@ -13,11 +13,10 @@ import {
   FlatList,
 } from "react-native";
 import { COLORS, FONTS, images } from "../../../constants";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { Display, Seperator } from "../../../util";
-import { Checkbox } from "react-native-paper";
-import { useNavigation } from "@react-navigation/native";
+import { Checkbox, RadioButton } from "react-native-paper";
 import { Dropdown } from "react-native-element-dropdown";
 import {
   Feather,
@@ -30,6 +29,7 @@ import { requestImagepick } from "../../../hooks/useImagePicker";
 import {
   registerRemoveImages,
   registerUpdateAddons,
+  registerUpdateForms,
   registerUpdateImages,
   registerUpdateTextinputs,
   registerUpdatelinksinputs,
@@ -38,37 +38,38 @@ import {
   removeSelectedAddons,
   removeSelectedLinks,
   removeSelectedamenities,
+  setCategoryAnswers,
 } from "../../../store/actions/registerActions";
 import { useDispatch, useSelector } from "react-redux";
-
-const items = [
-  {
-    label: "Venue Owner",
-    value: "Venue Owner",
-  },
-  {
-    label: "Photographer",
-    value: "Photographer",
-  },
-  {
-    label: "Decorator",
-    value: "Decorator",
-  },
-  {
-    label: "Makeup Artist",
-    value: "Makeup Artist",
-  },
-];
+import { FetchcategoryQuestions } from "../../../store/categories/categoryQuestionslice";
 
 const ListingCreation = ({ navigation }) => {
   const [selectedItem, setSelectedItem] = useState();
   const [selectedAmenity, setSelectedAmenity] = useState("");
   const dispatch = useDispatch();
 
-  const { location, selectedImages, selectedAddons, links, amenities } =
-    useSelector((state) => state.signupForm);
+  const {
+    location,
+    selectedImages,
+    selectedAddons,
+    links,
+    amenities,
+    categoryName,
+    categoryQuestions,
+  } = useSelector((state) => state.signupForm);
 
-  console.log(amenities);
+  console.log(categoryQuestions);
+
+  const { categoryList_data } = useSelector((state) => state.CategoryList);
+  const {
+    categoryQuestions_data,
+    categoryQuestions_loading,
+    categoryQuestions_error,
+  } = useSelector((state) => state.CategoryQuestions);
+
+  useEffect(() => {
+    dispatch(FetchcategoryQuestions({ categoryId: categoryName?._id }));
+  }, [categoryName]);
 
   const handleLocationpress = () => {
     navigation.navigate("Location");
@@ -111,6 +112,10 @@ const ListingCreation = ({ navigation }) => {
     dispatch(registerupdateamenities(selectedAmenity));
   };
 
+  const handleAnswerChange = (question, answer, type) => {
+    dispatch(setCategoryAnswers(question, answer, type));
+  };
+
   const renderItems = ({ item, index }) => {
     return (
       <View style={styles.uploadBox}>
@@ -143,6 +148,84 @@ const ListingCreation = ({ navigation }) => {
     </TouchableOpacity>
   );
 
+  const renderAttribute = ({ item }) => {
+    switch (item.type) {
+      case "input":
+        return (
+          <View style={styles.ctgItemcont}>
+            <Text style={[styles.categoryTxt, { marginBottom: 10 }]}>
+              {item.name}
+            </Text>
+            <View style={[styles.catergoryInputCont]}>
+              <TextInput
+                style={[styles.placeHolderText]}
+                placeholder="Type here"
+                onChangeText={(answer) =>
+                  handleAnswerChange(item.name, answer, "input")
+                }
+              />
+            </View>
+          </View>
+        );
+      case "checkbox":
+        return (
+          <View style={styles.ctgItemcont}>
+            <Text style={styles.categoryTxt}>{item.name}</Text>
+
+            <FlatList
+              data={item.options}
+              renderItem={({ item: option }) => {
+                const isChecked = categoryQuestions.some((item) =>
+                  item.answer.includes(option)
+                );
+
+                return (
+                  <Checkbox.Item
+                    label={option}
+                    labelStyle={styles.categoryButtonTxt}
+                    status={isChecked ? "checked" : "unchecked"}
+                    onPress={() =>
+                      handleAnswerChange(item.name, option, "checkbox")
+                    }
+                  />
+                );
+              }}
+              keyExtractor={(option) => option}
+            />
+          </View>
+        );
+      case "select":
+        return (
+          <View style={styles.ctgItemcont}>
+            <Text style={styles.categoryTxt}>{item.name}</Text>
+            <FlatList
+              data={item.options}
+              renderItem={({ item: option }) => {
+                const isChecked = categoryQuestions.some(
+                  (item) => item.answer === option
+                );
+
+                return (
+                  <RadioButton.Item
+                    label={option}
+                    value={option}
+                    labelStyle={styles.categoryButtonTxt}
+                    status={isChecked ? "checked" : "unchecked"}
+                    onPress={() =>
+                      handleAnswerChange(item.name, option, "select")
+                    }
+                  />
+                );
+              }}
+              keyExtractor={(option) => option}
+            />
+          </View>
+        );
+      default:
+        return null;
+    }
+  };
+
   return (
     <ScrollView style={styles.container}>
       <Image
@@ -161,16 +244,16 @@ const ListingCreation = ({ navigation }) => {
         selectedTextStyle={styles.selectedTextStyle}
         inputSearchStyle={styles.inputSearchStyle}
         iconStyle={styles.iconStyle}
-        data={items}
+        data={categoryList_data}
         search
         maxHeight={300}
-        labelField="label"
-        valueField="value"
+        labelField="name"
+        valueField="_id"
         placeholder={"Select item"}
         searchPlaceholder="Search..."
-        value={selectedItem}
+        value={categoryName}
         onChange={(item) => {
-          setSelectedItem(item?.value);
+          dispatch(registerUpdateForms("categoryName", item));
         }}
       />
       <Text style={styles.labelTxt}>Name</Text>
@@ -371,7 +454,7 @@ const ListingCreation = ({ navigation }) => {
 
       <View style={styles.divider} />
 
-      <View style={{ gap: 15 }}>
+      {/* <View style={{ gap: 15 }}>
         <View style={[styles.searchContainer]}>
           <TextInput style={[styles.placeHolderText]} placeholder="Capacity" />
         </View>
@@ -385,7 +468,15 @@ const ListingCreation = ({ navigation }) => {
         <View style={[styles.searchContainer]}>
           <TextInput style={[styles.placeHolderText]} placeholder="AC" />
         </View>
-      </View>
+      </View> */}
+
+      <FlatList
+        scrollEnabled={false}
+        data={categoryQuestions_data}
+        renderItem={renderAttribute}
+        keyExtractor={(item) => item._id}
+      />
+
       <Seperator height={Display.setHeight(3)} />
 
       <TouchableOpacity
@@ -589,6 +680,32 @@ const styles = StyleSheet.create({
     fontSize: 17,
     color: "white",
     textAlign: "center",
+  },
+
+  ctgItemcont: {
+    marginHorizontal: 20,
+    marginVertical: 5,
+  },
+  categoryTxt: {
+    fontSize: 17,
+    fontFamily: FONTS.Poppins_500Medium,
+  },
+
+  categoryButtonTxt: {
+    fontSize: 14,
+    fontFamily: FONTS.Poppins_400Regular,
+  },
+  catergoryInputCont: {
+    flexDirection: "row",
+    alignItems: "center",
+    borderWidth: 1,
+    marginTop: 3,
+    borderColor: "#A1A1A1",
+    paddingVertical: 10,
+    marginVertical: 15,
+    borderRadius: 5,
+    alignItems: "center",
+    backgroundColor: "white",
   },
 });
 

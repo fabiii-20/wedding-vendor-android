@@ -45,7 +45,7 @@ axiosInstance.interceptors.response.use(
     if (error.message.includes("Network Error")) {
       const msg = "Network Error";
       if (!showToast) {
-        // Toast.show("Network Error! Please Turn On Network Connection");
+        Toast.show("Network Error! Please Turn On Network Connection");
         showToast = true;
       }
       return Promise.reject(msg);

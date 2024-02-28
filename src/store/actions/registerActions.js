@@ -12,6 +12,7 @@ import {
   REGISTER_UPDATE_SCHEDULE,
   REGISTER_UPDATE_TEXTINPUT_SCHEDULE,
   REMOVE_SELECTED_SCHEDULE,
+  REGISTER_CATERGORY_ANSWERS,
 } from "./actiontypes";
 
 export const registerUpdateForms = (key, value) => {
@@ -113,3 +114,9 @@ export const removeScheduleListing = (index) => {
     payload: { index },
   };
 };
+
+//for catergoryn
+export const setCategoryAnswers = (question, answer, type) => ({
+  type: REGISTER_CATERGORY_ANSWERS,
+  payload: { question, answer, type },
+});
