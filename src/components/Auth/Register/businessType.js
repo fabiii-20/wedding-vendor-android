@@ -21,7 +21,10 @@ import { Display, Seperator } from "../../../util";
 import { Checkbox } from "react-native-paper";
 import { useNavigation } from "@react-navigation/native";
 import { Toast, useToast } from "react-native-toast-notifications";
-import { registerUpdateForms } from "../../../store/actions/registerActions";
+import {
+  clearCategoryQuestions,
+  registerUpdateForms,
+} from "../../../store/actions/registerActions";
 import { useDispatch, useSelector } from "react-redux";
 import { Fetchcategorylist } from "../../../store/categories/catergoryListslice";
 import EmptyStateMessage from "../../Common/emptyData";
@@ -90,6 +93,7 @@ const BusinessType = ({
         }
         onPress={() => {
           dispatch(registerUpdateForms("categoryName", item));
+          dispatch(clearCategoryQuestions());
         }}
       >
         <Text

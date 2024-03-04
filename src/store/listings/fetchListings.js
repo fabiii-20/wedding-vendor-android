@@ -24,7 +24,7 @@ export const listingApiSlice = createSlice({
   extraReducers: (builder) => {
     builder
       .addCase(FetchListingData.fulfilled, (state, action) => {
-        state.Listings_data = action.payload.result;
+        state.Listings_data = action.payload.data;
         state.Listing_loading = false;
         state.Listing_error = null;
       })

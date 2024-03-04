@@ -11,6 +11,7 @@ import {
   StyleSheet,
   Pressable,
   FlatList,
+  Keyboard,
 } from "react-native";
 import { COLORS, FONTS, images } from "../../../constants";
 import { useEffect, useState } from "react";
@@ -27,6 +28,7 @@ import {
 import * as Location from "expo-location";
 import { requestImagepick } from "../../../hooks/useImagePicker";
 import {
+  clearCategoryQuestions,
   registerRemoveImages,
   registerUpdateAddons,
   registerUpdateForms,
@@ -42,11 +44,15 @@ import {
 } from "../../../store/actions/registerActions";
 import { useDispatch, useSelector } from "react-redux";
 import { FetchcategoryQuestions } from "../../../store/categories/categoryQuestionslice";
+import { useToast } from "react-native-toast-notifications";
+import { notEmptyIsValid } from "../../../validators/authValidators";
+import { uploadAllImages } from "../../../store/auth/auth_uploadImg";
 
 const ListingCreation = ({ navigation }) => {
   const [selectedItem, setSelectedItem] = useState();
   const [selectedAmenity, setSelectedAmenity] = useState("");
   const dispatch = useDispatch();
+  const toast = useToast();
 
   const {
     location,
@@ -56,9 +62,11 @@ const ListingCreation = ({ navigation }) => {
     amenities,
     categoryName,
     categoryQuestions,
+    venueName,
+    description,
+    price,
+    advanceAmount,
   } = useSelector((state) => state.signupForm);
-
-  console.log(categoryQuestions);
 
   const { categoryList_data } = useSelector((state) => state.CategoryList);
   const {
@@ -66,6 +74,9 @@ const ListingCreation = ({ navigation }) => {
     categoryQuestions_loading,
     categoryQuestions_error,
   } = useSelector((state) => state.CategoryQuestions);
+  const { fileImage, fileLoading, fileError } = useSelector(
+    (state) => state.fileManager
+  );
 
   useEffect(() => {
     dispatch(FetchcategoryQuestions({ categoryId: categoryName?._id }));
@@ -85,6 +96,10 @@ const ListingCreation = ({ navigation }) => {
     dispatch(registerUpdateTextinputs(index, key, value));
   };
 
+  const handleInputFormChange = (key, value) => {
+    dispatch(registerUpdateForms(key, value));
+  };
+
   const handleRegisterUpdateAddons = () => {
     const newAddon = {
       price: "",
@@ -101,19 +116,97 @@ const ListingCreation = ({ navigation }) => {
   const handleRegisterLinksAdd = () => {
     const newAddon = {
       title: "",
-      links: "",
+      link: "",
       focused: false,
     };
     dispatch(registerupdateSelectedLinks(newAddon));
   };
 
   const handleRegisteramenities = () => {
-    setSelectedAmenity("");
-    dispatch(registerupdateamenities(selectedAmenity));
+    if (selectedAmenity !== "") {
+      setSelectedAmenity("");
+      dispatch(registerupdateamenities(selectedAmenity));
+    } else {
+      showToast("Please enter input on amenity");
+    }
   };
 
   const handleAnswerChange = (question, answer, type) => {
     dispatch(setCategoryAnswers(question, answer, type));
+  };
+
+  const canNavigate = () => {
+    return (
+      categoryQuestions.length > 0 &&
+      categoryQuestions.every((item) => item.answer && item.answer.length > 0)
+    );
+  };
+
+  const isImageUploaded = () => {
+    return selectedImages.length > 0;
+  };
+
+  const isLocationSelected = () => {
+    return location !== null;
+  };
+
+  const showToast = (msg) => {
+    toast.show(msg, {
+      type: "danger",
+      placement: "top",
+    });
+  };
+
+  const handleNavigate = () => {
+    let nextstep = true;
+
+    Keyboard.dismiss();
+
+    switch (true) {
+      case !notEmptyIsValid(venueName, description, price, advanceAmount):
+        showToast("Please fill the form");
+        nextstep = false;
+        break;
+
+      case !isImageUploaded():
+        showToast("Please upload images");
+        nextstep = false;
+        break;
+
+      case !isLocationSelected():
+        showToast("Please select your loaction");
+        nextstep = false;
+        break;
+
+      case !canNavigate():
+        showToast("Please fill Category Questions");
+        nextstep = false;
+        break;
+
+      default:
+        if (nextstep) {
+          handleOnsubmit();
+        }
+    }
+  };
+
+  const handleOnsubmit = async () => {
+    try {
+      await dispatch(
+        uploadAllImages({
+          documentFiles: selectedImages,
+        })
+      ).unwrap();
+
+      navigation.navigate("ScheduleListing");
+    } catch (rejectedValueOrSerializedError) {
+      console.log(rejectedValueOrSerializedError);
+      showToast(
+        typeof rejectedValueOrSerializedError === "string"
+          ? rejectedValueOrSerializedError
+          : "Image upload error! try again"
+      );
+    }
   };
 
   const renderItems = ({ item, index }) => {
@@ -201,8 +294,8 @@ const ListingCreation = ({ navigation }) => {
             <FlatList
               data={item.options}
               renderItem={({ item: option }) => {
-                const isChecked = categoryQuestions.some(
-                  (item) => item.answer === option
+                const isChecked = categoryQuestions.some((item) =>
+                  item.answer.includes(option)
                 );
 
                 return (
@@ -254,6 +347,7 @@ const ListingCreation = ({ navigation }) => {
         value={categoryName}
         onChange={(item) => {
           dispatch(registerUpdateForms("categoryName", item));
+          dispatch(clearCategoryQuestions());
         }}
       />
       <Text style={styles.labelTxt}>Name</Text>
@@ -263,6 +357,7 @@ const ListingCreation = ({ navigation }) => {
           placeholderTextColor="#A1A1A1"
           selectionColor="black"
           style={styles.placeHolderText}
+          onChangeText={(text) => handleInputFormChange("venueName", text)}
         />
       </View>
       <Text style={styles.labelTxt}>Description</Text>
@@ -272,6 +367,7 @@ const ListingCreation = ({ navigation }) => {
           placeholderTextColor="#A1A1A1"
           selectionColor="black"
           style={styles.placeHolderText}
+          onChangeText={(text) => handleInputFormChange("description", text)}
         />
       </View>
       <Text style={styles.labelTxt}>Location</Text>
@@ -302,6 +398,8 @@ const ListingCreation = ({ navigation }) => {
           placeholderTextColor="#A1A1A1"
           selectionColor="black"
           style={styles.placeHolderText}
+          keyboardType="number-pad"
+          onChangeText={(text) => handleInputFormChange("price", text)}
         />
       </View>
       <Text style={styles.labelTxt}>Advance Amount</Text>
@@ -311,6 +409,8 @@ const ListingCreation = ({ navigation }) => {
           placeholderTextColor="#A1A1A1"
           selectionColor="black"
           style={styles.placeHolderText}
+          keyboardType="number-pad"
+          onChangeText={(text) => handleInputFormChange("advanceAmount", text)}
         />
       </View>
       <Text style={styles.labelTxt}>Upload Files</Text>
@@ -404,6 +504,7 @@ const ListingCreation = ({ navigation }) => {
                 handleLinksInputChange(index, "link", text)
               }
               placeholder="Type Your Link"
+              keyboardType="url"
             />
           </View>
         </View>
@@ -422,7 +523,7 @@ const ListingCreation = ({ navigation }) => {
 
       {amenities.map((item, index) => (
         <View style={styles.amenitiesCont} key={index}>
-          <View style={{ flex: 1 }}>
+          <View>
             <Text style={styles.amenitiesTxt}>{item}</Text>
           </View>
           <Pressable
@@ -454,22 +555,6 @@ const ListingCreation = ({ navigation }) => {
 
       <View style={styles.divider} />
 
-      {/* <View style={{ gap: 15 }}>
-        <View style={[styles.searchContainer]}>
-          <TextInput style={[styles.placeHolderText]} placeholder="Capacity" />
-        </View>
-        <View style={[styles.searchContainer]}>
-          <TextInput
-            style={[styles.placeHolderText]}
-            placeholder="Parking Capacity"
-          />
-        </View>
-
-        <View style={[styles.searchContainer]}>
-          <TextInput style={[styles.placeHolderText]} placeholder="AC" />
-        </View>
-      </View> */}
-
       <FlatList
         scrollEnabled={false}
         data={categoryQuestions_data}
@@ -482,9 +567,11 @@ const ListingCreation = ({ navigation }) => {
       <TouchableOpacity
         style={styles.LoginButtonCont}
         activeOpacity={0.7}
-        onPress={() => navigation.navigate("ScheduleListing")}
+        onPress={handleNavigate}
+        disabled={fileLoading}
       >
         <Text style={styles.LoginButton}>Next</Text>
+        {fileLoading && <ActivityIndicator size="small" color="white" />}
       </TouchableOpacity>
 
       <Seperator height={Display.setHeight(1)} />
@@ -641,7 +728,6 @@ const styles = StyleSheet.create({
   },
   amenitiesCont: {
     flexDirection: "row",
-    flexWrap: "wrap",
     marginHorizontal: 15,
     marginVertical: 5,
     paddingVertical: 10,

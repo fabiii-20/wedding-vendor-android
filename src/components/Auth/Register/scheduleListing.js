@@ -17,71 +17,220 @@ import { useRef, useState } from "react";
 
 import { Display, Seperator } from "../../../util";
 import { useDispatch, useSelector } from "react-redux";
-import { Feather } from "@expo/vector-icons";
+import { Feather, Ionicons } from "@expo/vector-icons";
 import {
+  addDay,
+  addDayWithIntervals,
   registerupdateScheduleListing,
   registerupdateScheduleListinginputs,
+  removeAllDayandIntervals,
+  removeDayWithIntervals,
   removeScheduleListing,
 } from "../../../store/actions/registerActions";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import dayjs from "dayjs";
 import { Picker } from "@react-native-picker/picker";
 import SuccessCard from "../../Common/successCard";
+import { generateListingFormData } from "../../../helpers/listingHelperFunction";
+import { TabActions } from "@react-navigation/native";
+import { createFinalListingData } from "../../../store/listings/createListing";
+import { useToast } from "react-native-toast-notifications";
 
 const items = [
   {
-    label: "1",
-    value: "1",
+    label: "Time",
+    value: "Time",
   },
   {
-    label: "2",
-    value: "2",
+    label: "Slot",
+    value: "Slot",
   },
-  {
-    label: "3",
-    value: "3",
-  },
-  {
-    label: "4",
-    value: "4",
-  },
+];
+
+const daysOfWeek = [
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+  "Sunday",
 ];
 
 const ScheduleListing = ({ navigation }) => {
   const dispatch = useDispatch();
+  const toast = useToast();
+
+  const {
+    location,
+    selectedImages,
+    selectedAddons,
+    links,
+    amenities,
+    categoryName,
+    categoryQuestions,
+    venueName,
+    description,
+    price,
+    advanceAmount,
+  } = useSelector((state) => state.signupForm);
+
+  const { fileImage } = useSelector((state) => state.fileManager);
+  const { token } = useSelector((state) => state.auth);
 
   const [show, setShow] = useState(false);
+  const [dataField, setdataField] = useState("");
+
   const [success, setSuccess] = useState(false);
-  const [selectedItem, setSelectedItem] = useState();
+
+  const [selectedItem, setSelectedItem] = useState("Time");
+
+  const [selectedTime, setselectedTime] = useState({
+    slotNo: "",
+    start: "",
+    end: "",
+  });
+
+  const [selectedSlots, setselectedslots] = useState({
+    totalSlots: "",
+  });
+
   const pickerRef = useRef();
 
-  const { schedulePricing } = useSelector((state) => state.signupForm);
+  const { daysWithIntervals } = useSelector((state) => state.signupForm);
+  const { FinalListing_loading } = useSelector((state) => state.createListings);
 
-  const onChange = (index) => (event, selectedDate) => {
+  const generatedFormData = generateListingFormData(
+    venueName,
+    token?.user?._id,
+    categoryName?._id,
+    selectedItem,
+    daysWithIntervals,
+    description,
+    location?.formattedAddress,
+    Number(price),
+    Number(advanceAmount),
+    amenities,
+    fileImage,
+    links,
+    categoryQuestions,
+    location?.geometry?.location?.lat,
+    location?.geometry?.location?.lng
+  );
+
+  const onChange = (event, selectedDate) => {
     const currentDate = selectedDate;
     setShow(Platform.OS === "ios");
-    console.log(index, selectedDate);
-    const formattedDate = dayjs(currentDate).format("DD MMM, YYYY");
-    handleLinksInputChange(index, "date", selectedDate);
-    handleLinksInputChange(index, "formatedDate", formattedDate);
+    const formattedDate = dayjs(currentDate).format("h A");
+
+    handleIntervalchanges(dataField, formattedDate);
   };
 
-  const showDatePicker = () => {
+  const showDatePicker = (field) => {
+    setdataField(field);
     setShow(true);
   };
 
-  const handleLinksInputChange = (index, key, value) => {
-    dispatch(registerupdateScheduleListinginputs(index, key, value));
-  };
-
-  const handleRegisterLinksAdd = () => {
+  const handleslotType = () => {
     const newAddon = {
-      date: new Date(),
-      price: "",
-      formatedDate: "",
-      focused: false,
+      day: [],
+      intervals: [],
     };
     dispatch(registerupdateScheduleListing(newAddon));
+  };
+
+  const handleIntervalchanges = (key, value) => {
+    setselectedTime({ ...selectedTime, [key]: value });
+  };
+
+  const handleSlotchanges = (key, value) => {
+    setselectedslots({ ...selectedSlots, [key]: value });
+  };
+
+  const handleintervalSubmit = (index) => {
+    setselectedTime({ ...selectedTime, start: "", end: "" });
+    dispatch(addDayWithIntervals(index, selectedTime));
+  };
+
+  const handleSlotSubmit = (index) => {
+    setselectedslots({ totalSlots: "" });
+    dispatch(addDayWithIntervals(index, selectedSlots));
+  };
+
+  const renderdays = ({ item, daysIndex, index }) => {
+    return (
+      <Pressable
+        style={[
+          styles.daysCont,
+          {
+            backgroundColor: daysWithIntervals[index].day.includes(item)
+              ? COLORS.primary
+              : "white",
+          },
+        ]}
+        onPress={() => dispatch(addDay(index, "day", item))}
+      >
+        <Text
+          style={[
+            styles.daysTxt,
+            {
+              color: daysWithIntervals[index].day.includes(item)
+                ? "white"
+                : COLORS.primary,
+            },
+          ]}
+        >
+          {item}
+        </Text>
+      </Pressable>
+    );
+  };
+
+  const renderIntervals = ({ item, intervalIndex, index }) => {
+    return selectedItem === "Time" ? (
+      <TouchableOpacity
+        activeOpacity={0.7}
+        style={styles.intervalButt}
+        onPress={() => dispatch(removeDayWithIntervals(index, intervalIndex))}
+      >
+        <Text style={styles.intervalTxt}>{`${item.start} - ${item.end}`} </Text>
+        <Ionicons name="close-sharp" size={20} color="white" />
+      </TouchableOpacity>
+    ) : (
+      <TouchableOpacity
+        activeOpacity={0.7}
+        style={styles.intervalButt}
+        onPress={() => dispatch(removeDayWithIntervals(index, intervalIndex))}
+      >
+        <Text style={styles.intervalTxt}>
+          {`Total slots - ${item.totalSlots}`}{" "}
+        </Text>
+        <Ionicons name="close-sharp" size={20} color="white" />
+      </TouchableOpacity>
+    );
+  };
+
+  const showToast = (msg, type) => {
+    toast.show(msg, {
+      type: type,
+      placement: "top",
+    });
+  };
+
+  const handlePublishevent = async () => {
+    try {
+      await dispatch(createFinalListingData(generatedFormData)).unwrap();
+      setSuccess(true);
+      showToast("Listing created sucessfully", "success");
+    } catch (rejectedValueOrSerializedError) {
+      console.log(rejectedValueOrSerializedError);
+      showToast(
+        typeof rejectedValueOrSerializedError === "string"
+          ? rejectedValueOrSerializedError
+          : "Some error occured! try again",
+        "danger"
+      );
+    }
   };
 
   if (success) {
@@ -91,7 +240,11 @@ const ScheduleListing = ({ navigation }) => {
         subTitle="Congratulations! Your Listing is now live and ready to shine on our platform"
         buttonText="Take a Look"
         path="onNext"
-        onActionPress={() => console.log("pedddf")}
+        onActionPress={() =>
+          navigation.navigate("Bottommenu", {
+            screen: "Listings",
+          })
+        }
       />
     );
   }
@@ -110,98 +263,152 @@ const ScheduleListing = ({ navigation }) => {
       <Text style={styles.headingTxt}>Schedule Your</Text>
       <Text style={styles.headingTxt2}>Listing</Text>
       <Seperator height={Display.setHeight(2)} />
-      <Text style={styles.labelTxt}>Schedule Price</Text>
+      <Text style={styles.labelTxt}>Select Slot Type</Text>
 
-      {schedulePricing.map((item, index) => (
-        <View key={index} style={styles.addonCont}>
-          <Pressable style={styles.searchContainer} onPress={showDatePicker}>
-            <TextInput
-              style={styles.placeHolderText}
-              value={item.formatedDate}
-              editable={false}
-              placeholder="Select date"
-            />
-          </Pressable>
-          <View style={[styles.searchContainer]}>
-            <TextInput
-              style={[styles.placeHolderText]}
-              value={item.price}
-              keyboardType="number-pad"
-              onChangeText={(text) =>
-                handleLinksInputChange(index, "price", text)
-              }
-              placeholder="Price"
-            />
-          </View>
-          <TouchableOpacity
-            style={{
-              paddingHorizontal: 10,
-              paddingVertical: 5,
-            }}
-            activeOpacity={0.7}
-            onPress={() => dispatch(removeScheduleListing(index))}
-          >
-            <Feather name="minus-circle" size={20} color={COLORS.border} />
-          </TouchableOpacity>
-
-          {show && (
-            <DateTimePicker
-              testID="dateTimePicker"
-              value={item.date}
-              mode="date"
-              is24Hour={true}
-              display="default"
-              onChange={onChange(index)}
-            />
-          )}
-        </View>
-      ))}
-
-      <TouchableOpacity
-        style={styles.addButton}
-        onPress={handleRegisterLinksAdd}
-      >
-        <Text style={styles.buttonTxt}>Add</Text>
-      </TouchableOpacity>
-
-      <Text style={styles.labelTxt}>Slots</Text>
-      {/* <Dropdown
-        style={[styles.dropdown]}
-        placeholderStyle={styles.placeholderStyle}
-        selectedTextStyle={styles.selectedTextStyle}
-        inputSearchStyle={styles.inputSearchStyle}
-        iconStyle={styles.iconStyle}
-        data={items}
-        search={false}
-        maxHeight={300}
-        labelField="label"
-        valueField="value"
-        placeholder={"Select Slots"}
-        searchPlaceholder="Search..."
-        value={selectedItem}
-        onChange={(item) => {
-          setSelectedItem(item?.value);
-        }}
-      /> */}
       <View style={styles.dropdown}>
         <Picker
           ref={pickerRef}
           selectedValue={selectedItem}
-          onValueChange={(itemValue, itemIndex) => setSelectedItem(itemValue)}
+          onValueChange={(itemValue, itemIndex) => {
+            setSelectedItem(itemValue);
+            dispatch(removeAllDayandIntervals());
+          }}
         >
           {items.map((item, index) => (
             <Picker.Item label={item.label} value={item.value} />
           ))}
         </Picker>
       </View>
-      <Seperator height={Display.setHeight(2)} />
+      <TouchableOpacity style={styles.addButton} onPress={handleslotType}>
+        <Text style={styles.buttonTxt}>Add</Text>
+      </TouchableOpacity>
+
+      {daysWithIntervals.map((item, index) => (
+        <View key={index} style={styles.addonCont}>
+          <TouchableOpacity
+            style={{
+              paddingHorizontal: 10,
+              paddingVertical: 5,
+              marginLeft: "auto",
+            }}
+            activeOpacity={0.7}
+            onPress={() => dispatch(removeScheduleListing(index))}
+          >
+            <Feather name="minus-circle" size={20} color={COLORS.border} />
+          </TouchableOpacity>
+          <FlatList
+            scrollEnabled={false}
+            numColumns={2}
+            data={daysOfWeek}
+            renderItem={({ item, index: daysIndex }) =>
+              renderdays({ item, daysIndex, index })
+            }
+          />
+
+          {selectedItem === "Time" ? (
+            <>
+              <Text style={[styles.labelTxt, { marginHorizontal: 10 }]}>
+                Slot No
+              </Text>
+              <View style={[styles.searchContainer]}>
+                <TextInput
+                  style={[styles.placeHolderText]}
+                  value={selectedItem?.slotNo}
+                  keyboardType="number-pad"
+                  onChangeText={(text) => handleIntervalchanges("slotNo", text)}
+                  placeholder="Input Slot No"
+                />
+              </View>
+              <Text style={[styles.labelTxt, { marginHorizontal: 10 }]}>
+                From
+              </Text>
+
+              <Pressable
+                style={styles.searchContainer}
+                onPress={() => showDatePicker("start")}
+              >
+                <TextInput
+                  style={styles.placeHolderText}
+                  editable={false}
+                  value={selectedTime?.start}
+                  placeholder="Select date"
+                />
+              </Pressable>
+              <Text style={[styles.labelTxt, { marginHorizontal: 10 }]}>
+                To
+              </Text>
+              <Pressable
+                style={styles.searchContainer}
+                onPress={() => showDatePicker("end")}
+              >
+                <TextInput
+                  style={styles.placeHolderText}
+                  editable={false}
+                  value={selectedTime?.end}
+                  placeholder="Select date"
+                />
+              </Pressable>
+
+              <Pressable
+                style={[styles.intervalButt]}
+                onPress={() => handleintervalSubmit(index)}
+              >
+                <Text style={styles.LoginButton}>Add Interval</Text>
+              </Pressable>
+            </>
+          ) : (
+            <>
+              <Text style={[styles.labelTxt, { marginHorizontal: 10 }]}>
+                Slot No
+              </Text>
+              <View style={[styles.searchContainer]}>
+                <TextInput
+                  style={[styles.placeHolderText]}
+                  value={selectedSlots?.totalSlots}
+                  keyboardType="number-pad"
+                  onChangeText={(text) => handleSlotchanges("totalSlots", text)}
+                  placeholder="Input Slot No"
+                />
+              </View>
+              <Pressable
+                style={[styles.intervalButt]}
+                onPress={() => handleSlotSubmit(index)}
+              >
+                <Text style={styles.LoginButton}>Add Slots</Text>
+              </Pressable>
+            </>
+          )}
+
+          <FlatList
+            data={item.intervals}
+            scrollEnabled={false}
+            renderItem={({ item, index: intervalIndex }) =>
+              renderIntervals({ item, intervalIndex, index })
+            }
+          />
+        </View>
+      ))}
+
+      {show && (
+        <DateTimePicker
+          testID="dateTimePicker"
+          value={new Date()}
+          mode="time"
+          is24Hour={true}
+          display="default"
+          onChange={onChange}
+        />
+      )}
 
       <TouchableOpacity
         style={styles.LoginButtonCont}
         activeOpacity={0.7}
-        onPress={() => setSuccess(true)}
+        onPress={handlePublishevent}
       >
         <Text style={styles.LoginButton}>Publish</Text>
+        {FinalListing_loading && (
+          <ActivityIndicator size="small" color="white" />
+        )}
       </TouchableOpacity>
     </ScrollView>
   );
@@ -263,7 +470,7 @@ const styles = StyleSheet.create({
   //
   addButton: {
     marginHorizontal: 15,
-    marginVertical: 10,
+    marginVertical: 15,
     paddingVertical: 10,
     paddingHorizontal: 20,
     borderRadius: 5,
@@ -277,13 +484,13 @@ const styles = StyleSheet.create({
   },
 
   addonCont: {
-    flexDirection: "row",
-    alignItems: "center",
     marginHorizontal: 15,
     marginVertical: 10,
     paddingVertical: 10,
-
+    paddingHorizontal: 10,
     borderRadius: 10,
+    borderWidth: 1,
+    borderColor: "#EBEBEB",
   },
   addonsLabel: {
     fontFamily: FONTS.Poppins_400Regular,
@@ -311,7 +518,6 @@ const styles = StyleSheet.create({
   },
   //dropdown styles
   dropdown: {
-    width: Display.setWidth(50),
     marginTop: 10,
     marginHorizontal: 15,
     borderColor: "gray",
@@ -333,6 +539,39 @@ const styles = StyleSheet.create({
   },
   inputSearchStyle: {
     fontSize: 14,
+    fontFamily: FONTS.Poppins_400Regular,
+  },
+  //days style
+  daysCont: {
+    borderWidth: 1,
+    marginHorizontal: 10,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderColor: COLORS.primary,
+    marginVertical: 5,
+    borderRadius: 5,
+  },
+  daysTxt: {
+    fontSize: 16,
+    fontFamily: FONTS.Poppins_500Medium,
+    color: COLORS.primary,
+  },
+
+  intervalButt: {
+    alignSelf: "flex-start",
+    paddingHorizontal: 20,
+    marginTop: 15,
+    backgroundColor: COLORS.primary,
+    paddingVertical: 10,
+    marginHorizontal: 10,
+    marginBottom: 5,
+    borderRadius: 10,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+  },
+  intervalTxt: {
+    color: "white",
     fontFamily: FONTS.Poppins_400Regular,
   },
 });

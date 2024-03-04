@@ -14,6 +14,14 @@ import {
   REGISTER_UPDATE_TEXTINPUT_SCHEDULE,
   REMOVE_SELECTED_SCHEDULE,
   REGISTER_CATERGORY_ANSWERS,
+  CLEAR_CATEGORY_QUESTIONS,
+  ADD_DAY,
+  ADD_INTERVAL,
+  UPDATE_INTERVAL,
+  REMOVE_INTERVAL,
+  ADD_DAY_WITH_INTERVALS,
+  REMOVE_DAY_WITH_INTERVALS,
+  REMOVE_ALL_DAYSANDINTERVALS,
 } from "../actions/actiontypes";
 
 const initialState = {
@@ -23,31 +31,27 @@ const initialState = {
   password: "",
   confirmPassword: "",
   categoryName: "",
+  venueName: "",
+  description: "",
+  price: "",
+  advanceAmount: "",
   selectedImages: [],
   location: null,
   selectedAddons: [
     {
       price: "",
       remarks: "",
-      focused: true,
     },
   ],
   links: [
     {
       title: "",
       link: "",
-      focused: true,
     },
   ],
   amenities: [],
-  schedulePricing: [
-    {
-      date: new Date(),
-      formatedDate: "",
-      price: "",
-    },
-  ],
   categoryQuestions: [],
+  daysWithIntervals: [],
 };
 
 const signUpreducer = (state = initialState, action) => {
@@ -142,33 +146,7 @@ const signUpreducer = (state = initialState, action) => {
       };
 
     //
-    case REGISTER_UPDATE_SCHEDULE:
-      return {
-        ...state,
-        schedulePricing: [...state.schedulePricing, action.payload],
-      };
 
-    case REGISTER_UPDATE_TEXTINPUT_SCHEDULE:
-      return {
-        ...state,
-        schedulePricing: state.schedulePricing.map((addon, index) => {
-          if (index === action.payload.index) {
-            return {
-              ...addon,
-              [action.payload.key]: action.payload.value,
-            };
-          }
-          return addon;
-        }),
-      };
-
-    case REMOVE_SELECTED_SCHEDULE:
-      return {
-        ...state,
-        schedulePricing: state.schedulePricing.filter(
-          (_, index) => index !== action.payload.index
-        ),
-      };
     //
     case REGISTER_CATERGORY_ANSWERS:
       const { question, answer, type } = action.payload;
@@ -190,7 +168,7 @@ const signUpreducer = (state = initialState, action) => {
                     ? item.answer.includes(answer)
                       ? item.answer.filter((value) => value !== answer)
                       : [...item.answer, answer]
-                    : answer,
+                    : [answer],
               };
             }
             return item;
@@ -204,11 +182,109 @@ const signUpreducer = (state = initialState, action) => {
             ...state.categoryQuestions,
             {
               question: question,
-              answer: type === "checkbox" ? [answer] : answer,
+              answer: [answer],
             },
           ],
         };
       }
+
+    case CLEAR_CATEGORY_QUESTIONS:
+      return {
+        ...state,
+        categoryQuestions: [],
+      };
+
+    //for slots
+
+    case REGISTER_UPDATE_SCHEDULE:
+      return {
+        ...state,
+        daysWithIntervals: [...state.daysWithIntervals, action.payload],
+      };
+
+    case REMOVE_SELECTED_SCHEDULE:
+      return {
+        ...state,
+        daysWithIntervals: state.daysWithIntervals.filter(
+          (_, index) => index !== action.payload.index
+        ),
+      };
+
+    case ADD_DAY:
+      return {
+        ...state,
+        daysWithIntervals: state.daysWithIntervals.map((day, dayIndex) => {
+          if (dayIndex === action.payload.index) {
+            return {
+              ...day,
+              day: day.day.includes(action.payload.value)
+                ? day.day.filter((value) => value !== action.payload.value)
+                : [...day.day, action.payload.value],
+            };
+          }
+          return day;
+        }),
+      };
+
+    case ADD_DAY_WITH_INTERVALS:
+      return {
+        ...state,
+        daysWithIntervals: state.daysWithIntervals.map((day, dayIndex) => {
+          if (dayIndex === action.payload.index) {
+            return {
+              ...day,
+              intervals: [...day.intervals, action.payload.value],
+            };
+          }
+          return day;
+        }),
+      };
+
+    case REMOVE_DAY_WITH_INTERVALS:
+      return {
+        ...state,
+        daysWithIntervals: state.daysWithIntervals.map((day, dayIndex) => {
+          console.log(dayIndex, action.payload.index, action.payload);
+
+          if (dayIndex === action.payload.index) {
+            return {
+              ...day,
+              intervals: day.intervals.filter(
+                (_, index) => index !== action.payload.intervalIndex
+              ),
+            };
+          }
+          return day;
+        }),
+      };
+
+    case REMOVE_ALL_DAYSANDINTERVALS:
+      return {
+        ...state,
+        daysWithIntervals: [],
+      };
+
+    // case ADD_DAY_WITH_INTERVALS:
+    //   return {
+    //     ...state,
+    //     daysWithIntervals: state.daysWithIntervals.map((day, dayIndex) => {
+    //       if (dayIndex === action.payload.index) {
+    //         return {
+    //           ...day,
+    //           intervals: day.intervals.map((interval, intervalIdx) => {
+    //             if (intervalIdx === action.payload.intervalIndex) {
+    //               return {
+    //                 ...interval,
+    //                 [action.payload.key]: action.payload.value,
+    //               };
+    //             }
+    //             return interval;
+    //           }),
+    //         };
+    //       }
+    //       return day;
+    //     }),
+    //   };
 
     default:
       return state;

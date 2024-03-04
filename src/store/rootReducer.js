@@ -5,6 +5,8 @@ import listingApiSlice from "./listings/fetchListings";
 import reverseGeoCodeslice from "./location/reverseGeocode";
 import catergoryListslice from "./categories/catergoryListslice";
 import categoryQuestionsApiSlice from "./categories/categoryQuestionslice";
+import fileManagerSlice from "./auth/auth_uploadImg";
+import createlistingApiSlice from "./listings/createListing";
 
 const appReducer = combineReducers({
   auth: authSlice,
@@ -13,6 +15,8 @@ const appReducer = combineReducers({
   reverseGeocoding: reverseGeoCodeslice,
   CategoryList: catergoryListslice,
   CategoryQuestions: categoryQuestionsApiSlice,
+  fileManager: fileManagerSlice,
+  createListings: createlistingApiSlice,
 });
 
 const rootReducer = (state, action) => {

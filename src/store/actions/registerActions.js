@@ -13,6 +13,15 @@ import {
   REGISTER_UPDATE_TEXTINPUT_SCHEDULE,
   REMOVE_SELECTED_SCHEDULE,
   REGISTER_CATERGORY_ANSWERS,
+  CLEAR_CATEGORY_QUESTIONS,
+  REGISTER_UPDATE_TEXTINPUT_LINKS,
+  ADD_DAY,
+  ADD_INTERVAL,
+  UPDATE_INTERVAL,
+  REMOVE_INTERVAL,
+  ADD_DAY_WITH_INTERVALS,
+  REMOVE_DAY_WITH_INTERVALS,
+  REMOVE_ALL_DAYSANDINTERVALS,
 } from "./actiontypes";
 
 export const registerUpdateForms = (key, value) => {
@@ -66,8 +75,9 @@ export const registerupdateSelectedLinks = (item) => {
 };
 
 export const registerUpdatelinksinputs = (index, key, value) => {
+  console.log();
   return {
-    type: REGISTER_UPDATE_TEXTINPUT_ADDONS,
+    type: REGISTER_UPDATE_TEXTINPUT_LINKS,
     payload: { index, key, value },
   };
 };
@@ -101,13 +111,6 @@ export const registerupdateScheduleListing = (item) => {
   };
 };
 
-export const registerupdateScheduleListinginputs = (index, key, value) => {
-  return {
-    type: REGISTER_UPDATE_TEXTINPUT_SCHEDULE,
-    payload: { index, key, value },
-  };
-};
-
 export const removeScheduleListing = (index) => {
   return {
     type: REMOVE_SELECTED_SCHEDULE,
@@ -120,3 +123,31 @@ export const setCategoryAnswers = (question, answer, type) => ({
   type: REGISTER_CATERGORY_ANSWERS,
   payload: { question, answer, type },
 });
+
+export const clearCategoryQuestions = () => ({
+  type: CLEAR_CATEGORY_QUESTIONS,
+});
+
+//for slots
+export const addDayWithIntervals = (index, value) => ({
+  type: ADD_DAY_WITH_INTERVALS,
+  payload: { index, value },
+});
+
+export const addDay = (index, key, value) => ({
+  type: ADD_DAY,
+  payload: { index, key, value },
+});
+
+export const removeDayWithIntervals = (index, intervalIndex) => {
+  return {
+    type: REMOVE_DAY_WITH_INTERVALS,
+    payload: { index, intervalIndex },
+  };
+};
+
+export const removeAllDayandIntervals = () => {
+  return {
+    type: REMOVE_ALL_DAYSANDINTERVALS,
+  };
+};
