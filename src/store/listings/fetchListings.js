@@ -23,6 +23,9 @@ export const listingApiSlice = createSlice({
   reducers: {},
   extraReducers: (builder) => {
     builder
+      .addCase(FetchListingData.pending, (state) => {
+        state.Listing_loading = true;
+      })
       .addCase(FetchListingData.fulfilled, (state, action) => {
         state.Listings_data = action.payload.data;
         state.Listing_loading = false;
@@ -31,9 +34,6 @@ export const listingApiSlice = createSlice({
       .addCase(FetchListingData.rejected, (state, action) => {
         state.Listing_loading = false;
         state.Listing_error = action.payload;
-      })
-      .addCase(FetchListingData.pending, (state) => {
-        state.Listing_loading = true;
       });
   },
 });

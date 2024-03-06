@@ -62,6 +62,9 @@ export const authSlice = createSlice({
   reducers: {},
   extraReducers: (builder) => {
     builder
+      .addCase(getTokenFromAsyncStorage.pending, (state) => {
+        state.isAuthLoading = true;
+      })
       .addCase(getTokenFromAsyncStorage.fulfilled, (state, action) => {
         state.token = action.payload;
         state.isAuthenticated = !!action.payload;
@@ -70,9 +73,6 @@ export const authSlice = createSlice({
       .addCase(getTokenFromAsyncStorage.rejected, (state, action) => {
         state.isAuthLoading = false;
         state.authError = action.error.message;
-      })
-      .addCase(getTokenFromAsyncStorage.pending, (state) => {
-        state.isAuthLoading = true;
       })
 
       //register

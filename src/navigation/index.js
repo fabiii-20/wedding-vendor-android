@@ -40,6 +40,7 @@ import { getTokenFromAsyncStorage } from "../store/auth/authSlice";
 import { useEffect } from "react";
 import ListingsPage from "../screens/Listings";
 import Mapview from "../components/Location/mapView";
+import ListingDetails from "../screens/ListingDetails";
 
 MaterialIcons.loadFont();
 Ionicons.loadFont();
@@ -91,6 +92,7 @@ function MyTabs() {
         {isAuthenticated ? (
           <>
             <Stack.Screen name="Bottommenu" component={Bottomtabs} />
+            <Stack.Screen name="ListingDetails" component={ListingDetails} />
           </>
         ) : (
           <>

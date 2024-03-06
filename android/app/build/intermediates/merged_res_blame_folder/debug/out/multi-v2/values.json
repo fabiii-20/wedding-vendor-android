@@ -152,9 +152,9 @@
                     "from": {
                         "startLines": "3,4,2,1",
                         "startColumns": "2,2,2,2",
-                        "startOffsets": "120,166,72,15",
+                        "startOffsets": "117,162,70,14",
                         "endColumns": "44,48,46,55",
-                        "endOffsets": "162,212,116,68"
+                        "endOffsets": "159,208,114,67"
                     },
                     "to": {
                         "startLines": "120,121,175,213",
@@ -243,10 +243,10 @@
                     "from": {
                         "startLines": "1,8,13",
                         "startColumns": "2,2,2",
-                        "startOffsets": "62,484,732",
+                        "startOffsets": "61,476,719",
                         "endLines": "7,12,15",
                         "endColumns": "10,10,10",
-                        "endOffsets": "480,728,872"
+                        "endOffsets": "473,716,857"
                     },
                     "to": {
                         "startLines": "881,2965,3342",
@@ -404,9 +404,9 @@
                     "from": {
                         "startLines": "1,2,3",
                         "startColumns": "2,2,2",
-                        "startOffsets": "15,64,151",
+                        "startOffsets": "14,62,148",
                         "endColumns": "47,85,94",
-                        "endOffsets": "60,147,243"
+                        "endOffsets": "59,145,240"
                     },
                     "to": {
                         "startLines": "720,781,782",

@@ -42,6 +42,11 @@ const ListingsPage = () => {
         price={item?.price}
         categoryName={item?.categoryName}
         address={item?.address}
+        onPress={() =>
+          navigation.navigate("ListingDetails", {
+            id: item._id,
+          })
+        }
       />
     );
   };

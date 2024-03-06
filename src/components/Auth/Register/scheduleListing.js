@@ -68,7 +68,7 @@ const ScheduleListing = ({ navigation }) => {
     links,
     amenities,
     categoryName,
-    categoryQuestions,
+    categoryQusetions,
     venueName,
     description,
     price,
@@ -113,7 +113,7 @@ const ScheduleListing = ({ navigation }) => {
     amenities,
     fileImage,
     links,
-    categoryQuestions,
+    categoryQusetions,
     location?.geometry?.location?.lat,
     location?.geometry?.location?.lng
   );

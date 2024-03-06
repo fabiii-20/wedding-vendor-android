@@ -1,110 +1,98 @@
 [
     {
-        "merged": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-merged_res-53:\\mipmap-xhdpi_ic_launcher_foreground.png.flat",
-        "source": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-main-55:\\mipmap-xhdpi\\ic_launcher_foreground.png"
+        "merged": "com.eventplanner.app-merged_res-53:/mipmap-xxhdpi_ic_launcher_round.png.flat",
+        "source": "com.eventplanner.app-main-55:/mipmap-xxhdpi/ic_launcher_round.png"
     },
     {
-        "merged": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-merged_res-53:\\drawable-mdpi_splashscreen_image.png.flat",
-        "source": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-main-55:\\drawable-mdpi\\splashscreen_image.png"
+        "merged": "com.eventplanner.app-merged_res-53:/mipmap-xhdpi_ic_launcher_foreground.png.flat",
+        "source": "com.eventplanner.app-main-55:/mipmap-xhdpi/ic_launcher_foreground.png"
     },
     {
-        "merged": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-merged_res-53:\\mipmap-xxxhdpi_ic_launcher_foreground.png.flat",
-        "source": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-main-55:\\mipmap-xxxhdpi\\ic_launcher_foreground.png"
+        "merged": "com.eventplanner.app-merged_res-53:/drawable-mdpi_splashscreen_image.png.flat",
+        "source": "com.eventplanner.app-main-55:/drawable-mdpi/splashscreen_image.png"
+    },
+    {
+        "merged": "com.eventplanner.app-merged_res-53:/mipmap-xxxhdpi_ic_launcher_foreground.png.flat",
+        "source": "com.eventplanner.app-main-55:/mipmap-xxxhdpi/ic_launcher_foreground.png"
+    },
+    {
+        "merged": "com.eventplanner.app-merged_res-53:/mipmap-xxxhdpi_ic_launcher_round.png.flat",
+        "source": "com.eventplanner.app-main-55:/mipmap-xxxhdpi/ic_launcher_round.png"
     },
     {
         "merged": "com.eventplanner.app-merged_res-53:/drawable_splashscreen.xml.flat",
         "source": "com.eventplanner.app-main-55:/drawable/splashscreen.xml"
     },
     {
-        "merged": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-merged_res-53:\\drawable_rn_edit_text_material.xml.flat",
-        "source": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-main-55:\\drawable\\rn_edit_text_material.xml"
+        "merged": "com.eventplanner.app-merged_res-53:/mipmap-hdpi_ic_launcher_round.png.flat",
+        "source": "com.eventplanner.app-main-55:/mipmap-hdpi/ic_launcher_round.png"
     },
     {
-        "merged": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-merged_res-53:\\mipmap-mdpi_ic_launcher_round.png.flat",
-        "source": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-main-55:\\mipmap-mdpi\\ic_launcher_round.png"
+        "merged": "com.eventplanner.app-merged_res-53:/drawable-xxhdpi_splashscreen_image.png.flat",
+        "source": "com.eventplanner.app-main-55:/drawable-xxhdpi/splashscreen_image.png"
     },
     {
-        "merged": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-merged_res-53:\\mipmap-xxhdpi_ic_launcher.png.flat",
-        "source": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-main-55:\\mipmap-xxhdpi\\ic_launcher.png"
+        "merged": "com.eventplanner.app-merged_res-53:/mipmap-xxhdpi_ic_launcher_foreground.png.flat",
+        "source": "com.eventplanner.app-main-55:/mipmap-xxhdpi/ic_launcher_foreground.png"
     },
     {
-        "merged": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-merged_res-53:\\drawable-hdpi_splashscreen_image.png.flat",
-        "source": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-main-55:\\drawable-hdpi\\splashscreen_image.png"
+        "merged": "com.eventplanner.app-merged_res-53:/drawable-xhdpi_splashscreen_image.png.flat",
+        "source": "com.eventplanner.app-main-55:/drawable-xhdpi/splashscreen_image.png"
     },
     {
-        "merged": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-merged_res-53:\\mipmap-hdpi_ic_launcher_round.png.flat",
-        "source": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-main-55:\\mipmap-hdpi\\ic_launcher_round.png"
+        "merged": "com.eventplanner.app-merged_res-53:/mipmap-mdpi_ic_launcher_round.png.flat",
+        "source": "com.eventplanner.app-main-55:/mipmap-mdpi/ic_launcher_round.png"
     },
     {
-        "merged": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-merged_res-53:\\drawable-xhdpi_splashscreen_image.png.flat",
-        "source": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-main-55:\\drawable-xhdpi\\splashscreen_image.png"
+        "merged": "com.eventplanner.app-merged_res-53:/mipmap-xxxhdpi_ic_launcher.png.flat",
+        "source": "com.eventplanner.app-main-55:/mipmap-xxxhdpi/ic_launcher.png"
     },
     {
-        "merged": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-merged_res-53:\\mipmap-hdpi_ic_launcher.png.flat",
-        "source": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-main-55:\\mipmap-hdpi\\ic_launcher.png"
+        "merged": "com.eventplanner.app-merged_res-53:/drawable_rn_edit_text_material.xml.flat",
+        "source": "com.eventplanner.app-main-55:/drawable/rn_edit_text_material.xml"
     },
     {
-        "merged": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-merged_res-53:\\drawable_splashscreen.xml.flat",
-        "source": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-main-55:\\drawable\\splashscreen.xml"
+        "merged": "com.eventplanner.app-merged_res-53:/mipmap-mdpi_ic_launcher_foreground.png.flat",
+        "source": "com.eventplanner.app-main-55:/mipmap-mdpi/ic_launcher_foreground.png"
     },
     {
         "merged": "com.eventplanner.app-merged_res-53:/mipmap-anydpi-v26_ic_launcher.xml.flat",
         "source": "com.eventplanner.app-main-55:/mipmap-anydpi-v26/ic_launcher.xml"
     },
     {
-        "merged": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-merged_res-53:\\mipmap-xxxhdpi_ic_launcher.png.flat",
-        "source": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-main-55:\\mipmap-xxxhdpi\\ic_launcher.png"
-    },
-    {
-        "merged": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-merged_res-53:\\mipmap-hdpi_ic_launcher_foreground.png.flat",
-        "source": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-main-55:\\mipmap-hdpi\\ic_launcher_foreground.png"
+        "merged": "com.eventplanner.app-merged_res-53:/mipmap-mdpi_ic_launcher.png.flat",
+        "source": "com.eventplanner.app-main-55:/mipmap-mdpi/ic_launcher.png"
     },
     {
         "merged": "com.eventplanner.app-merged_res-53:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
         "source": "com.eventplanner.app-main-55:/mipmap-anydpi-v26/ic_launcher_round.xml"
     },
     {
-        "merged": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-merged_res-53:\\mipmap-anydpi-v26_ic_launcher_round.xml.flat",
-        "source": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-main-55:\\mipmap-anydpi-v26\\ic_launcher_round.xml"
+        "merged": "com.eventplanner.app-merged_res-53:/mipmap-xhdpi_ic_launcher_round.png.flat",
+        "source": "com.eventplanner.app-main-55:/mipmap-xhdpi/ic_launcher_round.png"
     },
     {
-        "merged": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-merged_res-53:\\mipmap-mdpi_ic_launcher.png.flat",
-        "source": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-main-55:\\mipmap-mdpi\\ic_launcher.png"
+        "merged": "com.eventplanner.app-merged_res-53:/mipmap-hdpi_ic_launcher_foreground.png.flat",
+        "source": "com.eventplanner.app-main-55:/mipmap-hdpi/ic_launcher_foreground.png"
     },
     {
-        "merged": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-merged_res-53:\\mipmap-mdpi_ic_launcher_foreground.png.flat",
-        "source": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-main-55:\\mipmap-mdpi\\ic_launcher_foreground.png"
+        "merged": "com.eventplanner.app-merged_res-53:/drawable-hdpi_splashscreen_image.png.flat",
+        "source": "com.eventplanner.app-main-55:/drawable-hdpi/splashscreen_image.png"
     },
     {
-        "merged": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-merged_res-53:\\mipmap-anydpi-v26_ic_launcher.xml.flat",
-        "source": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-main-55:\\mipmap-anydpi-v26\\ic_launcher.xml"
+        "merged": "com.eventplanner.app-merged_res-53:/mipmap-xxhdpi_ic_launcher.png.flat",
+        "source": "com.eventplanner.app-main-55:/mipmap-xxhdpi/ic_launcher.png"
     },
     {
-        "merged": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-merged_res-53:\\mipmap-xhdpi_ic_launcher_round.png.flat",
-        "source": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-main-55:\\mipmap-xhdpi\\ic_launcher_round.png"
+        "merged": "com.eventplanner.app-merged_res-53:/mipmap-xhdpi_ic_launcher.png.flat",
+        "source": "com.eventplanner.app-main-55:/mipmap-xhdpi/ic_launcher.png"
     },
     {
-        "merged": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-merged_res-53:\\mipmap-xxhdpi_ic_launcher_foreground.png.flat",
-        "source": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-main-55:\\mipmap-xxhdpi\\ic_launcher_foreground.png"
+        "merged": "com.eventplanner.app-merged_res-53:/mipmap-hdpi_ic_launcher.png.flat",
+        "source": "com.eventplanner.app-main-55:/mipmap-hdpi/ic_launcher.png"
     },
     {
-        "merged": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-merged_res-53:\\drawable-xxxhdpi_splashscreen_image.png.flat",
-        "source": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-main-55:\\drawable-xxxhdpi\\splashscreen_image.png"
-    },
-    {
-        "merged": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-merged_res-53:\\mipmap-xxhdpi_ic_launcher_round.png.flat",
-        "source": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-main-55:\\mipmap-xxhdpi\\ic_launcher_round.png"
-    },
-    {
-        "merged": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-merged_res-53:\\mipmap-xhdpi_ic_launcher.png.flat",
-        "source": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-main-55:\\mipmap-xhdpi\\ic_launcher.png"
-    },
-    {
-        "merged": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-merged_res-53:\\mipmap-xxxhdpi_ic_launcher_round.png.flat",
-        "source": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-main-55:\\mipmap-xxxhdpi\\ic_launcher_round.png"
-    },
-    {
-        "merged": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-merged_res-53:\\drawable-xxhdpi_splashscreen_image.png.flat",
-        "source": "C:\\Users\\vidhu\\.gradle\\daemon\\8.0.1\\com.eventplanner.app-main-55:\\drawable-xxhdpi\\splashscreen_image.png"
+        "merged": "com.eventplanner.app-merged_res-53:/drawable-xxxhdpi_splashscreen_image.png.flat",
+        "source": "com.eventplanner.app-main-55:/drawable-xxxhdpi/splashscreen_image.png"
     }
 ]

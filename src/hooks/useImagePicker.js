@@ -1,5 +1,8 @@
 import * as ImagePicker from "expo-image-picker";
 import { Alert } from "react-native";
+import * as ImageManipulator from "expo-image-manipulator";
+
+const width = 720;
 
 const getPermission = async () => {
   const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
@@ -25,7 +28,18 @@ export const requestImagepick = async () => {
     });
 
     if (!result.canceled) {
-      return result.assets[0].uri;
+      const resizedImage = await resizeImage(result.assets[0].uri, width);
+      return resizedImage;
     }
   }
+};
+
+const resizeImage = async (uri, width, height) => {
+  const resizedImage = await ImageManipulator.manipulateAsync(
+    uri,
+    [{ resize: { width, height } }],
+    { compress: 1, format: ImageManipulator.SaveFormat.JPEG }
+  );
+
+  return resizedImage.uri;
 };

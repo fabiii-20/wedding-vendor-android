@@ -18,6 +18,7 @@ import privacyImage from "../../assets/privacyImage.png";
 import listingOutlineImage from "../../assets/listingOutlineImage.png";
 import BookingOutlineImage from "../../assets/BookingOutlineImage.png";
 import profileOutlineImage from "../../assets/profileOutlineImage.png";
+import phoneImg from "../../assets/phoneIcon.png";
 
 export default {
   ellipse,
@@ -40,4 +41,5 @@ export default {
   listingOutlineImage,
   BookingOutlineImage,
   profileOutlineImage,
+  phoneImg,
 };

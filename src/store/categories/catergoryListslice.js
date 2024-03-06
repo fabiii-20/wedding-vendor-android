@@ -23,6 +23,9 @@ export const categoriesApiSlice = createSlice({
   reducers: {},
   extraReducers: (builder) => {
     builder
+      .addCase(Fetchcategorylist.pending, (state) => {
+        state.categoryList_loading = true;
+      })
       .addCase(Fetchcategorylist.fulfilled, (state, action) => {
         state.categoryList_data = action.payload;
         state.categoryList_loading = false;
@@ -31,9 +34,6 @@ export const categoriesApiSlice = createSlice({
       .addCase(Fetchcategorylist.rejected, (state, action) => {
         state.categoryList_loading = false;
         state.categoryList_error = action.payload;
-      })
-      .addCase(Fetchcategorylist.pending, (state) => {
-        state.categoryList_loading = true;
       });
   },
 });

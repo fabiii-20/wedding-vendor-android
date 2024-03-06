@@ -29,25 +29,6 @@ import { useDispatch, useSelector } from "react-redux";
 import { Fetchcategorylist } from "../../../store/categories/catergoryListslice";
 import EmptyStateMessage from "../../Common/emptyData";
 
-const items = [
-  {
-    label: "Venue Owner",
-    value: "Venue Owner",
-  },
-  {
-    label: "Photographer",
-    value: "Photographer",
-  },
-  {
-    label: "Decorator",
-    value: "Decorator",
-  },
-  {
-    label: "Makeup Artist",
-    value: "Makeup Artist",
-  },
-];
-
 const BusinessType = ({
   navigation,
   route: {

@@ -5,7 +5,7 @@ export const createFinalListingData = createAsyncThunk(
   "listings/createfinalListingData",
   async (formData, { rejectWithValue }) => {
     try {
-      console.log("slsiis--->", formData);
+      console.log(formData);
       const data = await ListingService.createListings(formData);
       return data;
     } catch (error) {
@@ -24,17 +24,17 @@ export const createlistingApiSlice = createSlice({
   reducers: {},
   extraReducers: (builder) => {
     builder
+      .addCase(createFinalListingData.pending, (state) => {
+        state.FinalListing_loading = true;
+      })
       .addCase(createFinalListingData.fulfilled, (state, action) => {
-        state.FinalListing_data = action.payload.result;
+        state.FinalListing_data = action.payload;
         state.FinalListing_loading = false;
         state.FinalListing_error = null;
       })
       .addCase(createFinalListingData.rejected, (state, action) => {
         state.FinalListing_loading = false;
         state.FinalListing_error = action.payload;
-      })
-      .addCase(createFinalListingData.pending, (state) => {
-        state.FinalListing_loading = true;
       });
   },
 });

@@ -50,7 +50,7 @@ const initialState = {
     },
   ],
   amenities: [],
-  categoryQuestions: [],
+  categoryQusetions: [],
   daysWithIntervals: [],
 };
 
@@ -151,7 +151,7 @@ const signUpreducer = (state = initialState, action) => {
     case REGISTER_CATERGORY_ANSWERS:
       const { question, answer, type } = action.payload;
 
-      const existingQuestionIndex = state.categoryQuestions.findIndex(
+      const existingQuestionIndex = state.categoryQusetions.findIndex(
         (item) => item.question === question
       );
 
@@ -159,7 +159,7 @@ const signUpreducer = (state = initialState, action) => {
         // If the question exists, update the answer
         return {
           ...state,
-          categoryQuestions: state.categoryQuestions.map((item, index) => {
+          categoryQusetions: state.categoryQusetions.map((item, index) => {
             if (index === existingQuestionIndex) {
               return {
                 ...item,
@@ -178,8 +178,8 @@ const signUpreducer = (state = initialState, action) => {
         // If the question doesn't exist, add a new entry
         return {
           ...state,
-          categoryQuestions: [
-            ...state.categoryQuestions,
+          categoryQusetions: [
+            ...state.categoryQusetions,
             {
               question: question,
               answer: [answer],
@@ -191,7 +191,7 @@ const signUpreducer = (state = initialState, action) => {
     case CLEAR_CATEGORY_QUESTIONS:
       return {
         ...state,
-        categoryQuestions: [],
+        categoryQusetions: [],
       };
 
     //for slots

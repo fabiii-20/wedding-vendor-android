@@ -16,14 +16,17 @@ MERGED from [:expo] D:\Riolabz project\eventplanner\node_modules\expo\android\bu
 MERGED from [:react-native-gesture-handler] D:\Riolabz project\eventplanner\node_modules\react-native-gesture-handler\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-7:12
 MERGED from [:react-native-linear-gradient] D:\Riolabz project\eventplanner\node_modules\react-native-linear-gradient\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-7:12
 MERGED from [:react-native-maps] D:\Riolabz project\eventplanner\node_modules\react-native-maps\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-7:12
+MERGED from [:react-native-pager-view] D:\Riolabz project\eventplanner\node_modules\react-native-pager-view\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-7:12
 MERGED from [:react-native-safe-area-context] D:\Riolabz project\eventplanner\node_modules\react-native-safe-area-context\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-7:12
 MERGED from [:react-native-screens] D:\Riolabz project\eventplanner\node_modules\react-native-screens\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-7:12
+MERGED from [:react-native-webview] D:\Riolabz project\eventplanner\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-19:12
 MERGED from [:expo-application] D:\Riolabz project\eventplanner\node_modules\expo-application\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-7:12
 MERGED from [:expo-constants] D:\Riolabz project\eventplanner\node_modules\expo-constants\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-7:12
 MERGED from [:expo-device] D:\Riolabz project\eventplanner\node_modules\expo-device\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-7:12
 MERGED from [:expo-file-system] D:\Riolabz project\eventplanner\node_modules\expo-file-system\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-33:12
 MERGED from [:expo-font] D:\Riolabz project\eventplanner\node_modules\expo-font\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-7:12
 MERGED from [:expo-image-loader] D:\Riolabz project\eventplanner\node_modules\expo-image-loader\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-7:12
+MERGED from [:expo-image-manipulator] D:\Riolabz project\eventplanner\node_modules\expo-image-manipulator\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-7:12
 MERGED from [:expo-image-picker] D:\Riolabz project\eventplanner\node_modules\expo-image-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-59:12
 MERGED from [:expo-keep-awake] D:\Riolabz project\eventplanner\node_modules\expo-keep-awake\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-7:12
 MERGED from [:expo-location] D:\Riolabz project\eventplanner\node_modules\expo-location\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-18:12
@@ -45,11 +48,11 @@ MERGED from [androidx.appcompat:appcompat:1.6.1] C:\Users\vidhu\.gradle\caches\t
 MERGED from [com.google.android.gms:play-services-maps:18.0.2] C:\Users\vidhu\.gradle\caches\transforms-3\5c8c8be6d72c4d251e139fc08e3bacb8\transformed\jetified-play-services-maps-18.0.2\AndroidManifest.xml:17:1-44:12
 MERGED from [com.google.android.gms:play-services-location:20.0.0] C:\Users\vidhu\.gradle\caches\transforms-3\54347da6dd77ddef92d59bb28a1c2de0\transformed\jetified-play-services-location-20.0.0\AndroidManifest.xml:2:1-9:12
 MERGED from [com.google.android.gms:play-services-base:18.1.0] C:\Users\vidhu\.gradle\caches\transforms-3\2287b39a4f6c30ed570231c25f712319\transformed\jetified-play-services-base-18.1.0\AndroidManifest.xml:16:1-24:12
+MERGED from [androidx.viewpager2:viewpager2:1.0.0] C:\Users\vidhu\.gradle\caches\transforms-3\4b97286a9fb5084811419ff3cce8995a\transformed\jetified-viewpager2-1.0.0\AndroidManifest.xml:17:1-24:12
 MERGED from [androidx.legacy:legacy-support-v4:1.0.0] C:\Users\vidhu\.gradle\caches\transforms-3\07ad9d47cf3432f2bd69708b35894f17\transformed\legacy-support-v4-1.0.0\AndroidManifest.xml:17:1-22:12
 MERGED from [com.github.bumptech.glide:glide:4.13.2] C:\Users\vidhu\.gradle\caches\transforms-3\9cf0dd9e34ec9fe3ad8e998be38b106d\transformed\jetified-glide-4.13.2\AndroidManifest.xml:2:1-12:12
 MERGED from [com.google.android.gms:play-services-tasks:18.0.2] C:\Users\vidhu\.gradle\caches\transforms-3\09b4af4906430056b1c87e305deb310e\transformed\jetified-play-services-tasks-18.0.2\AndroidManifest.xml:2:1-6:12
 MERGED from [com.google.android.gms:play-services-basement:18.1.0] C:\Users\vidhu\.gradle\caches\transforms-3\e73be098fac7349c7cf35216b264da0d\transformed\jetified-play-services-basement-18.1.0\AndroidManifest.xml:16:1-26:12
-MERGED from [androidx.viewpager2:viewpager2:1.0.0] C:\Users\vidhu\.gradle\caches\transforms-3\4b97286a9fb5084811419ff3cce8995a\transformed\jetified-viewpager2-1.0.0\AndroidManifest.xml:17:1-24:12
 MERGED from [androidx.fragment:fragment:1.5.7] C:\Users\vidhu\.gradle\caches\transforms-3\d289b368d1c76f56212ad7fb41afa591\transformed\fragment-1.5.7\AndroidManifest.xml:17:1-24:12
 MERGED from [androidx.activity:activity:1.7.2] C:\Users\vidhu\.gradle\caches\transforms-3\4a8011f545144d3ce9e7846bdec12798\transformed\jetified-activity-1.7.2\AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.activity:activity-ktx:1.7.2] C:\Users\vidhu\.gradle\caches\transforms-3\1a5f0add0cc021fc7cba40c1e073e797\transformed\jetified-activity-ktx-1.7.2\AndroidManifest.xml:17:1-22:12
@@ -60,10 +63,11 @@ MERGED from [androidx.work:work-runtime:2.7.1] C:\Users\vidhu\.gradle\caches\tra
 MERGED from [androidx.autofill:autofill:1.1.0] C:\Users\vidhu\.gradle\caches\transforms-3\218a52ab81d718d16ea6c9defe0a6b78\transformed\jetified-autofill-1.1.0\AndroidManifest.xml:17:1-24:12
 MERGED from [androidx.swiperefreshlayout:swiperefreshlayout:1.0.0] C:\Users\vidhu\.gradle\caches\transforms-3\6af2408613e8bb6c12f75327d8b83848\transformed\swiperefreshlayout-1.0.0\AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.coordinatorlayout:coordinatorlayout:1.1.0] C:\Users\vidhu\.gradle\caches\transforms-3\f432b5daa4d6cd5a25389c7818c78090\transformed\coordinatorlayout-1.1.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.webkit:webkit:1.4.0] C:\Users\vidhu\.gradle\caches\transforms-3\5a9a0d76f09c9b3adbb136890dd4ac18\transformed\webkit-1.4.0\AndroidManifest.xml:17:1-24:12
 MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] C:\Users\vidhu\.gradle\caches\transforms-3\f247157e7ddbdaefa22790775dc73d8a\transformed\vectordrawable-animated-1.1.0\AndroidManifest.xml:17:1-24:12
 MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] C:\Users\vidhu\.gradle\caches\transforms-3\cf55d77c61a0b6a7a3181a42669ac3de\transformed\vectordrawable-1.1.0\AndroidManifest.xml:17:1-24:12
-MERGED from [androidx.drawerlayout:drawerlayout:1.0.0] C:\Users\vidhu\.gradle\caches\transforms-3\d8d20c1b9c73a6ff51cfecd7f0a5912d\transformed\drawerlayout-1.0.0\AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.recyclerview:recyclerview:1.1.0] C:\Users\vidhu\.gradle\caches\transforms-3\9877a4bd122d876df6f443db472308c4\transformed\recyclerview-1.1.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.drawerlayout:drawerlayout:1.0.0] C:\Users\vidhu\.gradle\caches\transforms-3\d8d20c1b9c73a6ff51cfecd7f0a5912d\transformed\drawerlayout-1.0.0\AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.viewpager:viewpager:1.0.0] C:\Users\vidhu\.gradle\caches\transforms-3\c77580c485e6189d662dee139241c30c\transformed\viewpager-1.0.0\AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.slidingpanelayout:slidingpanelayout:1.0.0] C:\Users\vidhu\.gradle\caches\transforms-3\916eed05ad19469c544f3b428e0db3f3\transformed\slidingpanelayout-1.0.0\AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.customview:customview:1.0.0] C:\Users\vidhu\.gradle\caches\transforms-3\80eb95a753d48716874adf5ae7f6e73d\transformed\customview-1.0.0\AndroidManifest.xml:17:1-22:12
@@ -239,6 +243,8 @@ MERGED from D:\Riolabz project\eventplanner\android\app\src\main\AndroidManifest
 MERGED from D:\Riolabz project\eventplanner\android\app\src\main\AndroidManifest.xml:18:3-39:17
 MERGED from [:react-native-community_datetimepicker] D:\Riolabz project\eventplanner\node_modules\@react-native-community\datetimepicker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:7:5-20
 MERGED from [:react-native-community_datetimepicker] D:\Riolabz project\eventplanner\node_modules\@react-native-community\datetimepicker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:7:5-20
+MERGED from [:react-native-webview] D:\Riolabz project\eventplanner\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:7:5-17:19
+MERGED from [:react-native-webview] D:\Riolabz project\eventplanner\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:7:5-17:19
 MERGED from [:expo-file-system] D:\Riolabz project\eventplanner\node_modules\expo-file-system\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:20:5-31:19
 MERGED from [:expo-file-system] D:\Riolabz project\eventplanner\node_modules\expo-file-system\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:20:5-31:19
 MERGED from [:expo-image-picker] D:\Riolabz project\eventplanner\node_modules\expo-image-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:29:5-57:19
@@ -421,10 +427,14 @@ MERGED from [:react-native-linear-gradient] D:\Riolabz project\eventplanner\node
 MERGED from [:react-native-linear-gradient] D:\Riolabz project\eventplanner\node_modules\react-native-linear-gradient\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-44
 MERGED from [:react-native-maps] D:\Riolabz project\eventplanner\node_modules\react-native-maps\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-44
 MERGED from [:react-native-maps] D:\Riolabz project\eventplanner\node_modules\react-native-maps\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-44
+MERGED from [:react-native-pager-view] D:\Riolabz project\eventplanner\node_modules\react-native-pager-view\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-44
+MERGED from [:react-native-pager-view] D:\Riolabz project\eventplanner\node_modules\react-native-pager-view\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-44
 MERGED from [:react-native-safe-area-context] D:\Riolabz project\eventplanner\node_modules\react-native-safe-area-context\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-44
 MERGED from [:react-native-safe-area-context] D:\Riolabz project\eventplanner\node_modules\react-native-safe-area-context\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-44
 MERGED from [:react-native-screens] D:\Riolabz project\eventplanner\node_modules\react-native-screens\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-44
 MERGED from [:react-native-screens] D:\Riolabz project\eventplanner\node_modules\react-native-screens\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-44
+MERGED from [:react-native-webview] D:\Riolabz project\eventplanner\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-44
+MERGED from [:react-native-webview] D:\Riolabz project\eventplanner\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-44
 MERGED from [:expo-application] D:\Riolabz project\eventplanner\node_modules\expo-application\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-44
 MERGED from [:expo-application] D:\Riolabz project\eventplanner\node_modules\expo-application\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-44
 MERGED from [:expo-constants] D:\Riolabz project\eventplanner\node_modules\expo-constants\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-44
@@ -437,6 +447,8 @@ MERGED from [:expo-font] D:\Riolabz project\eventplanner\node_modules\expo-font\
 MERGED from [:expo-font] D:\Riolabz project\eventplanner\node_modules\expo-font\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-44
 MERGED from [:expo-image-loader] D:\Riolabz project\eventplanner\node_modules\expo-image-loader\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-44
 MERGED from [:expo-image-loader] D:\Riolabz project\eventplanner\node_modules\expo-image-loader\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-44
+MERGED from [:expo-image-manipulator] D:\Riolabz project\eventplanner\node_modules\expo-image-manipulator\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-44
+MERGED from [:expo-image-manipulator] D:\Riolabz project\eventplanner\node_modules\expo-image-manipulator\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-44
 MERGED from [:expo-image-picker] D:\Riolabz project\eventplanner\node_modules\expo-image-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:6:5-44
 MERGED from [:expo-image-picker] D:\Riolabz project\eventplanner\node_modules\expo-image-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:6:5-44
 MERGED from [:expo-keep-awake] D:\Riolabz project\eventplanner\node_modules\expo-keep-awake\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-44
@@ -479,6 +491,8 @@ MERGED from [com.google.android.gms:play-services-location:20.0.0] C:\Users\vidh
 MERGED from [com.google.android.gms:play-services-location:20.0.0] C:\Users\vidhu\.gradle\caches\transforms-3\54347da6dd77ddef92d59bb28a1c2de0\transformed\jetified-play-services-location-20.0.0\AndroidManifest.xml:5:5-44
 MERGED from [com.google.android.gms:play-services-base:18.1.0] C:\Users\vidhu\.gradle\caches\transforms-3\2287b39a4f6c30ed570231c25f712319\transformed\jetified-play-services-base-18.1.0\AndroidManifest.xml:18:5-43
 MERGED from [com.google.android.gms:play-services-base:18.1.0] C:\Users\vidhu\.gradle\caches\transforms-3\2287b39a4f6c30ed570231c25f712319\transformed\jetified-play-services-base-18.1.0\AndroidManifest.xml:18:5-43
+MERGED from [androidx.viewpager2:viewpager2:1.0.0] C:\Users\vidhu\.gradle\caches\transforms-3\4b97286a9fb5084811419ff3cce8995a\transformed\jetified-viewpager2-1.0.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.viewpager2:viewpager2:1.0.0] C:\Users\vidhu\.gradle\caches\transforms-3\4b97286a9fb5084811419ff3cce8995a\transformed\jetified-viewpager2-1.0.0\AndroidManifest.xml:20:5-22:41
 MERGED from [androidx.legacy:legacy-support-v4:1.0.0] C:\Users\vidhu\.gradle\caches\transforms-3\07ad9d47cf3432f2bd69708b35894f17\transformed\legacy-support-v4-1.0.0\AndroidManifest.xml:20:5-44
 MERGED from [androidx.legacy:legacy-support-v4:1.0.0] C:\Users\vidhu\.gradle\caches\transforms-3\07ad9d47cf3432f2bd69708b35894f17\transformed\legacy-support-v4-1.0.0\AndroidManifest.xml:20:5-44
 MERGED from [com.github.bumptech.glide:glide:4.13.2] C:\Users\vidhu\.gradle\caches\transforms-3\9cf0dd9e34ec9fe3ad8e998be38b106d\transformed\jetified-glide-4.13.2\AndroidManifest.xml:6:5-8:41
@@ -487,8 +501,6 @@ MERGED from [com.google.android.gms:play-services-tasks:18.0.2] C:\Users\vidhu\.
 MERGED from [com.google.android.gms:play-services-tasks:18.0.2] C:\Users\vidhu\.gradle\caches\transforms-3\09b4af4906430056b1c87e305deb310e\transformed\jetified-play-services-tasks-18.0.2\AndroidManifest.xml:4:5-43
 MERGED from [com.google.android.gms:play-services-basement:18.1.0] C:\Users\vidhu\.gradle\caches\transforms-3\e73be098fac7349c7cf35216b264da0d\transformed\jetified-play-services-basement-18.1.0\AndroidManifest.xml:18:5-43
 MERGED from [com.google.android.gms:play-services-basement:18.1.0] C:\Users\vidhu\.gradle\caches\transforms-3\e73be098fac7349c7cf35216b264da0d\transformed\jetified-play-services-basement-18.1.0\AndroidManifest.xml:18:5-43
-MERGED from [androidx.viewpager2:viewpager2:1.0.0] C:\Users\vidhu\.gradle\caches\transforms-3\4b97286a9fb5084811419ff3cce8995a\transformed\jetified-viewpager2-1.0.0\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.viewpager2:viewpager2:1.0.0] C:\Users\vidhu\.gradle\caches\transforms-3\4b97286a9fb5084811419ff3cce8995a\transformed\jetified-viewpager2-1.0.0\AndroidManifest.xml:20:5-22:41
 MERGED from [androidx.fragment:fragment:1.5.7] C:\Users\vidhu\.gradle\caches\transforms-3\d289b368d1c76f56212ad7fb41afa591\transformed\fragment-1.5.7\AndroidManifest.xml:20:5-22:41
 MERGED from [androidx.fragment:fragment:1.5.7] C:\Users\vidhu\.gradle\caches\transforms-3\d289b368d1c76f56212ad7fb41afa591\transformed\fragment-1.5.7\AndroidManifest.xml:20:5-22:41
 MERGED from [androidx.activity:activity:1.7.2] C:\Users\vidhu\.gradle\caches\transforms-3\4a8011f545144d3ce9e7846bdec12798\transformed\jetified-activity-1.7.2\AndroidManifest.xml:20:5-44
@@ -509,14 +521,16 @@ MERGED from [androidx.swiperefreshlayout:swiperefreshlayout:1.0.0] C:\Users\vidh
 MERGED from [androidx.swiperefreshlayout:swiperefreshlayout:1.0.0] C:\Users\vidhu\.gradle\caches\transforms-3\6af2408613e8bb6c12f75327d8b83848\transformed\swiperefreshlayout-1.0.0\AndroidManifest.xml:20:5-44
 MERGED from [androidx.coordinatorlayout:coordinatorlayout:1.1.0] C:\Users\vidhu\.gradle\caches\transforms-3\f432b5daa4d6cd5a25389c7818c78090\transformed\coordinatorlayout-1.1.0\AndroidManifest.xml:20:5-22:41
 MERGED from [androidx.coordinatorlayout:coordinatorlayout:1.1.0] C:\Users\vidhu\.gradle\caches\transforms-3\f432b5daa4d6cd5a25389c7818c78090\transformed\coordinatorlayout-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.webkit:webkit:1.4.0] C:\Users\vidhu\.gradle\caches\transforms-3\5a9a0d76f09c9b3adbb136890dd4ac18\transformed\webkit-1.4.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.webkit:webkit:1.4.0] C:\Users\vidhu\.gradle\caches\transforms-3\5a9a0d76f09c9b3adbb136890dd4ac18\transformed\webkit-1.4.0\AndroidManifest.xml:20:5-22:41
 MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] C:\Users\vidhu\.gradle\caches\transforms-3\f247157e7ddbdaefa22790775dc73d8a\transformed\vectordrawable-animated-1.1.0\AndroidManifest.xml:20:5-22:41
 MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] C:\Users\vidhu\.gradle\caches\transforms-3\f247157e7ddbdaefa22790775dc73d8a\transformed\vectordrawable-animated-1.1.0\AndroidManifest.xml:20:5-22:41
 MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] C:\Users\vidhu\.gradle\caches\transforms-3\cf55d77c61a0b6a7a3181a42669ac3de\transformed\vectordrawable-1.1.0\AndroidManifest.xml:20:5-22:41
 MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] C:\Users\vidhu\.gradle\caches\transforms-3\cf55d77c61a0b6a7a3181a42669ac3de\transformed\vectordrawable-1.1.0\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.drawerlayout:drawerlayout:1.0.0] C:\Users\vidhu\.gradle\caches\transforms-3\d8d20c1b9c73a6ff51cfecd7f0a5912d\transformed\drawerlayout-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.drawerlayout:drawerlayout:1.0.0] C:\Users\vidhu\.gradle\caches\transforms-3\d8d20c1b9c73a6ff51cfecd7f0a5912d\transformed\drawerlayout-1.0.0\AndroidManifest.xml:20:5-44
 MERGED from [androidx.recyclerview:recyclerview:1.1.0] C:\Users\vidhu\.gradle\caches\transforms-3\9877a4bd122d876df6f443db472308c4\transformed\recyclerview-1.1.0\AndroidManifest.xml:20:5-22:41
 MERGED from [androidx.recyclerview:recyclerview:1.1.0] C:\Users\vidhu\.gradle\caches\transforms-3\9877a4bd122d876df6f443db472308c4\transformed\recyclerview-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.drawerlayout:drawerlayout:1.0.0] C:\Users\vidhu\.gradle\caches\transforms-3\d8d20c1b9c73a6ff51cfecd7f0a5912d\transformed\drawerlayout-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.drawerlayout:drawerlayout:1.0.0] C:\Users\vidhu\.gradle\caches\transforms-3\d8d20c1b9c73a6ff51cfecd7f0a5912d\transformed\drawerlayout-1.0.0\AndroidManifest.xml:20:5-44
 MERGED from [androidx.viewpager:viewpager:1.0.0] C:\Users\vidhu\.gradle\caches\transforms-3\c77580c485e6189d662dee139241c30c\transformed\viewpager-1.0.0\AndroidManifest.xml:20:5-44
 MERGED from [androidx.viewpager:viewpager:1.0.0] C:\Users\vidhu\.gradle\caches\transforms-3\c77580c485e6189d662dee139241c30c\transformed\viewpager-1.0.0\AndroidManifest.xml:20:5-44
 MERGED from [androidx.slidingpanelayout:slidingpanelayout:1.0.0] C:\Users\vidhu\.gradle\caches\transforms-3\916eed05ad19469c544f3b428e0db3f3\transformed\slidingpanelayout-1.0.0\AndroidManifest.xml:20:5-44
@@ -653,6 +667,22 @@ uses-permission#android.permission.ACCESS_WIFI_STATE
 ADDED from [com.facebook.flipper:flipper:0.182.0] C:\Users\vidhu\.gradle\caches\transforms-3\bd18304b20e6fdaf3e3425e5d35bd51e\transformed\jetified-flipper-0.182.0\AndroidManifest.xml:16:5-76
 	android:name
 		ADDED from [com.facebook.flipper:flipper:0.182.0] C:\Users\vidhu\.gradle\caches\transforms-3\bd18304b20e6fdaf3e3425e5d35bd51e\transformed\jetified-flipper-0.182.0\AndroidManifest.xml:16:22-73
+provider#com.reactnativecommunity.webview.RNCWebViewFileProvider
+ADDED from [:react-native-webview] D:\Riolabz project\eventplanner\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:8:9-16:20
+	android:grantUriPermissions
+		ADDED from [:react-native-webview] D:\Riolabz project\eventplanner\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:12:13-47
+	android:authorities
+		ADDED from [:react-native-webview] D:\Riolabz project\eventplanner\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:10:13-64
+	android:exported
+		ADDED from [:react-native-webview] D:\Riolabz project\eventplanner\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:11:13-37
+	android:name
+		ADDED from [:react-native-webview] D:\Riolabz project\eventplanner\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:9:13-83
+meta-data#android.support.FILE_PROVIDER_PATHS
+ADDED from [:react-native-webview] D:\Riolabz project\eventplanner\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:13:13-15:63
+	android:resource
+		ADDED from [:react-native-webview] D:\Riolabz project\eventplanner\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:15:17-60
+	android:name
+		ADDED from [:react-native-webview] D:\Riolabz project\eventplanner\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:14:17-67
 intent#action:name:android.intent.action.OPEN_DOCUMENT_TREE
 ADDED from [:expo-file-system] D:\Riolabz project\eventplanner\node_modules\expo-file-system\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:15:9-17:18
 action#android.intent.action.OPEN_DOCUMENT_TREE
@@ -671,12 +701,6 @@ ADDED from [:expo-file-system] D:\Riolabz project\eventplanner\node_modules\expo
 		ADDED from [:expo-file-system] D:\Riolabz project\eventplanner\node_modules\expo-file-system\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:26:13-48
 	android:name
 		ADDED from [:expo-file-system] D:\Riolabz project\eventplanner\node_modules\expo-file-system\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:22:13-74
-meta-data#android.support.FILE_PROVIDER_PATHS
-ADDED from [:expo-file-system] D:\Riolabz project\eventplanner\node_modules\expo-file-system\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:27:13-29:70
-	android:resource
-		ADDED from [:expo-file-system] D:\Riolabz project\eventplanner\node_modules\expo-file-system\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:29:17-67
-	android:name
-		ADDED from [:expo-file-system] D:\Riolabz project\eventplanner\node_modules\expo-file-system\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:28:17-67
 uses-permission#android.permission.CAMERA
 ADDED from [:expo-image-picker] D:\Riolabz project\eventplanner\node_modules\expo-image-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:8:5-65
 	android:name

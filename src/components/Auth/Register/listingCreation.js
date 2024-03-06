@@ -61,7 +61,7 @@ const ListingCreation = ({ navigation }) => {
     links,
     amenities,
     categoryName,
-    categoryQuestions,
+    categoryQusetions,
     venueName,
     description,
     price,
@@ -87,9 +87,11 @@ const ListingCreation = ({ navigation }) => {
   };
 
   const handleImagePick = () => {
-    requestImagepick().then((url) =>
-      dispatch(registerUpdateImages({ url: url }))
-    );
+    requestImagepick().then((url) => {
+      if (url) {
+        dispatch(registerUpdateImages({ url: url }));
+      }
+    });
   };
 
   const handleInputChange = (index, key, value) => {
@@ -137,8 +139,8 @@ const ListingCreation = ({ navigation }) => {
 
   const canNavigate = () => {
     return (
-      categoryQuestions.length > 0 &&
-      categoryQuestions.every((item) => item.answer && item.answer.length > 0)
+      categoryQusetions.length > 0 &&
+      categoryQusetions.every((item) => item.answer && item.answer.length > 0)
     );
   };
 
@@ -268,7 +270,7 @@ const ListingCreation = ({ navigation }) => {
             <FlatList
               data={item.options}
               renderItem={({ item: option }) => {
-                const isChecked = categoryQuestions.some((item) =>
+                const isChecked = categoryQusetions.some((item) =>
                   item.answer.includes(option)
                 );
 
@@ -294,7 +296,7 @@ const ListingCreation = ({ navigation }) => {
             <FlatList
               data={item.options}
               renderItem={({ item: option }) => {
-                const isChecked = categoryQuestions.some((item) =>
+                const isChecked = categoryQusetions.some((item) =>
                   item.answer.includes(option)
                 );
 

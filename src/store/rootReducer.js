@@ -7,6 +7,7 @@ import catergoryListslice from "./categories/catergoryListslice";
 import categoryQuestionsApiSlice from "./categories/categoryQuestionslice";
 import fileManagerSlice from "./auth/auth_uploadImg";
 import createlistingApiSlice from "./listings/createListing";
+import fetchlistingDetailsapiSlice from "./listings/fetchListingDetails";
 
 const appReducer = combineReducers({
   auth: authSlice,
@@ -17,6 +18,7 @@ const appReducer = combineReducers({
   CategoryQuestions: categoryQuestionsApiSlice,
   fileManager: fileManagerSlice,
   createListings: createlistingApiSlice,
+  ListingDetails: fetchlistingDetailsapiSlice,
 });
 
 const rootReducer = (state, action) => {

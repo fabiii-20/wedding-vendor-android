@@ -50,6 +50,9 @@ export const reverveGeocodeApiSlice = createSlice({
   reducers: {},
   extraReducers: (builder) => {
     builder
+      .addCase(FetchReverseGeocodeData.pending, (state) => {
+        state.reverveGeocode_loading = true;
+      })
       .addCase(FetchReverseGeocodeData.fulfilled, (state, action) => {
         state.reverveGeocode_data = action.payload;
         state.reverveGeocode_loading = false;
@@ -58,9 +61,6 @@ export const reverveGeocodeApiSlice = createSlice({
       .addCase(FetchReverseGeocodeData.rejected, (state, action) => {
         state.reverveGeocode_loading = false;
         state.reverveGeocode_error = action.payload;
-      })
-      .addCase(FetchReverseGeocodeData.pending, (state) => {
-        state.reverveGeocode_loading = true;
       });
   },
 });

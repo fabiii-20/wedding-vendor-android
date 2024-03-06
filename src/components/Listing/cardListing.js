@@ -1,5 +1,12 @@
 import React from "react";
-import { Image, Pressable, StyleSheet, Text, View } from "react-native";
+import {
+  Image,
+  Pressable,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import { Display } from "../../util";
 import { FONTS } from "../../constants/fonts";
 import { Ionicons } from "@expo/vector-icons";
@@ -11,9 +18,14 @@ const CardListing = ({
   price,
   categoryName,
   address,
+  onPress,
 }) => {
   return (
-    <View style={styles.container}>
+    <TouchableOpacity
+      activeOpacity={0.7}
+      style={styles.container}
+      onPress={onPress}
+    >
       <Image style={styles.img} source={{ uri: categoryImages[0] }} />
       <View style={styles.subCont}>
         <Text style={styles.nameTxt}>{name}</Text>
@@ -34,7 +46,7 @@ const CardListing = ({
           </Text>
         </Pressable>
       </View>
-    </View>
+    </TouchableOpacity>
   );
 };
 

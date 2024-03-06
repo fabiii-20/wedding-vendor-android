@@ -11,7 +11,7 @@ export const generateListingFormData = (
   amentiesNames,
   images,
   videos,
-  categoryQuestions,
+  categoryQusetions,
   longitude,
   latitude
 ) => {
@@ -28,7 +28,7 @@ export const generateListingFormData = (
     amentiesNames,
     images,
     videos,
-    categoryQuestions,
+    categoryQusetions,
     location: {
       longitude,
       latitude,
