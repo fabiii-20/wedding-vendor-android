@@ -2,20 +2,233 @@ import {
   EDIT_ADD_DAY,
   EDIT_ADD_DAY_WITH_INTERVALS,
   EDIT_ADD_NEW_INTERVALS,
+  EDIT_CLEAR_CATEGORY_QUESTIONS,
+  EDIT_FETCH_LISTINGS_FROM_API,
+  EDIT_REGISTER_CATEGORY_ANSWERS,
+  EDIT_REGISTER_REMOVE_AMENITIES,
+  EDIT_REGISTER_REMOVE_IMAGES,
+  EDIT_REGISTER_UPDATE_AMENITIES,
+  EDIT_REGISTER_UPDATE_FORMS,
+  EDIT_REGISTER_UPDATE_IMAGES,
+  EDIT_REGISTER_UPDATE_LINKS,
+  EDIT_REGISTER_UPDATE_TEXTINPUT_ADDONS,
+  EDIT_REGISTER_UPDATE_TEXTINPUT_LINKS,
   EDIT_REMOVE_ALL_DAYSANDINTERVALS,
   EDIT_REMOVE_DAY_WITH_INTERVALS,
+  EDIT_REMOVE_SELECTED_ADDONS,
+  EDIT_REMOVE_SELECTED_LINKS,
   EDIT_SLOTS_TEXTINPUT_INTERVALS,
   EDIT_UPDATE_INTERVALS,
   REMOVE_SCHEDULED_INTERVALS,
 } from "../actions/EditListingActions/actiontypes";
 
 const initialState = {
+  editName: "",
+  editcategoryName: "",
+  editDescription: "",
+  editprice: "",
+  editadvanceAmount: "",
+  editselectedImages: [],
+  editLocation: null,
+  editAddons: [
+    {
+      price: "",
+      remarks: "",
+    },
+  ],
+  editlinks: [
+    {
+      title: "",
+      link: "",
+    },
+  ],
+  editAmenities: [],
+  editcategoryQusetions: [],
   editslotType: "",
   editIntervals: [],
+  editcoordinates: {},
 };
 
 const editListingreducer = (state = initialState, action) => {
   switch (action.type) {
+    case EDIT_FETCH_LISTINGS_FROM_API:
+      const { item, category } = action.payload;
+
+      const filteredData = category.filter(
+        (value) => value._id === item.catagory
+      );
+      const matchedObject = filteredData.length > 0 ? filteredData[0] : null;
+
+      const imageUrls = item.images.map((url) => ({ url }));
+
+      return {
+        ...state,
+        editName: item.name || "",
+        editcategoryName: matchedObject || "",
+        editDescription: item.description || "",
+        editprice: item.price || "",
+        editadvanceAmount: item.advanceAmount || "",
+        editselectedImages: imageUrls || [],
+        editLocation: item.address || null,
+        editAddons: item.addons || [
+          {
+            price: "",
+            remarks: "",
+          },
+        ],
+        editlinks: item.videos || [
+          {
+            title: "",
+            link: "",
+          },
+        ],
+        editAmenities: item.amentiesNames || [],
+        editcategoryQusetions: item.categoryQusetions || [],
+        editslotType: item.slotType || "",
+        editIntervals: item.daysWithIntervals || [],
+        editcoordinates: item?.location,
+      };
+
+    case EDIT_REGISTER_UPDATE_FORMS:
+      return {
+        ...state,
+        [action.payload.key]: action.payload.value,
+      };
+
+    case EDIT_REGISTER_UPDATE_IMAGES:
+      return {
+        ...state,
+        editselectedImages: [...state.editselectedImages, action.payload],
+      };
+
+    case EDIT_REGISTER_REMOVE_IMAGES:
+      return {
+        ...state,
+        editselectedImages: state.editselectedImages.filter(
+          (item) => item.url !== action.payload
+        ),
+      };
+
+    case EDIT_REGISTER_UPDATE_IMAGES:
+      return {
+        ...state,
+        editAddons: [...state.editAddons, action.payload],
+      };
+
+    case EDIT_REGISTER_UPDATE_TEXTINPUT_ADDONS:
+      return {
+        ...state,
+        editAddons: state.editAddons.map((addon, index) => {
+          if (index === action.payload.index) {
+            return {
+              ...addon,
+              [action.payload.key]: action.payload.value,
+            };
+          }
+          return addon;
+        }),
+      };
+
+    case EDIT_REMOVE_SELECTED_ADDONS:
+      return {
+        ...state,
+        editAddons: state.editAddons.filter(
+          (_, index) => index !== action.payload.index
+        ),
+      };
+
+    //
+    case EDIT_REGISTER_UPDATE_LINKS:
+      return {
+        ...state,
+        editlinks: [...state.editlinks, action.payload],
+      };
+
+    case EDIT_REGISTER_UPDATE_TEXTINPUT_LINKS:
+      return {
+        ...state,
+        editlinks: state.editlinks.map((addon, index) => {
+          if (index === action.payload.index) {
+            return {
+              ...addon,
+              [action.payload.key]: action.payload.value,
+            };
+          }
+          return addon;
+        }),
+      };
+
+    case EDIT_REMOVE_SELECTED_LINKS:
+      return {
+        ...state,
+        editlinks: state.editlinks.filter(
+          (_, index) => index !== action.payload.index
+        ),
+      };
+    //
+    case EDIT_REGISTER_UPDATE_AMENITIES:
+      return {
+        ...state,
+        editAmenities: [...state.editAmenities, action.payload],
+      };
+
+    case EDIT_REGISTER_REMOVE_AMENITIES:
+      return {
+        ...state,
+        editAmenities: state.editAmenities.filter(
+          (_, index) => index !== action.payload.index
+        ),
+      };
+
+    case EDIT_REGISTER_CATEGORY_ANSWERS:
+      const { question, answer, type } = action.payload;
+
+      const existingQuestionIndex = state.editcategoryQusetions.findIndex(
+        (item) => item.question === question
+      );
+
+      if (existingQuestionIndex !== -1) {
+        // If the question exists, update the answer
+        return {
+          ...state,
+          editcategoryQusetions: state.editcategoryQusetions.map(
+            (item, index) => {
+              if (index === existingQuestionIndex) {
+                return {
+                  ...item,
+                  answer:
+                    type === "checkbox"
+                      ? item.answer.includes(answer)
+                        ? item.answer.filter((value) => value !== answer)
+                        : [...item.answer, answer]
+                      : [answer],
+                };
+              }
+              return item;
+            }
+          ),
+        };
+      } else {
+        // If the question doesn't exist, add a new entry
+        return {
+          ...state,
+          editcategoryQusetions: [
+            ...state.editcategoryQusetions,
+            {
+              question: question,
+              answer: [answer],
+            },
+          ],
+        };
+      }
+
+    case EDIT_CLEAR_CATEGORY_QUESTIONS:
+      return {
+        ...state,
+        editcategoryQusetions: [],
+      };
+
+    //old
     case EDIT_ADD_NEW_INTERVALS:
       return {
         ...state,

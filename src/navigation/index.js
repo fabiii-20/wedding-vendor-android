@@ -44,6 +44,7 @@ import ListingDetails from "../screens/ListingDetails";
 import BlockListings from "../components/EditListings/blockListings";
 import { FONTS } from "../constants";
 import EditScheduleListing from "../components/EditListings/scheduleEditListings";
+import EditListings from "../components/EditListings/editListings";
 
 MaterialIcons.loadFont();
 Ionicons.loadFont();
@@ -115,6 +116,19 @@ function MyTabs() {
               options={{
                 headerShown: true,
                 title: "Schedule Listing",
+                headerTitleAlign: "center",
+                headerStyle: { elevation: 20 },
+                headerTitleStyle: {
+                  fontFamily: FONTS.Poppins_700Bold,
+                },
+              }}
+            />
+            <Stack.Screen
+              name="EditListings"
+              component={EditListings}
+              options={{
+                headerShown: true,
+                title: "Edit Listings",
                 headerTitleAlign: "center",
                 headerStyle: { elevation: 20 },
                 headerTitleStyle: {

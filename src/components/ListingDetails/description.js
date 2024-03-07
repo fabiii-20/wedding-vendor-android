@@ -22,6 +22,8 @@ const Description = () => {
   const { ListingDetails_data, ListingDetails_loading, ListingDetails_error } =
     useSelector((state) => state.ListingDetails);
 
+  console.log(ListingDetails_data?.BlockedDates);
+
   function extractYouTubeVideoId(url) {
     const youtubeRegex =
       /(?:youtube\.com\/(?:[^\/\n\s]+\/\S+\/|(?:v|e(?:mbed)?)\/|\S*?[?&]v=)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
@@ -85,12 +87,11 @@ const Description = () => {
   };
 
   const renderDates = ({ item, index }) => {
-    console.log(item);
     return (
       <View
         style={[styles.slotCont, { paddingHorizontal: 20, borderRadius: 20 }]}
       >
-        <Text style={styles.dayTxt}>{item}</Text>
+        <Text style={styles.dayTxt}>{item.date}</Text>
       </View>
     );
   };

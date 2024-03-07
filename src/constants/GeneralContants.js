@@ -4,7 +4,7 @@ export const EDIT_CONSTANTS = [
   {
     title: "Edit",
     image: images.editIcon,
-    onNext: "Edit",
+    onNext: "EditListings",
   },
   {
     title: "Schedule",

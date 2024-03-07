@@ -20,7 +20,12 @@ import { useState } from "react";
 
 const GOOGLE_MAPS_API_KEY = process.env.EXPO_PUBLIC_API_KEY;
 
-const LocationPage = ({ navigation }) => {
+const LocationPage = ({
+  navigation,
+  route: {
+    params: { route = null },
+  },
+}) => {
   const dispatch = useDispatch();
 
   const reverseGeocoding = async (location) => {
@@ -35,6 +40,7 @@ const LocationPage = ({ navigation }) => {
         latitude: location?.coords?.latitude,
         longitude: location?.coords?.longitude,
       },
+      type: route,
     });
   };
 
@@ -72,6 +78,7 @@ const LocationPage = ({ navigation }) => {
               latitude: details?.geometry?.location?.lat,
               longitude: details?.geometry?.location?.lng,
             },
+            type: route,
           });
         }}
         fetchDetails

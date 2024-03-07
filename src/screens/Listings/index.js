@@ -20,6 +20,7 @@ import EmptyStateMessage from "../../components/Common/emptyData";
 import SuccessCard from "../../components/Common/successCard";
 import { useNavigation } from "@react-navigation/native";
 import CardListing from "../../components/Listing/cardListing";
+import { Fetchcategorylist } from "../../store/categories/catergoryListslice";
 
 const ListingsPage = () => {
   const dispatch = useDispatch();
@@ -32,6 +33,7 @@ const ListingsPage = () => {
 
   useEffect(() => {
     dispatch(FetchListingData());
+    dispatch(Fetchcategorylist());
   }, []);
 
   const renderItems = ({ item, index }) => {

@@ -21,7 +21,11 @@ import { Pagination } from "../../components/Common/swiperPagination";
 import TopBar from "../../navigation/Toptab/topTab";
 import ActivityLoader from "../../components/Common/ActivityLoader";
 import { EDIT_CONSTANTS } from "../../constants/GeneralContants";
-import { editaddnewIntervals } from "../../store/actions/EditListingActions/listingsActions";
+import {
+  editaddnewIntervals,
+  editfetchlistingsApiData,
+} from "../../store/actions/EditListingActions/listingsActions";
+import { Fetchcategorylist } from "../../store/categories/catergoryListslice";
 
 const ListingDetails = ({
   navigation,
@@ -32,6 +36,8 @@ const ListingDetails = ({
   const dispatch = useDispatch();
   const { ListingDetails_data, ListingDetails_loading, ListingDetails_error } =
     useSelector((state) => state.ListingDetails);
+  const { categoryList_data } = useSelector((state) => state.CategoryList);
+
   const [editButton, setEditButton] = useState(false);
 
   const [welcomeListIndex, setWelcomeListIndex] = useState(0);
@@ -48,11 +54,17 @@ const ListingDetails = ({
         const originalPromiseResult = await dispatch(
           fetchListingDetails(id)
         ).unwrap();
+        // dispatch(
+        //   editaddnewIntervals(originalPromiseResult?.data?.daysWithIntervals)
+        // );
         dispatch(
-          editaddnewIntervals(originalPromiseResult?.data?.daysWithIntervals)
+          editfetchlistingsApiData(
+            originalPromiseResult?.data,
+            categoryList_data
+          )
         );
       } catch (rejectedValueOrSerializedError) {
-        console.log("error--->", rejectedValueOrSerializedError);
+        // console.log("error--->", rejectedValueOrSerializedError);
       }
     };
 
@@ -80,6 +92,7 @@ const ListingDetails = ({
             <Entypo name="dots-three-vertical" size={16} color="black" />
           </TouchableOpacity>
         </View>
+
         <View style={styles.imgSubcont}>
           <View style={styles.priceCont}>
             <Text style={styles.priceTxt}>₹{ListingDetails_data?.price}</Text>
@@ -100,7 +113,6 @@ const ListingDetails = ({
   return (
     <View style={styles.container}>
       <StatusBar translucent backgroundColor="transparent" />
-
       <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
         <View style={styles.wrapper}>
           <FlatList

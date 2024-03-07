@@ -86,7 +86,6 @@ const ScheduleListing = ({ navigation }) => {
   const [selectedItem, setSelectedItem] = useState("Time");
 
   const [selectedTime, setselectedTime] = useState({
-    slotNo: "",
     start: "",
     end: "",
   });
@@ -307,18 +306,6 @@ const ScheduleListing = ({ navigation }) => {
 
           {selectedItem === "Time" ? (
             <>
-              <Text style={[styles.labelTxt, { marginHorizontal: 10 }]}>
-                Slot No
-              </Text>
-              <View style={[styles.searchContainer]}>
-                <TextInput
-                  style={[styles.placeHolderText]}
-                  value={selectedItem?.slotNo}
-                  keyboardType="number-pad"
-                  onChangeText={(text) => handleIntervalchanges("slotNo", text)}
-                  placeholder="Input Slot No"
-                />
-              </View>
               <Text style={[styles.labelTxt, { marginHorizontal: 10 }]}>
                 From
               </Text>

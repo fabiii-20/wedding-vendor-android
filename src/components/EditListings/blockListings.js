@@ -68,7 +68,7 @@ const BlockListings = ({
       showToast({ msg: "Added successfully", type: "success" });
       await dispatch(fetchListingDetails(id));
     } catch (rejectedValueOrSerializedError) {
-      console.log("error--->", rejectedValueOrSerializedError);
+      showToast({ msg: rejectedValueOrSerializedError, type: "danger" });
     }
   };
 
@@ -115,14 +115,14 @@ const BlockListings = ({
   const renderDates = ({ item, index }) => {
     return (
       <View style={[styles.slotCont]}>
-        <Text style={styles.dayTxt}>{item}</Text>
+        <Text style={styles.dayTxt}>{item.date}</Text>
       </View>
     );
   };
   return (
     <View style={styles.container}>
       <StatusBar translucent barStyle="dark-content" backgroundColor="white" />
-      <ScrollView>
+      <ScrollView showsVerticalScrollIndicator={false}>
         <Text style={[styles.labelTxt]}>Start Date</Text>
         <Pressable
           style={styles.searchContainer}

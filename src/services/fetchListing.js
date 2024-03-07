@@ -26,4 +26,10 @@ ListingService.updateScheduleListings = async (id, formData) => {
   return data;
 };
 
+ListingService.updateListings = async (id, formData) => {
+  const route = `${url}/update/${id}`;
+  const { data } = await axiosInstance.patch(route, formData);
+  return data;
+};
+
 export default ListingService;

@@ -17,17 +17,20 @@ import { registerUpdateForms } from "../../store/actions/registerActions";
 import { StackActions } from "@react-navigation/native";
 import { Display } from "../../util";
 import SkeletonPlaceholder from "../Common/skeletonLoader";
+import { editRegisterUpdateForms } from "../../store/actions/EditListingActions/listingsActions";
 
 export default function Mapview({
   navigation,
   route: {
-    params: { coordinates },
+    params: { coordinates, type = null },
   },
 }) {
   const dispatch = useDispatch();
   const { reverveGeocode_data, reverveGeocode_loading, reverveGeocode_error } =
     useSelector((state) => state.reverseGeocoding);
   const { latitude, longitude } = coordinates;
+
+  console.log(type, "ddss");
 
   const [markerCoords, setMarkerCoords] = useState({
     latitude: latitude, // Initial latitude
@@ -49,7 +52,11 @@ export default function Mapview({
   };
 
   const handleplaceconfirmation = () => {
-    dispatch(registerUpdateForms("location", reverveGeocode_data));
+    if (type) {
+      dispatch(editRegisterUpdateForms("editLocation", reverveGeocode_data));
+    } else {
+      dispatch(registerUpdateForms("location", reverveGeocode_data));
+    }
     const popAction = StackActions.pop(2);
     navigation.dispatch(popAction);
   };
