@@ -8,6 +8,9 @@ import categoryQuestionsApiSlice from "./categories/categoryQuestionslice";
 import fileManagerSlice from "./auth/auth_uploadImg";
 import createlistingApiSlice from "./listings/createListing";
 import fetchlistingDetailsapiSlice from "./listings/fetchListingDetails";
+import updateBlockedDatesapislice from "./listings/updateBlockedDates";
+import editListingreducer from "./listings/editListings";
+import updateScheduledDatesApiSlice from "./listings/scheduleListing_slice";
 
 const appReducer = combineReducers({
   auth: authSlice,
@@ -19,6 +22,9 @@ const appReducer = combineReducers({
   fileManager: fileManagerSlice,
   createListings: createlistingApiSlice,
   ListingDetails: fetchlistingDetailsapiSlice,
+  updateblockedDates: updateBlockedDatesapislice,
+  editListings: editListingreducer,
+  updateScheduledListings: updateScheduledDatesApiSlice,
 });
 
 const rootReducer = (state, action) => {

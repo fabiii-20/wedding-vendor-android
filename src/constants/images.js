@@ -20,6 +20,11 @@ import BookingOutlineImage from "../../assets/BookingOutlineImage.png";
 import profileOutlineImage from "../../assets/profileOutlineImage.png";
 import phoneImg from "../../assets/phoneIcon.png";
 
+import editIcon from "../../assets/editIcon.png";
+import scheduleIcon from "../../assets/scheduleIcon.png";
+import blockedIcon from "../../assets/blockedIcon.png";
+import deleteIcon from "../../assets/deleteIcon.png";
+
 export default {
   ellipse,
   successImage,
@@ -42,4 +47,8 @@ export default {
   BookingOutlineImage,
   profileOutlineImage,
   phoneImg,
+  editIcon,
+  scheduleIcon,
+  blockedIcon,
+  deleteIcon,
 };

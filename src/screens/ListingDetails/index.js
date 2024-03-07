@@ -20,6 +20,8 @@ import { fetchListingDetails } from "../../store/listings/fetchListingDetails";
 import { Pagination } from "../../components/Common/swiperPagination";
 import TopBar from "../../navigation/Toptab/topTab";
 import ActivityLoader from "../../components/Common/ActivityLoader";
+import { EDIT_CONSTANTS } from "../../constants/GeneralContants";
+import { editaddnewIntervals } from "../../store/actions/EditListingActions/listingsActions";
 
 const ListingDetails = ({
   navigation,
@@ -30,6 +32,7 @@ const ListingDetails = ({
   const dispatch = useDispatch();
   const { ListingDetails_data, ListingDetails_loading, ListingDetails_error } =
     useSelector((state) => state.ListingDetails);
+  const [editButton, setEditButton] = useState(false);
 
   const [welcomeListIndex, setWelcomeListIndex] = useState(0);
 
@@ -40,27 +43,44 @@ const ListingDetails = ({
   const viewConfigRef = useRef({ viewAreaCoveragePercentThreshold: 50 });
 
   useEffect(() => {
-    dispatch(fetchListingDetails(id));
+    const fetchData = async () => {
+      try {
+        const originalPromiseResult = await dispatch(
+          fetchListingDetails(id)
+        ).unwrap();
+        dispatch(
+          editaddnewIntervals(originalPromiseResult?.data?.daysWithIntervals)
+        );
+      } catch (rejectedValueOrSerializedError) {
+        console.log("error--->", rejectedValueOrSerializedError);
+      }
+    };
+
+    fetchData();
   }, []);
 
   const renderItem = ({ item, index }) => {
     return (
       <ImageBackground source={{ uri: item }} style={styles.image}>
-        <TouchableOpacity
-          style={styles.backIcon}
-          onPress={() => {
-            navigation.goBack();
-          }}
-        >
-          <Ionicons name="arrow-back" size={24} color="black" />
-        </TouchableOpacity>
-        <View
-          style={{
-            alignItems: "center",
-            justifyContent: "center",
-            marginTop: "auto",
-          }}
-        >
+        <View style={styles.headerCont}>
+          <TouchableOpacity
+            style={styles.backIcon}
+            activeOpacity={0.7}
+            onPress={() => {
+              navigation.goBack();
+            }}
+          >
+            <Ionicons name="arrow-back" size={22} color="black" />
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.backIcon}
+            activeOpacity={0.7}
+            onPress={() => setEditButton(!editButton)}
+          >
+            <Entypo name="dots-three-vertical" size={16} color="black" />
+          </TouchableOpacity>
+        </View>
+        <View style={styles.imgSubcont}>
           <View style={styles.priceCont}>
             <Text style={styles.priceTxt}>₹{ListingDetails_data?.price}</Text>
           </View>
@@ -96,6 +116,30 @@ const ListingDetails = ({
             renderItem={renderItem}
           />
         </View>
+        {editButton && (
+          <View style={styles.editCont}>
+            {EDIT_CONSTANTS.map((item, index) => (
+              <TouchableOpacity
+                activeOpacity={0.7}
+                style={styles.editsubCont}
+                key={index}
+                onPress={() =>
+                  navigation.navigate(item?.onNext, {
+                    id: id,
+                  })
+                }
+              >
+                <Image
+                  source={item.image}
+                  style={styles.editImg}
+                  resizeMode="contain"
+                />
+                <Text style={styles.editTxt}>{item.title}</Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+        )}
+
         <View style={styles.subCont}>
           <Text style={styles.nameTxt}>{ListingDetails_data?.name}</Text>
           <Text style={styles.addressTxt}>{ListingDetails_data?.address}</Text>
@@ -119,6 +163,12 @@ const styles = StyleSheet.create({
   image: {
     width: Display.setWidth(100),
     height: "100%",
+  },
+
+  imgSubcont: {
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: "auto",
   },
   priceCont: {
     backgroundColor: "white",
@@ -145,16 +195,40 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.Poppins_500Medium,
     color: "#4F595B",
   },
+  headerCont: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    top: Display.height * 0.05,
+    marginHorizontal: Display.width * 0.03,
+  },
   backIcon: {
-    width: 45,
-    height: 45,
+    width: 35,
+    height: 35,
     opacity: 0.8,
     alignItems: "center",
     justifyContent: "center",
-    top: Display.height * 0.05,
-    left: Display.width * 0.03,
+
     backgroundColor: "white",
     borderRadius: 45 / 2,
+  },
+  editCont: {
+    borderRadius: 10,
+    flexDirection: "row",
+    paddingVertical: 10,
+    justifyContent: "space-around",
+    marginHorizontal: 20,
+    marginTop: 20,
+    borderWidth: 1,
+    borderColor: "#EBEBEB",
+  },
+  editsubCont: { alignItems: "center", gap: 5 },
+  editImg: {
+    width: 30,
+    height: 30,
+  },
+  editTxt: {
+    fontFamily: FONTS.Poppins_500Medium,
   },
 });
 

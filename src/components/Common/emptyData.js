@@ -3,17 +3,22 @@ import { View, Text, StyleSheet, ActivityIndicator } from "react-native";
 import PropTypes from "prop-types";
 import { COLORS, FONTS } from "../../constants";
 
-const EmptyStateMessage = ({ onLoading }) =>
+const EmptyStateMessage = ({ onLoading, emptyText }) =>
   onLoading ? (
     <ActivityIndicator size="large" color={COLORS.primary} />
   ) : (
     <View style={styles.container}>
-      <Text style={styles.text}>No data found</Text>
+      <Text style={styles.text}>{emptyText}</Text>
     </View>
   );
 
 EmptyStateMessage.propTypes = {
   onLoading: PropTypes.bool.isRequired,
+  emptyText: PropTypes.string,
+};
+
+EmptyStateMessage.defaultProps = {
+  emptyText: "No data found",
 };
 
 const styles = StyleSheet.create({

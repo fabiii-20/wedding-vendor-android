@@ -14,4 +14,16 @@ ListingService.fetchListingDetails = async (id) => {
   return data;
 };
 
+ListingService.updateBlockedDates = async (id, formData) => {
+  const route = `${url}/update/${id}/blocked-dates`;
+  const { data } = await axiosInstance.patch(route, formData);
+  return data;
+};
+
+ListingService.updateScheduleListings = async (id, formData) => {
+  const route = `${url}/${id}/schedule`;
+  const { data } = await axiosInstance.patch(route, formData);
+  return data;
+};
+
 export default ListingService;

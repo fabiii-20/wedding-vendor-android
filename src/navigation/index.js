@@ -41,6 +41,9 @@ import { useEffect } from "react";
 import ListingsPage from "../screens/Listings";
 import Mapview from "../components/Location/mapView";
 import ListingDetails from "../screens/ListingDetails";
+import BlockListings from "../components/EditListings/blockListings";
+import { FONTS } from "../constants";
+import EditScheduleListing from "../components/EditListings/scheduleEditListings";
 
 MaterialIcons.loadFont();
 Ionicons.loadFont();
@@ -93,6 +96,32 @@ function MyTabs() {
           <>
             <Stack.Screen name="Bottommenu" component={Bottomtabs} />
             <Stack.Screen name="ListingDetails" component={ListingDetails} />
+            <Stack.Screen
+              name="BlockedListing"
+              component={BlockListings}
+              options={{
+                headerShown: true,
+                title: "Block Dates",
+                headerTitleAlign: "center",
+                headerStyle: { elevation: 20 },
+                headerTitleStyle: {
+                  fontFamily: FONTS.Poppins_700Bold,
+                },
+              }}
+            />
+            <Stack.Screen
+              name="EditScheduleListings"
+              component={EditScheduleListing}
+              options={{
+                headerShown: true,
+                title: "Schedule Listing",
+                headerTitleAlign: "center",
+                headerStyle: { elevation: 20 },
+                headerTitleStyle: {
+                  fontFamily: FONTS.Poppins_700Bold,
+                },
+              }}
+            />
           </>
         ) : (
           <>
