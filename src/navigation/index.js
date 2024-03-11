@@ -45,6 +45,8 @@ import BlockListings from "../components/EditListings/blockListings";
 import { FONTS } from "../constants";
 import EditScheduleListing from "../components/EditListings/scheduleEditListings";
 import EditListings from "../components/EditListings/editListings";
+import DeleteListings from "../components/EditListings/deleteListing";
+import ProfilechangePassword from "../components/Profiles/changePassword";
 
 MaterialIcons.loadFont();
 Ionicons.loadFont();
@@ -79,8 +81,6 @@ function MyTabs() {
     (state) => state.auth
   );
   const dispatch = useDispatch();
-
-  console.log(token);
 
   useEffect(() => {
     dispatch(getTokenFromAsyncStorage());
@@ -129,6 +129,32 @@ function MyTabs() {
               options={{
                 headerShown: true,
                 title: "Edit Listings",
+                headerTitleAlign: "center",
+                headerStyle: { elevation: 20 },
+                headerTitleStyle: {
+                  fontFamily: FONTS.Poppins_700Bold,
+                },
+              }}
+            />
+            <Stack.Screen
+              name="DeleteListings"
+              component={DeleteListings}
+              options={{
+                headerShown: true,
+                title: "Delete Listings",
+                headerTitleAlign: "center",
+                headerStyle: { elevation: 20 },
+                headerTitleStyle: {
+                  fontFamily: FONTS.Poppins_700Bold,
+                },
+              }}
+            />
+            <Stack.Screen
+              name="changePassword"
+              component={ProfilechangePassword}
+              options={{
+                headerShown: true,
+                title: "Change Password",
                 headerTitleAlign: "center",
                 headerStyle: { elevation: 20 },
                 headerTitleStyle: {

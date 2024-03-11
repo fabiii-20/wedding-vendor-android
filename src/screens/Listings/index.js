@@ -14,27 +14,58 @@ import { Display, Seperator } from "../../util";
 import { COLORS, FONTS } from "../../constants";
 
 import { useDispatch, useSelector } from "react-redux";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { FetchListingData } from "../../store/listings/fetchListings";
 import EmptyStateMessage from "../../components/Common/emptyData";
 import SuccessCard from "../../components/Common/successCard";
-import { useNavigation } from "@react-navigation/native";
+import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import CardListing from "../../components/Listing/cardListing";
 import { Fetchcategorylist } from "../../store/categories/catergoryListslice";
+import { editfetchlistingsApiData } from "../../store/actions/EditListingActions/listingsActions";
+import { fetchListingDetails } from "../../store/listings/fetchListingDetails";
+import { useToast } from "react-native-toast-notifications";
 
 const ListingsPage = () => {
   const dispatch = useDispatch();
   const navigation = useNavigation();
-  const { Listings_data, Listing_loading, Listing_error } = useSelector(
+  const toast = useToast();
+
+  const { Listings_data, Listing_loading, Listings_TotalData } = useSelector(
     (state) => state.Listings
   );
+  const [page, setPage] = useState(1);
+
+  const { categoryList_data } = useSelector((state) => state.CategoryList);
 
   const [refreshing, setRefreshing] = useState(false);
 
-  useEffect(() => {
-    dispatch(FetchListingData());
-    dispatch(Fetchcategorylist());
-  }, []);
+  useFocusEffect(
+    useCallback(() => {
+      setPage(1);
+      dispatch(FetchListingData({ page: 1, refreshing: true }));
+      dispatch(Fetchcategorylist());
+    }, [dispatch])
+  );
+
+  const handleScheduledListings = async (id) => {
+    try {
+      const originalPromiseResult = await dispatch(
+        fetchListingDetails(id)
+      ).unwrap();
+
+      dispatch(
+        editfetchlistingsApiData(originalPromiseResult?.data, categoryList_data)
+      );
+      navigation.navigate("EditScheduleListings", {
+        id: id,
+      });
+    } catch (rejectedValueOrSerializedError) {
+      toast.show(rejectedValueOrSerializedError, {
+        type: "danger",
+        placement: "top",
+      });
+    }
+  };
 
   const renderItems = ({ item, index }) => {
     return (
@@ -44,18 +75,45 @@ const ListingsPage = () => {
         price={item?.price}
         categoryName={item?.categoryName}
         address={item?.address}
+        listingID={item?._id}
         onPress={() =>
           navigation.navigate("ListingDetails", {
-            id: item._id,
+            id: item?._id,
           })
         }
+        onSchedulePress={() => handleScheduledListings(item?._id)}
       />
     );
   };
 
-  const onRefresh = async () => {
+  const onRefresh = useCallback(async () => {
+    setPage(1);
     setRefreshing(true);
-    dispatch(FetchListingData()).then(() => setRefreshing(false));
+    dispatch(FetchListingData({ page: 1, refreshing: true }))
+      .unwrap()
+      .then((originalPromiseResult) => {
+        setRefreshing(false);
+      })
+      .catch((rejectedValueOrSerializedError) => {
+        setRefreshing(false);
+      });
+  }, [refreshing]);
+
+  const fetchData = () => {
+    dispatch(FetchListingData({ page: page + 1 }));
+    setPage(page + 1);
+  };
+
+  const fetchNextPage = () => {
+    if (Listings_data?.length < Listings_TotalData && !Listing_loading) {
+      fetchData();
+    }
+  };
+
+  const ListEndLoader = () => {
+    if (Listings_data?.length < Listings_TotalData) {
+      return <ActivityIndicator size="large" color={COLORS.primary} />;
+    }
   };
 
   return (
@@ -85,6 +143,11 @@ const ListingsPage = () => {
             />
           )
         }
+        scrollEventThrottle={16}
+        onEndReachedThreshold={0.1}
+        initialNumToRender={10}
+        onEndReached={fetchNextPage}
+        ListFooterComponent={ListEndLoader}
       />
       <TouchableOpacity
         style={Styles.cartIcon}

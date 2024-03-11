@@ -12,6 +12,7 @@ import updateBlockedDatesapislice from "./listings/updateBlockedDates";
 import editListingreducer from "./listings/editListings";
 import updateScheduledDatesApiSlice from "./listings/scheduleListing_slice";
 import updatelistingApiSlice from "./listings/updateListings";
+import deleteListingsapiSlice from "./listings/deleteListings";
 
 const appReducer = combineReducers({
   auth: authSlice,
@@ -27,6 +28,7 @@ const appReducer = combineReducers({
   editListings: editListingreducer,
   updateScheduledListings: updateScheduledDatesApiSlice,
   updateListings: updatelistingApiSlice,
+  DeleteListings: deleteListingsapiSlice,
 });
 
 const rootReducer = (state, action) => {

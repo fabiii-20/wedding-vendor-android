@@ -88,11 +88,20 @@ const Description = () => {
 
   const renderDates = ({ item, index }) => {
     return (
-      <View
-        style={[styles.slotCont, { paddingHorizontal: 20, borderRadius: 20 }]}
-      >
-        <Text style={styles.dayTxt}>{item.date}</Text>
-      </View>
+      <FlatList
+        data={item?.removedDates}
+        keyExtractor={item.date}
+        renderItem={({ item, index }) => (
+          <View
+            style={[
+              styles.slotCont,
+              { paddingHorizontal: 20, borderRadius: 20 },
+            ]}
+          >
+            <Text style={styles.dayTxt}>{item.date}</Text>
+          </View>
+        )}
+      />
     );
   };
 

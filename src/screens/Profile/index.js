@@ -9,11 +9,14 @@ import {
 } from "react-native";
 import { COLORS, FONTS, images } from "../../constants";
 import { Display, Seperator } from "../../util";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { logout } from "../../store/auth/authSlice";
 
-const Profile = () => {
+const Profile = ({ navigation }) => {
   const dispatch = useDispatch();
+
+  const { token } = useSelector((state) => state.auth);
+
   return (
     <View style={Styles.container}>
       <StatusBar translucent backgroundColor="transparent" />
@@ -34,10 +37,16 @@ const Profile = () => {
         </View>
       </ImageBackground>
       <Seperator height={Display.setHeight(6)} />
-
-      <Text style={Styles.usernameTxt}>User Name</Text>
+      <Text style={Styles.usernameTxt}>{token?.user?.name}</Text>
       <Seperator height={Display.setHeight(2)} />
-      <TouchableOpacity style={Styles.buttonsCont}>
+      <TouchableOpacity
+        style={Styles.buttonsCont}
+        onPress={() =>
+          navigation.navigate("Bottommenu", {
+            screen: "Listings",
+          })
+        }
+      >
         <Image
           style={Styles.buttonImg}
           source={images.listingOutlineImage}
@@ -45,7 +54,14 @@ const Profile = () => {
         />
         <Text style={Styles.buttonTxt}>Listings</Text>
       </TouchableOpacity>
-      <TouchableOpacity style={Styles.buttonsCont}>
+      <TouchableOpacity
+        style={Styles.buttonsCont}
+        onPress={() =>
+          navigation.navigate("Bottommenu", {
+            screen: "Bookings",
+          })
+        }
+      >
         <Image
           style={Styles.buttonImg}
           source={images.BookingOutlineImage}
@@ -61,7 +77,11 @@ const Profile = () => {
         />
         <Text style={Styles.buttonTxt}>Account</Text>
       </TouchableOpacity>
-      <TouchableOpacity style={Styles.buttonsCont}>
+      <TouchableOpacity
+        style={Styles.buttonsCont}
+        activeOpacity={0.7}
+        onPress={() => navigation.navigate("changePassword")}
+      >
         <Image
           style={Styles.buttonImg}
           source={images.privacyImage}

@@ -3,9 +3,9 @@ import ListingService from "../../services/fetchListing";
 
 export const FetchListingData = createAsyncThunk(
   "listings/fetchListings",
-  async (_, { rejectWithValue }) => {
+  async ({ page }, { rejectWithValue }) => {
     try {
-      const data = await ListingService.fetchListings();
+      const data = await ListingService.fetchListings(page);
       return data;
     } catch (error) {
       return rejectWithValue(error);
@@ -18,6 +18,7 @@ export const listingApiSlice = createSlice({
   initialState: {
     Listings_data: [],
     Listing_loading: false,
+    Listings_TotalData: 0,
     Listing_error: null,
   },
   reducers: {},
@@ -27,7 +28,26 @@ export const listingApiSlice = createSlice({
         state.Listing_loading = true;
       })
       .addCase(FetchListingData.fulfilled, (state, action) => {
-        state.Listings_data = action.payload.data;
+        const newData = action.payload.data;
+        const isRefreshing = action.meta.arg.refreshing;
+
+        if (isRefreshing) {
+          state.Listings_data = newData;
+        } else {
+          newData.forEach((newItem) => {
+            const index = state.Listings_data.findIndex(
+              (existingItem) => existingItem?._id === newItem?._id
+            );
+
+            if (index !== -1) {
+              state.Listings_data[index] = newItem;
+            } else {
+              state.Listings_data.push(newItem);
+            }
+          });
+        }
+
+        state.Listings_TotalData = action.payload?.total;
         state.Listing_loading = false;
         state.Listing_error = null;
       })

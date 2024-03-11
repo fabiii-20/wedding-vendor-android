@@ -19,7 +19,7 @@ export const EDIT_CONSTANTS = [
   {
     title: "Delete",
     image: images.deleteIcon,
-    onNext: "Delete",
+    onNext: "DeleteListings",
   },
 ];
 

@@ -382,7 +382,7 @@ const ScheduleListing = ({ navigation }) => {
           value={new Date()}
           mode="time"
           is24Hour={true}
-          display="default"
+          display="spinner"
           onChange={onChange}
         />
       )}

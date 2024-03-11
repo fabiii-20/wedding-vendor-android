@@ -35,6 +35,7 @@ import {
 } from "../../store/actions/EditListingActions/listingsActions";
 import { updateScheduleListingsDates } from "../../store/listings/scheduleListing_slice";
 import { editListingFormData } from "../../helpers/editListingHelper";
+import ActivityLoader from "../Common/ActivityLoader";
 
 const EditScheduleListing = ({
   navigation,
@@ -191,7 +192,7 @@ const EditScheduleListing = ({
           }}
         >
           {items.map((item, index) => (
-            <Picker.Item label={item.label} value={item.value} />
+            <Picker.Item label={item.label} value={item.value} key={index} />
           ))}
         </Picker>
       </View>
@@ -266,7 +267,7 @@ const EditScheduleListing = ({
                 Total Slots
               </Text>
               {item?.intervals?.map((intervals, intervalIndex) => (
-                <View style={[styles.searchContainer]}>
+                <View style={[styles.searchContainer]} key={intervalIndex}>
                   <TextInput
                     style={[styles.placeHolderText]}
                     value={intervals?.totalSlots}
@@ -283,12 +284,6 @@ const EditScheduleListing = ({
                   />
                 </View>
               ))}
-              {/* <Pressable
-                style={[styles.intervalButt]}
-                onPress={() => handleSlotSubmit(index)}
-              >
-                <Text style={styles.LoginButton}>Add Slots</Text>
-              </Pressable> */}
             </>
           )}
 

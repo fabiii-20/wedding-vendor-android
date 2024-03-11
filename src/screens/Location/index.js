@@ -22,11 +22,11 @@ const GOOGLE_MAPS_API_KEY = process.env.EXPO_PUBLIC_API_KEY;
 
 const LocationPage = ({
   navigation,
-  route: {
-    params: { route = null },
-  },
+  route: { params: { route } = { route: null } },
 }) => {
   const dispatch = useDispatch();
+
+  console.log(route);
 
   const reverseGeocoding = async (location) => {
     dispatch(

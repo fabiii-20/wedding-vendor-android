@@ -1,5 +1,6 @@
 import React from "react";
 import {
+  ActivityIndicator,
   Image,
   Pressable,
   StyleSheet,
@@ -11,6 +12,9 @@ import { Display } from "../../util";
 import { FONTS } from "../../constants/fonts";
 import { Ionicons } from "@expo/vector-icons";
 import { COLORS } from "../../constants";
+import PropTypes from "prop-types";
+import { useNavigation } from "@react-navigation/native";
+import { useSelector } from "react-redux";
 
 const CardListing = ({
   categoryImages,
@@ -18,8 +22,21 @@ const CardListing = ({
   price,
   categoryName,
   address,
+  listingID,
   onPress,
+  onSchedulePress,
 }) => {
+  const { ListingDetails_loading, ListingDetails_ID } = useSelector(
+    (state) => state.ListingDetails
+  );
+
+  const isIndicatorLoading = (id) => {
+    if (ListingDetails_loading && id === ListingDetails_ID) {
+      return true;
+    }
+    return false;
+  };
+
   return (
     <TouchableOpacity
       activeOpacity={0.7}
@@ -37,17 +54,35 @@ const CardListing = ({
       </View>
       <View style={styles.divider} />
       <View style={styles.buttonCont}>
-        <Pressable style={styles.buttonsubCont}>
+        <TouchableOpacity style={styles.buttonsubCont} activeOpacity={0.7}>
           <Text style={styles.buttonTxt}>Bookings</Text>
-        </Pressable>
-        <Pressable style={styles.buttonsubCont2}>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={styles.buttonsubCont2}
+          activeOpacity={0.7}
+          onPress={onSchedulePress}
+        >
+          {isIndicatorLoading(listingID) && (
+            <ActivityIndicator size="small" color={COLORS.primary} />
+          )}
           <Text style={[styles.buttonTxt, { color: COLORS.primary }]}>
             Schedule
           </Text>
-        </Pressable>
+        </TouchableOpacity>
       </View>
     </TouchableOpacity>
   );
+};
+
+CardListing.propTypes = {
+  categoryImages: PropTypes.arrayOf(PropTypes.string).isRequired,
+  name: PropTypes.string.isRequired,
+  price: PropTypes.number.isRequired,
+  categoryName: PropTypes.string.isRequired,
+  address: PropTypes.string.isRequired,
+  listingID: PropTypes.string.isRequired,
+  onPress: PropTypes.func.isRequired,
+  onSchedulePress: PropTypes.func.isRequired,
 };
 
 const styles = StyleSheet.create({
@@ -111,6 +146,8 @@ const styles = StyleSheet.create({
   },
   buttonsubCont2: {
     flex: 1,
+    flexDirection: "row",
+    gap: 5,
     borderWidth: 1,
     borderColor: COLORS.primary,
     backgroundColor: "white",
@@ -118,6 +155,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     paddingHorizontal: 20,
     alignItems: "center",
+    justifyContent: "center",
     borderRadius: 5,
   },
   buttonTxt: {

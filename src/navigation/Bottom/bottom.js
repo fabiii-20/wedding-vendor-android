@@ -13,6 +13,7 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { COLORS, FONTS, images } from "../../constants";
 import Profile from "../../screens/Profile";
 import ListingsPage from "../../screens/Listings";
+import BookingsPage from "../../screens/Bookings";
 
 function HomeScreen() {
   return (
@@ -119,6 +120,7 @@ export default function Bottomtabs() {
     <>
       <StatusBar barStyle="dark-content" backgroundColor="white" translucent />
       <Tab.Navigator
+        initialRouteName="Listings"
         tabBar={(props) => <MyTabBar {...props} />}
         screenOptions={{
           headerStyle: {
@@ -162,7 +164,7 @@ export default function Bottomtabs() {
         />
         <Tab.Screen
           name="Bookings"
-          component={SettingsScreen}
+          component={BookingsPage}
           options={{
             tabBarLabel: "Bookings",
             tabBarIcon: ({ focused }) =>

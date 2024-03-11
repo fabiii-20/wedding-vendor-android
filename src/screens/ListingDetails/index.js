@@ -25,7 +25,6 @@ import {
   editaddnewIntervals,
   editfetchlistingsApiData,
 } from "../../store/actions/EditListingActions/listingsActions";
-import { Fetchcategorylist } from "../../store/categories/catergoryListslice";
 
 const ListingDetails = ({
   navigation,
@@ -54,9 +53,7 @@ const ListingDetails = ({
         const originalPromiseResult = await dispatch(
           fetchListingDetails(id)
         ).unwrap();
-        // dispatch(
-        //   editaddnewIntervals(originalPromiseResult?.data?.daysWithIntervals)
-        // );
+
         dispatch(
           editfetchlistingsApiData(
             originalPromiseResult?.data,

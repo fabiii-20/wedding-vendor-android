@@ -19,12 +19,14 @@ export const fetchlistingDetailsapiSlice = createSlice({
     ListingDetails_data: [],
     ListingDetails_loading: false,
     ListingDetails_error: null,
+    ListingDetails_ID: null,
   },
   reducers: {},
   extraReducers: (builder) => {
     builder
-      .addCase(fetchListingDetails.pending, (state) => {
+      .addCase(fetchListingDetails.pending, (state, action) => {
         state.ListingDetails_loading = true;
+        state.ListingDetails_ID = action?.meta?.arg;
       })
       .addCase(fetchListingDetails.fulfilled, (state, action) => {
         state.ListingDetails_data = action.payload.data;

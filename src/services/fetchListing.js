@@ -4,8 +4,14 @@ const ListingService = {};
 
 const url = "/listing";
 
-ListingService.fetchListings = async () => {
-  const { data } = await axiosInstance.get(url);
+ListingService.fetchListings = async (page) => {
+  console.log("page from listing-->", page);
+  const { data } = await axiosInstance.get(url, {
+    params: {
+      page: page,
+      limit: 5,
+    },
+  });
   return data;
 };
 
@@ -29,6 +35,12 @@ ListingService.updateScheduleListings = async (id, formData) => {
 ListingService.updateListings = async (id, formData) => {
   const route = `${url}/update/${id}`;
   const { data } = await axiosInstance.patch(route, formData);
+  return data;
+};
+
+ListingService.deleteListings = async (id, formData) => {
+  const route = `${url}/${id}`;
+  const { data } = await axiosInstance.delete(route, formData);
   return data;
 };
 
