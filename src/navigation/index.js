@@ -47,6 +47,7 @@ import EditScheduleListing from "../components/EditListings/scheduleEditListings
 import EditListings from "../components/EditListings/editListings";
 import DeleteListings from "../components/EditListings/deleteListing";
 import ProfilechangePassword from "../components/Profiles/changePassword";
+import BookingDetailsPage from "../screens/BookingDetails";
 
 MaterialIcons.loadFont();
 Ionicons.loadFont();
@@ -81,6 +82,8 @@ function MyTabs() {
     (state) => state.auth
   );
   const dispatch = useDispatch();
+
+  console.log("from navigation index-->", token);
 
   useEffect(() => {
     dispatch(getTokenFromAsyncStorage());
@@ -155,6 +158,19 @@ function MyTabs() {
               options={{
                 headerShown: true,
                 title: "Change Password",
+                headerTitleAlign: "center",
+                headerStyle: { elevation: 20 },
+                headerTitleStyle: {
+                  fontFamily: FONTS.Poppins_700Bold,
+                },
+              }}
+            />
+            <Stack.Screen
+              name="BookingDetails"
+              component={BookingDetailsPage}
+              options={{
+                headerShown: true,
+                title: "Booking Details",
                 headerTitleAlign: "center",
                 headerStyle: { elevation: 20 },
                 headerTitleStyle: {

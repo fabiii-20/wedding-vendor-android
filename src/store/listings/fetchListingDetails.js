@@ -36,6 +36,7 @@ export const fetchlistingDetailsapiSlice = createSlice({
       .addCase(fetchListingDetails.rejected, (state, action) => {
         state.ListingDetails_loading = false;
         state.ListingDetails_error = action.payload;
+        state.ListingDetails_data = [];
       });
   },
 });

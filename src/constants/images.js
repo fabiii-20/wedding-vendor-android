@@ -25,6 +25,9 @@ import scheduleIcon from "../../assets/scheduleIcon.png";
 import blockedIcon from "../../assets/blockedIcon.png";
 import deleteIcon from "../../assets/deleteIcon.png";
 
+import sortIcon from "../../assets/sortIcon.png";
+import filterIcon from "../../assets/filterIcon.png";
+
 export default {
   ellipse,
   successImage,
@@ -51,4 +54,6 @@ export default {
   scheduleIcon,
   blockedIcon,
   deleteIcon,
+  sortIcon,
+  filterIcon,
 };

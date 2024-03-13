@@ -35,6 +35,8 @@ import com.th3rdwave.safeareacontext.SafeAreaContextPackage;
 import com.swmansion.rnscreens.RNScreensPackage;
 // react-native-webview
 import com.reactnativecommunity.webview.RNCWebViewPackage;
+// react-native-reanimated
+import com.swmansion.reanimated.ReanimatedPackage;
 
 public class PackageList {
   private Application application;
@@ -91,7 +93,8 @@ public class PackageList {
       new PagerViewPackage(),
       new SafeAreaContextPackage(),
       new RNScreensPackage(),
-      new RNCWebViewPackage()
+      new RNCWebViewPackage(),
+      new ReanimatedPackage()
     ));
   }
 }

@@ -12,7 +12,10 @@ import { COLORS, FONTS } from "../../constants";
 import Description from "../../components/ListingDetails/description";
 import { ScrollView } from "react-native-gesture-handler";
 import { useRef } from "react";
-import BookingPage from "../../components/ListingDetails/booking";
+import BookingPendings from "../../components/Bookings/BookingsTabs/bookingPending";
+import PropTypes from "prop-types";
+import BookingConfirmed from "../../components/Bookings/BookingsTabs/bookingConfirmed";
+import BookingRejected from "../../components/Bookings/BookingsTabs/bookingsRejected";
 
 function HomeScreen() {
   return (
@@ -24,7 +27,7 @@ function HomeScreen() {
         backgroundColor: "white",
       }}
     >
-      <Text>pending!</Text>
+      <Text>pending</Text>
     </View>
   );
 }
@@ -90,7 +93,7 @@ function MyBookingTabBar({ state, descriptors, navigation, position }) {
                 opacity,
                 color: isFocused ? "white" : "#535353",
                 fontFamily: FONTS.Poppins_600SemiBold,
-                fontSize: 15,
+                fontSize: 14,
               }}
             >
               {label}
@@ -104,15 +107,40 @@ function MyBookingTabBar({ state, descriptors, navigation, position }) {
 
 const Tab = createMaterialTopTabNavigator();
 
-export default function BookingsTabs() {
+export default function BookingsTabs({ sortonPress, filteronPress }) {
   return (
     <Tab.Navigator
       tabBar={(props) => <MyBookingTabBar {...props} />}
       scrollEventThrottle={16}
+      screenOptions={{ lazy: true }}
     >
-      <Tab.Screen name="Pending" component={HomeScreen} />
-      <Tab.Screen name="Confirmed" component={HomeScreen} />
-      <Tab.Screen name="Rejected" component={HomeScreen} />
+      <Tab.Screen
+        name="Pending"
+        children={() => (
+          <BookingPendings
+            sortonPress={sortonPress}
+            filteronPress={filteronPress}
+          />
+        )}
+      />
+      <Tab.Screen
+        name="Confirmed"
+        children={() => (
+          <BookingConfirmed
+            sortonPress={sortonPress}
+            filteronPress={filteronPress}
+          />
+        )}
+      />
+      <Tab.Screen
+        name="Rejected"
+        children={() => (
+          <BookingRejected
+            sortonPress={sortonPress}
+            filteronPress={filteronPress}
+          />
+        )}
+      />
     </Tab.Navigator>
   );
 }
@@ -131,3 +159,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 15,
   },
 });
+
+BookingsTabs.propTypes = {
+  sortonPress: PropTypes.func.isRequired,
+  filteronPress: PropTypes.func.isRequired,
+};

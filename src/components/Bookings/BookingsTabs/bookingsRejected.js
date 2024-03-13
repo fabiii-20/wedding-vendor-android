@@ -1,0 +1,112 @@
+import {
+  View,
+  StatusBar,
+  StyleSheet,
+  Text,
+  Image,
+  TouchableOpacity,
+  ScrollView,
+  ActivityIndicator,
+  FlatList,
+  RefreshControl,
+} from "react-native";
+import { COLORS, FONTS, images } from "../../../constants";
+import { Display, Seperator } from "../../../util";
+import { useToast } from "react-native-toast-notifications";
+import { useDispatch, useSelector } from "react-redux";
+import FilterTabs from "../BookingFilters/filterTabs";
+import PropTypes from "prop-types";
+import { useCallback, useEffect, useState } from "react";
+import { FetchBookingsData } from "../../../store/bookings/bookings";
+import EmptyStateMessage from "../../Common/emptyData";
+import CardBookings from "../CardBookings/cardBookings";
+import Generalstyles from "../../../constants/Genstyles";
+import { useFocusEffect } from "@react-navigation/native";
+import ActivityLoader from "../../Common/ActivityLoader";
+
+const BookingRejected = ({ sortonPress, filteronPress }) => {
+  const dispatch = useDispatch();
+  const { Bookings_data, Bookings_loading, Bookings_error } = useSelector(
+    (state) => state.BookingsList
+  );
+  const [isLoading, setIsLoading] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
+
+  useFocusEffect(
+    useCallback(() => {
+      setIsLoading(true);
+      dispatch(FetchBookingsData({ status: "rejected" })).then(() =>
+        setIsLoading(false)
+      );
+    }, [])
+  );
+
+  const onRefresh = useCallback(async () => {
+    setRefreshing(true);
+    dispatch(FetchBookingsData({ status: "rejected" })).then(() =>
+      setRefreshing(false)
+    );
+  }, [refreshing]);
+
+  const renderItems = ({ item, index }) => {
+    return (
+      <CardBookings
+        Listings={item?.items}
+        createdDate={item?.createdAt}
+        bookingNumber={item?.bookingNumber}
+        customerName={item?.customerName}
+        customerEmail={item?.customerEmail}
+        customerPhone={item?.customerPhoneNo}
+        onPress={() => console.log("yes preseed")}
+      />
+    );
+  };
+
+  return (
+    <View style={styles.container}>
+      <FilterTabs sortonPress={sortonPress} filteronPress={filteronPress} />
+      {isLoading ? (
+        <ActivityLoader />
+      ) : (
+        <FlatList
+          contentContainerStyle={Generalstyles.flatlistCont}
+          data={Bookings_data}
+          keyExtractor={(item) => item?._id}
+          renderItem={renderItems}
+          refreshControl={
+            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+          }
+          ListEmptyComponent={() => (
+            <EmptyStateMessage onLoading={Bookings_loading} />
+          )}
+        />
+      )}
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "white",
+  },
+  filterCont: {
+    marginHorizontal: 10,
+    marginVertical: 10,
+  },
+  sheetcontainer: {
+    flex: 1,
+    padding: 24,
+  },
+  contentContainer: {
+    flex: 1,
+    alignItems: "center",
+  },
+});
+
+BookingRejected.propTypes = {
+  sortonPress: PropTypes.func.isRequired,
+  filteronPress: PropTypes.func.isRequired,
+};
+
+export default BookingRejected;

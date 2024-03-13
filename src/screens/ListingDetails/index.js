@@ -33,6 +33,9 @@ const ListingDetails = ({
   },
 }) => {
   const dispatch = useDispatch();
+
+  console.log(id);
+
   const { ListingDetails_data, ListingDetails_loading, ListingDetails_error } =
     useSelector((state) => state.ListingDetails);
   const { categoryList_data } = useSelector((state) => state.CategoryList);

@@ -151,6 +151,7 @@ const ListingsPage = () => {
       />
       <TouchableOpacity
         style={Styles.cartIcon}
+        activeOpacity={0.7}
         onPress={() => {
           navigation.navigate("BusinessType", { isSkip: true });
         }}
