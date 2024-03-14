@@ -25,6 +25,8 @@ import {
   editaddnewIntervals,
   editfetchlistingsApiData,
 } from "../../store/actions/EditListingActions/listingsActions";
+import { FetchListingData } from "../../store/listings/fetchListings";
+import { FetchBookingsData } from "../../store/bookings/bookings";
 
 const ListingDetails = ({
   navigation,
@@ -33,8 +35,6 @@ const ListingDetails = ({
   },
 }) => {
   const dispatch = useDispatch();
-
-  console.log(id);
 
   const { ListingDetails_data, ListingDetails_loading, ListingDetails_error } =
     useSelector((state) => state.ListingDetails);
@@ -49,6 +49,16 @@ const ListingDetails = ({
     setWelcomeListIndex(changed[0].index);
   });
   const viewConfigRef = useRef({ viewAreaCoveragePercentThreshold: 50 });
+
+  useEffect(() => {
+    dispatch(
+      FetchBookingsData({
+        filters: {
+          listingId: id,
+        },
+      })
+    );
+  }, []);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -112,7 +122,11 @@ const ListingDetails = ({
 
   return (
     <View style={styles.container}>
-      <StatusBar translucent backgroundColor="transparent" />
+      <StatusBar
+        translucent
+        barStyle="light-content"
+        backgroundColor="transparent"
+      />
       <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
         <View style={styles.wrapper}>
           <FlatList

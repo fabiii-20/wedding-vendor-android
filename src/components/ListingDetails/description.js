@@ -180,7 +180,7 @@ const Description = () => {
         />
       </View>
 
-      <View style={styles.catergoryCont}>
+      {/* <View style={styles.catergoryCont}>
         <Text style={styles.catgTitleTxt}>Blocked Dates:</Text>
 
         <FlatList
@@ -188,7 +188,7 @@ const Description = () => {
           data={ListingDetails_data?.BlockedDates}
           renderItem={renderDates}
         />
-      </View>
+      </View> */}
     </ScrollView>
   );
 };

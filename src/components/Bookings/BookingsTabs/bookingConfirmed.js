@@ -79,6 +79,7 @@ const BookingConfirmed = ({ sortonPress, filteronPress }) => {
       ) : (
         <FlatList
           contentContainerStyle={Generalstyles.flatlistCont}
+          disableVirtualization
           data={Bookings_data}
           keyExtractor={(item) => item?._id}
           renderItem={renderItems}

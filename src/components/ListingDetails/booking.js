@@ -17,16 +17,23 @@ import { Display, Seperator } from "../../util";
 import { COLORS, FONTS, images } from "../../constants";
 import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import Generalstyles from "../../constants/Genstyles";
 
 const BookingPage = () => {
-  return (
-    <View style={styles.container}>
+  const { Bookings_data, Bookings_loading, Bookings_error } = useSelector(
+    (state) => state.BookingsList
+  );
+
+  const renderItems = ({ item, index }) => {
+    console.log(item);
+    return (
       <View style={styles.subCont}>
+        <Text style={styles.nameTxt}>Booking Id : {item?.bookingNumber}</Text>
         <Text style={styles.nameTxt}>
-          Name : <Text style={styles.namehoverTxt}>test123</Text>
+          Name : <Text style={styles.namehoverTxt}>{item?.customerName}</Text>
         </Text>
         <Text style={styles.nameTxt}>
-          Email : <Text style={styles.namehoverTxt}>test123@gmail.com</Text>
+          Email : <Text style={styles.namehoverTxt}>{item?.customerEmail}</Text>
         </Text>
         <Text style={styles.nameTxt}>
           Date :{" "}
@@ -36,7 +43,7 @@ const BookingPage = () => {
               { fontFamily: FONTS.Poppins_600SemiBold, color: COLORS.primary },
             ]}
           >
-            22 July
+            {item?.customerId}
           </Text>
         </Text>
         <View style={styles.buttonCont}>
@@ -53,7 +60,26 @@ const BookingPage = () => {
           </Pressable>
         </View>
       </View>
-    </View>
+    );
+  };
+
+  return (
+    <ScrollView
+      nestedScrollEnabled={true}
+      showsVerticalScrollIndicator={false}
+      style={styles.container}
+    >
+      <FlatList
+        contentContainerStyle={Generalstyles.flatlistCont}
+        scrollEnabled={false}
+        data={Bookings_data}
+        keyExtractor={(item) => item?._id}
+        renderItem={renderItems}
+        ListEmptyComponent={() => (
+          <EmptyStateMessage onLoading={Bookings_loading} />
+        )}
+      />
+    </ScrollView>
   );
 };
 
@@ -94,7 +120,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: COLORS.primary,
     // marginHorizontal: 10,
-    paddingVertical: 10,
+    paddingVertical: 5,
     paddingHorizontal: 20,
     alignItems: "center",
     borderRadius: 20,
@@ -106,7 +132,7 @@ const styles = StyleSheet.create({
     borderColor: "#14C61B",
     backgroundColor: "#14C61B",
     // marginHorizontal: 10,
-    paddingVertical: 10,
+    paddingVertical: 5,
     paddingHorizontal: 20,
     alignItems: "center",
     gap: 5,

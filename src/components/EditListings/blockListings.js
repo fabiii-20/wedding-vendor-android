@@ -114,9 +114,20 @@ const BlockListings = ({
 
   const renderDates = ({ item, index }) => {
     return (
-      <View style={[styles.slotCont]}>
-        <Text style={styles.dayTxt}>{item.date}</Text>
-      </View>
+      <FlatList
+        data={item?.removedDates}
+        keyExtractor={(item) => item?._id}
+        renderItem={({ item, index }) => (
+          <View
+            style={[
+              styles.slotCont,
+              { paddingHorizontal: 20, borderRadius: 20 },
+            ]}
+          >
+            <Text style={styles.dayTxt}>{item.date}</Text>
+          </View>
+        )}
+      />
     );
   };
   return (
@@ -161,11 +172,10 @@ const BlockListings = ({
           <Text style={styles.catgTitleTxt}>Blocked Dates:</Text>
 
           <FlatList
-            scrollEnabled={false}
-            numColumns={2}
+            horizontal
             data={ListingDetails_data?.BlockedDates}
             renderItem={renderDates}
-            keyExtractor={(item) => item}
+            keyExtractor={(item) => item?._id}
             ListEmptyComponent={
               <EmptyStateMessage
                 onLoading={ListingDetails_loading}

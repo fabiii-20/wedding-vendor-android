@@ -14,6 +14,7 @@ import { COLORS, FONTS, images } from "../../constants";
 import Profile from "../../screens/Profile";
 import ListingsPage from "../../screens/Listings";
 import BookingsPage from "../../screens/Bookings";
+import Home from "../../screens/Home";
 
 function HomeScreen() {
   return (
@@ -142,7 +143,7 @@ export default function Bottomtabs() {
       >
         <Tab.Screen
           name="Home"
-          component={HomeScreen}
+          component={Home}
           options={{
             headerShown: false,
             tabBarLabel: "Home",
