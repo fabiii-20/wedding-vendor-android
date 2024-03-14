@@ -3,9 +3,9 @@ import bookingService from "../../services/bookings";
 
 export const FetchBookingsData = createAsyncThunk(
   "bookings/fetchbookings",
-  async ({ status }, { rejectWithValue }) => {
+  async ({ status, filters }, { rejectWithValue }) => {
     try {
-      const { data } = await bookingService.fetchbookings(status);
+      const { data } = await bookingService.fetchbookings(status, filters);
       return data;
     } catch (error) {
       return rejectWithValue(error);

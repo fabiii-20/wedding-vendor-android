@@ -21,12 +21,18 @@ import { FetchBookingsData } from "../../../store/bookings/bookings";
 import EmptyStateMessage from "../../Common/emptyData";
 import CardBookings from "../CardBookings/cardBookings";
 import Generalstyles from "../../../constants/Genstyles";
-import { useFocusEffect, useNavigation } from "@react-navigation/native";
+import {
+  useFocusEffect,
+  useNavigation,
+  useRoute,
+} from "@react-navigation/native";
 import ActivityLoader from "../../Common/ActivityLoader";
+import { FilterBookingsUpdateForms } from "../../../store/actions/BookingActions/BookingActions";
 
 const BookingConfirmed = ({ sortonPress, filteronPress }) => {
   const dispatch = useDispatch();
   const navigation = useNavigation();
+  const route = useRoute();
 
   const [isLoading, setIsLoading] = useState(false);
   const { Bookings_data, Bookings_loading, Bookings_error } = useSelector(
@@ -37,6 +43,7 @@ const BookingConfirmed = ({ sortonPress, filteronPress }) => {
   useFocusEffect(
     useCallback(() => {
       setIsLoading(true);
+      dispatch(FilterBookingsUpdateForms("tabName", route?.name));
       dispatch(FetchBookingsData({ status: "confirmed" })).then(() =>
         setIsLoading(false)
       );

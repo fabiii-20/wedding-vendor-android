@@ -16,16 +16,24 @@ import { useToast } from "react-native-toast-notifications";
 import { useDispatch, useSelector } from "react-redux";
 import { useState } from "react";
 import DateTimePicker from "@react-native-community/datetimepicker";
+import { Dropdown } from "react-native-element-dropdown";
+
 import dayjs from "dayjs";
+import { FilterBookingsUpdateForms } from "../../../store/actions/BookingActions/BookingActions";
 
 const BookingFilters = () => {
+  const dispatch = useDispatch();
+
   const [dataField, setdataField] = useState("");
   const [show, setShow] = useState(false);
 
-  const [selectedTime, setselectedTime] = useState({
-    fromDate: "",
-    toDate: "",
-  });
+  const { catergoriesListing_data, catergoriesListing_loading } = useSelector(
+    (state) => state.Listings
+  );
+
+  const { fromDate, toDate, listingId } = useSelector(
+    (state) => state.filtersBookings
+  );
 
   const showDatePicker = (field) => {
     setdataField(field);
@@ -35,8 +43,8 @@ const BookingFilters = () => {
   const onChange = (event, selectedDate) => {
     const currentDate = selectedDate;
     setShow(Platform.OS === "ios");
-    const formattedDate = dayjs(currentDate).format("DD-MM-YYYY");
-    setselectedTime({ ...selectedTime, [dataField]: formattedDate });
+    const formattedDate = dayjs(currentDate).format("YYYY-MM-DD");
+    dispatch(FilterBookingsUpdateForms(dataField, formattedDate));
   };
 
   return (
@@ -45,14 +53,7 @@ const BookingFilters = () => {
         <Image source={images.filterIcon} style={styles.filterImg} />
         <Text style={styles.filterTxt}>Filters</Text>
       </View>
-      <View
-        style={{
-          marginVertical: 20,
-          marginHorizontal: 20,
-          flexDirection: "row",
-          alignItems: "center",
-        }}
-      >
+      <View style={styles.dateCont}>
         <View style={styles.boxCont}>
           <Text style={styles.labelTxt}>From</Text>
           <Pressable
@@ -60,7 +61,7 @@ const BookingFilters = () => {
             onPress={() => showDatePicker("fromDate")}
           >
             <Text style={styles.placeHolderText}>
-              {selectedTime?.fromDate ? selectedTime?.fromDate : "Select Date"}
+              {fromDate ? fromDate : "Select Date"}
             </Text>
           </Pressable>
         </View>
@@ -71,11 +72,33 @@ const BookingFilters = () => {
             onPress={() => showDatePicker("toDate")}
           >
             <Text style={styles.placeHolderText}>
-              {selectedTime?.toDate ? selectedTime?.toDate : "Select Date"}
+              {toDate ? toDate : "Select Date"}
             </Text>
           </Pressable>
         </View>
       </View>
+      <View style={{ marginHorizontal: 20, marginTop: 10 }}>
+        <Text style={styles.FilterlabelTxt}>Category</Text>
+        <Dropdown
+          style={[styles.dropdown]}
+          placeholderStyle={styles.pickerHolderText}
+          selectedTextStyle={styles.selectedTextStyle}
+          inputSearchStyle={styles.inputSearchStyle}
+          iconStyle={styles.iconStyle}
+          data={catergoriesListing_data}
+          search
+          maxHeight={220}
+          labelField="name"
+          valueField="listingId"
+          placeholder={"Select item"}
+          searchPlaceholder="Search..."
+          value={listingId}
+          onChange={(item) => {
+            dispatch(FilterBookingsUpdateForms("listingId", item?.listingId));
+          }}
+        />
+      </View>
+
       {show && (
         <DateTimePicker
           testID="dateTimePicker"
@@ -102,6 +125,13 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     paddingBottom: 10,
   },
+  dateCont: {
+    marginTop: 25,
+    marginVertical: 20,
+    marginHorizontal: 5,
+    flexDirection: "row",
+    alignItems: "center",
+  },
   filterImg: {
     width: 24,
     height: 24,
@@ -127,6 +157,39 @@ const styles = StyleSheet.create({
     fontSize: 13,
   },
   labelTxt: {
+    fontFamily: FONTS.Poppins_400Regular,
+  },
+
+  FilterlabelTxt: {
+    fontSize: 17,
+    fontFamily: FONTS.Poppins_500Medium,
+  },
+  //
+  dropdown: {
+    marginTop: 5,
+    paddingVertical: 5,
+    // marginHorizontal: 15,
+    borderColor: "gray",
+    borderWidth: 0.5,
+    borderRadius: 8,
+    paddingHorizontal: 15,
+  },
+  pickerHolderText: {
+    flex: 1,
+    fontFamily: FONTS.Poppins_400Regular,
+    fontSize: 14,
+    paddingHorizontal: 10,
+  },
+  selectedTextStyle: {
+    fontSize: 14,
+    fontFamily: FONTS.Poppins_400Regular,
+  },
+  iconStyle: {
+    width: 20,
+    height: 20,
+  },
+  inputSearchStyle: {
+    fontSize: 14,
     fontFamily: FONTS.Poppins_400Regular,
   },
 });

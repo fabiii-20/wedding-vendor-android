@@ -20,18 +20,6 @@ const FilterTabs = ({ sortonPress, filteronPress }) => {
       <TouchableOpacity
         activeOpacity={0.7}
         style={styles.filtersubCont}
-        onPress={sortonPress}
-      >
-        <Image
-          source={images.sortIcon}
-          style={styles.labelImg}
-          resizeMode="contain"
-        />
-        <Text style={styles.labeltxt}>Sort by</Text>
-      </TouchableOpacity>
-      <TouchableOpacity
-        activeOpacity={0.7}
-        style={styles.filtersubCont}
         onPress={filteronPress}
       >
         <Image

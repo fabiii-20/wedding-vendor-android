@@ -21,11 +21,14 @@ import { FetchBookingsData } from "../../../store/bookings/bookings";
 import EmptyStateMessage from "../../Common/emptyData";
 import CardBookings from "../CardBookings/cardBookings";
 import Generalstyles from "../../../constants/Genstyles";
-import { useFocusEffect } from "@react-navigation/native";
+import { useFocusEffect, useRoute } from "@react-navigation/native";
 import ActivityLoader from "../../Common/ActivityLoader";
+import { FilterBookingsUpdateForms } from "../../../store/actions/BookingActions/BookingActions";
 
 const BookingPendings = ({ sortonPress, filteronPress }) => {
   const dispatch = useDispatch();
+  const route = useRoute();
+
   const { Bookings_data, Bookings_loading, Bookings_error } = useSelector(
     (state) => state.BookingsList
   );
@@ -35,6 +38,7 @@ const BookingPendings = ({ sortonPress, filteronPress }) => {
   useFocusEffect(
     useCallback(() => {
       setIsLoading(true);
+      dispatch(FilterBookingsUpdateForms("tabName", route?.name));
       dispatch(FetchBookingsData({ status: "pending" })).then(() =>
         setIsLoading(false)
       );

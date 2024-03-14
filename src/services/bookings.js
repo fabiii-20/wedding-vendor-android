@@ -2,11 +2,12 @@ import axiosInstance from "./index";
 
 const bookingsService = {};
 
-bookingsService.fetchbookings = async (status) => {
+bookingsService.fetchbookings = async (status, filters) => {
   const url = "/booking/get/vendor";
   const { data } = await axiosInstance.get(url, {
     params: {
       bookingStatus: status,
+      ...filters,
     },
   });
   return data;

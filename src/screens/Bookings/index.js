@@ -18,13 +18,38 @@ import BookingsTabs from "../../navigation/Toptab/BookingToptab";
 import BottomSheet, {
   BottomSheetView,
   BottomSheetBackdrop,
+  BottomSheetScrollView,
 } from "@gorhom/bottom-sheet";
-import { useCallback, useMemo, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import BookingFilters from "../../components/Bookings/BookingFilters/bookingFilters";
+import { FetchCatergoriesListing } from "../../store/listings/fetchListings";
+import { FetchBookingsData } from "../../store/bookings/bookings";
+import { useToast } from "react-native-toast-notifications";
+import { FilterBookingsClearForms } from "../../store/actions/BookingActions/BookingActions";
 
-const BookingsPage = () => {
+const BookingsPage = ({ navigation }) => {
+  const dispatch = useDispatch();
   const bottomSheetRef = useRef(null);
+  const toast = useToast();
+
   const snapPoints = useMemo(() => ["50%", "70%"], []);
+
+  const [clearButton, setclearButton] = useState(false);
+  const [applyButton, setapplyButton] = useState(false);
+
+  const { tabName, fromDate, toDate, listingId } = useSelector(
+    (state) => state.filtersBookings
+  );
+
+  const { Bookings_data, Bookings_loading, Bookings_error } = useSelector(
+    (state) => state.BookingsList
+  );
+
+  // console.log();
+
+  useEffect(() => {
+    dispatch(FetchCatergoriesListing());
+  }, []);
 
   const openBottomSheet = () => {
     bottomSheetRef.current?.snapToIndex(1);
@@ -40,6 +65,60 @@ const BookingsPage = () => {
     ),
     []
   );
+
+  const handleapplyFilters = async () => {
+    const status = tabName?.toLowerCase();
+    const filters = {
+      fromDate: fromDate,
+      toDate: toDate,
+      listingId: listingId,
+    };
+
+    const isAnyFilterSelected = Object.values(filters).some(
+      (value) => value !== null
+    );
+
+    if (isAnyFilterSelected) {
+      setapplyButton(true);
+      await dispatch(FetchBookingsData({ status: status, filters }))
+        .unwrap()
+        .then((originalPromiseResult) => {
+          showToast({ msg: "Filter Updated Sucessfully", type: "success" });
+          bottomSheetRef.current?.close();
+          setapplyButton(false);
+        })
+        .catch((rejectedValueOrSerializedError) => {
+          showToast({ msg: rejectedValueOrSerializedError, type: "danger" });
+        });
+    } else {
+      // Do something if no filter is selected
+      showToast({ msg: "No filter is selected", type: "danger" });
+    }
+  };
+
+  const showToast = ({ msg, type }) => {
+    toast.show(msg, {
+      type: type,
+      placement: "top",
+    });
+  };
+
+  const handleresetFilters = async () => {
+    setclearButton(true);
+    const status = tabName?.toLowerCase();
+    await dispatch(FetchBookingsData({ status: status }))
+      .unwrap()
+      .then((originalPromiseResult) => {
+        setclearButton(false);
+        dispatch(FilterBookingsClearForms());
+        showToast({ msg: "Filter Clear Sucessfully", type: "success" });
+        bottomSheetRef.current?.close();
+      })
+      .catch((rejectedValueOrSerializedError) => {
+        showToast({ msg: rejectedValueOrSerializedError, type: "danger" });
+      });
+  };
+
   return (
     <View style={styles.container}>
       <StatusBar translucent barStyle="dark-content" backgroundColor="white" />
@@ -58,6 +137,30 @@ const BookingsPage = () => {
       >
         <BottomSheetView style={styles.contentContainer}>
           <BookingFilters />
+          <View style={styles.buttonCont}>
+            <TouchableOpacity
+              style={styles.buttonsubCont2}
+              activeOpacity={0.7}
+              onPress={handleresetFilters}
+            >
+              {Bookings_loading && clearButton && (
+                <ActivityIndicator size="small" color={COLORS.primary} />
+              )}
+              <Text style={[styles.buttonTxt, { color: COLORS.primary }]}>
+                Reset
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.buttonsubCont}
+              activeOpacity={0.7}
+              onPress={handleapplyFilters}
+            >
+              {Bookings_loading && applyButton && (
+                <ActivityIndicator size="small" color="white" />
+              )}
+              <Text style={styles.buttonTxt}>Apply Filter</Text>
+            </TouchableOpacity>
+          </View>
         </BottomSheetView>
       </BottomSheet>
     </View>
@@ -68,6 +171,48 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "white",
+  },
+  contentContainer: {
+    flex: 1,
+  },
+  buttonCont: {
+    marginTop: "auto",
+    flexDirection: "row",
+    alignItems: "center",
+    marginVertical: 15,
+    marginHorizontal: 10,
+  },
+  buttonsubCont: {
+    flex: 1,
+    flexDirection: "row",
+    backgroundColor: COLORS.primary,
+    borderWidth: 1,
+    borderColor: COLORS.primary,
+    marginHorizontal: 15,
+    paddingVertical: 10,
+    paddingHorizontal: 20,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 5,
+    gap: 5,
+  },
+  buttonsubCont2: {
+    flex: 1,
+    flexDirection: "row",
+    gap: 5,
+    borderWidth: 1,
+    borderColor: COLORS.primary,
+    backgroundColor: "white",
+    marginHorizontal: 15,
+    paddingVertical: 10,
+    paddingHorizontal: 20,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 5,
+  },
+  buttonTxt: {
+    fontFamily: FONTS.Poppins_600SemiBold,
+    color: "white",
   },
 });
 

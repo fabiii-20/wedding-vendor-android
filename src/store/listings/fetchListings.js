@@ -13,6 +13,23 @@ export const FetchListingData = createAsyncThunk(
   }
 );
 
+export const FetchCatergoriesListing = createAsyncThunk(
+  "listings/FetchCatergoriesListing",
+  async (_, { rejectWithValue }) => {
+    try {
+      const { data } = await ListingService.fetchCategoriesListings();
+      const result = data.map(({ name, _id }) => ({
+        name: name || "",
+        listingId: _id || "",
+      }));
+
+      return result;
+    } catch (error) {
+      return rejectWithValue(error);
+    }
+  }
+);
+
 export const listingApiSlice = createSlice({
   name: "Listings",
   initialState: {
@@ -20,6 +37,10 @@ export const listingApiSlice = createSlice({
     Listing_loading: false,
     Listings_TotalData: 0,
     Listing_error: null,
+    //
+    catergoriesListing_data: [],
+    catergoriesListing_loading: false,
+    catergoriesListing_error: null,
   },
   reducers: {},
   extraReducers: (builder) => {
@@ -54,6 +75,18 @@ export const listingApiSlice = createSlice({
       .addCase(FetchListingData.rejected, (state, action) => {
         state.Listing_loading = false;
         state.Listing_error = action.payload;
+      })
+      //for catlistings
+      .addCase(FetchCatergoriesListing.pending, (state) => {
+        state.catergoriesListing_loading = true;
+      })
+      .addCase(FetchCatergoriesListing.fulfilled, (state, action) => {
+        state.catergoriesListing_loading = false;
+        state.catergoriesListing_data = action.payload;
+      })
+      .addCase(FetchCatergoriesListing.rejected, (state, action) => {
+        state.catergoriesListing_loading = false;
+        state.catergoriesListing_error = action.payload;
       });
   },
 });

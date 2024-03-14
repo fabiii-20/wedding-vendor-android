@@ -15,6 +15,11 @@ ListingService.fetchListings = async (page) => {
   return data;
 };
 
+ListingService.fetchCategoriesListings = async (page) => {
+  const { data } = await axiosInstance.get(url);
+  return data;
+};
+
 ListingService.fetchListingDetails = async (id) => {
   const { data } = await axiosInstance.get(`${url}/${id}`);
   return data;
