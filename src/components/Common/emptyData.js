@@ -13,12 +13,13 @@ const EmptyStateMessage = ({ onLoading, emptyText }) =>
   );
 
 EmptyStateMessage.propTypes = {
-  onLoading: PropTypes.bool.isRequired,
+  onLoading: PropTypes.bool,
   emptyText: PropTypes.string,
 };
 
 EmptyStateMessage.defaultProps = {
   emptyText: "No data found",
+  onLoading: false,
 };
 
 const styles = StyleSheet.create({

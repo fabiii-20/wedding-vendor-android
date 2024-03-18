@@ -271,6 +271,7 @@ const styles = StyleSheet.create({
     flex: 1,
     fontFamily: FONTS.Poppins_400Regular,
     fontSize: 14,
+    color: "black",
     paddingHorizontal: 10,
   },
   labelTxt: {

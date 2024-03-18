@@ -17,11 +17,6 @@ const axiosInstance = axios.create({
   timeout: 60000,
 });
 
-// const axiosInstance = axios.create({
-//   baseURL: "https://auction.riolabz.com/v1",
-//   timeout: 60000,
-// });
-
 axiosInstance.interceptors.request.use(
   async (config) => {
     showToast = false;
@@ -57,6 +52,7 @@ axiosInstance.interceptors.response.use(
         return Promise.reject(msg);
       } else if (typeof customError.data.message === "string") {
         const msg = customError.data.message;
+
         if (msg === "Unauthorized") {
           //   logoutUser();
           //   Toast.show("Session expired");

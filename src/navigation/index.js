@@ -55,6 +55,7 @@ import DeleteListings from "../components/EditListings/deleteListing";
 import ProfilechangePassword from "../components/Profiles/changePassword";
 import BookingDetailsPage from "../screens/BookingDetails";
 import CalendarComponent from "../screens/Calender";
+import AddonsPage from "../screens/Addons";
 
 MaterialIcons.loadFont();
 Ionicons.loadFont();
@@ -192,6 +193,19 @@ function MyTabs() {
               options={{
                 headerShown: true,
                 title: "Calender",
+                headerTitleAlign: "center",
+                headerStyle: { elevation: 20 },
+                headerTitleStyle: {
+                  fontFamily: FONTS.Poppins_700Bold,
+                },
+              }}
+            />
+            <Stack.Screen
+              name="AddonsPage"
+              component={AddonsPage}
+              options={{
+                headerShown: true,
+                title: "Addons",
                 headerTitleAlign: "center",
                 headerStyle: { elevation: 20 },
                 headerTitleStyle: {

@@ -1,0 +1,173 @@
+import React, { useState } from "react";
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+  StatusBar,
+  FlatList,
+  ActivityIndicator,
+} from "react-native";
+import { Calendar } from "react-native-calendars";
+import dayjs from "dayjs";
+import { FONTS } from "../../constants/fonts";
+import { COLORS } from "../../constants/theme";
+import { useDispatch, useSelector } from "react-redux";
+import { Checkbox, RadioButton } from "react-native-paper";
+import { useToast } from "react-native-toast-notifications";
+import Separator from "../../util/Seperator";
+import Display from "../../util/Display";
+import EmptyStateMessage from "../../components/Common/emptyData";
+import { createCartData } from "../../store/cart/createCart";
+
+const AddonsPage = ({
+  navigation,
+  route: {
+    params: { selectedItem },
+  },
+}) => {
+  const toast = useToast();
+  const dispatch = useDispatch();
+
+  const toogleForm =
+    slotType === "Time"
+      ? {
+          selectedDate: selectedItem?.date,
+          slotNo: selectedItem?.intervals?.slotNo,
+          start: selectedItem?.intervals?.start,
+          end: selectedItem?.intervals?.end,
+        }
+      : {
+          selectedDate: selectedItem?.date,
+          slots: 1,
+        };
+
+  const { ListingDetails_data } = useSelector((state) => state.ListingDetails);
+
+  const { CreateCart_data, CreateCart_loading } = useSelector(
+    (state) => state.createCart
+  );
+
+  const { _id, addOns, slotType } = ListingDetails_data;
+
+  const [checked, setChecked] = useState([]);
+
+  const handleItemSelect = (item) => {
+    if (checked.includes(item)) {
+      setChecked(checked.filter((selectedItem) => selectedItem !== item));
+    } else {
+      setChecked([...checked, item]);
+    }
+  };
+
+  const renderItems = ({ item, index }) => {
+    const isChecked = checked.includes(item);
+    const label = `${item?.name} (₹${item?.charge})`;
+
+    return (
+      <Checkbox.Item
+        label={label}
+        style={styles.checkboxCont}
+        labelStyle={styles.categoryTxt}
+        position="leading"
+        color={COLORS.primary}
+        status={isChecked ? "checked" : "unchecked"}
+        onPress={() => handleItemSelect(item)}
+      />
+    );
+  };
+
+  const handlecartevent = async () => {
+    const formData = {
+      listingId: _id,
+      // addOns: checked,
+      // "remark": "string"
+      ...toogleForm,
+    };
+    console.log(formData);
+    try {
+      await dispatch(createCartData(formData)).unwrap();
+      showToast({ msg: "Listing Added Sucessfully", type: "danger" });
+    } catch (rejectedValueOrSerializedError) {
+      // handle error here
+      showToast({ msg: rejectedValueOrSerializedError, type: "danger" });
+    }
+  };
+
+  const showToast = ({ msg, type }) => {
+    toast.show(msg, {
+      type: type,
+      placement: "top",
+    });
+  };
+
+  return (
+    <View style={styles.container}>
+      <StatusBar translucent barStyle="dark-content" backgroundColor="white" />
+      <Separator height={Display.setHeight(2)} />
+      <FlatList
+        data={addOns}
+        renderItem={renderItems}
+        keyExtractor={(item) => item?._id}
+        ListEmptyComponent={() => (
+          <EmptyStateMessage emptyText="No addons found" />
+        )}
+      />
+
+      <TouchableOpacity
+        activeOpacity={0.7}
+        style={styles.buttoncont}
+        onPress={handlecartevent}
+      >
+        {CreateCart_loading && (
+          <ActivityIndicator size="small" animating={true} color="white" />
+        )}
+        <Text style={styles.buttonTxt}>Add to cart</Text>
+      </TouchableOpacity>
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "white",
+  },
+
+  labelTxt: {
+    marginTop: 10,
+    fontSize: 16,
+    marginHorizontal: 20,
+    fontFamily: FONTS.Poppins_500Medium,
+  },
+  checkboxCont: {
+    justifyContent: "flex-start",
+    gap: 5,
+  },
+  categoryTxt: {
+    fontSize: 16,
+    fontFamily: FONTS.Poppins_400Regular,
+    textAlign: "left",
+    flexGrow: 0,
+  },
+  buttoncont: {
+    marginTop: "auto",
+    flexDirection: "row",
+    gap: 10,
+    marginHorizontal: 20,
+    marginVertical: 10,
+    marginBottom: 15,
+    paddingVertical: 10,
+    borderRadius: 6,
+    backgroundColor: COLORS.primary,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  buttonTxt: {
+    fontFamily: FONTS.Poppins_600SemiBold,
+    fontSize: 17,
+    color: "white",
+  },
+});
+
+export default AddonsPage;
