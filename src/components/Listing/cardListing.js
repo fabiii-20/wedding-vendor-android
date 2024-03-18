@@ -77,7 +77,7 @@ const CardListing = ({
 CardListing.propTypes = {
   categoryImages: PropTypes.arrayOf(PropTypes.string).isRequired,
   name: PropTypes.string.isRequired,
-  price: PropTypes.number.isRequired,
+  price: PropTypes.number,
   categoryName: PropTypes.string.isRequired,
   address: PropTypes.string.isRequired,
   listingID: PropTypes.string.isRequired,

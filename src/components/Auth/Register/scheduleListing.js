@@ -21,6 +21,7 @@ import { Feather, Ionicons } from "@expo/vector-icons";
 import {
   addDay,
   addDayWithIntervals,
+  registerIntervalslottextInputs,
   registerupdateScheduleListing,
   registerupdateScheduleListinginputs,
   removeAllDayandIntervals,
@@ -35,6 +36,7 @@ import { generateListingFormData } from "../../../helpers/listingHelperFunction"
 import { TabActions } from "@react-navigation/native";
 import { createFinalListingData } from "../../../store/listings/createListing";
 import { useToast } from "react-native-toast-notifications";
+import { validateSchedule } from "../../../validators/dateIntervalsValidators";
 
 const items = [
   {
@@ -88,6 +90,7 @@ const ScheduleListing = ({ navigation }) => {
   const [selectedTime, setselectedTime] = useState({
     start: "",
     end: "",
+    price: "",
   });
 
   const [selectedSlots, setselectedslots] = useState({
@@ -117,6 +120,8 @@ const ScheduleListing = ({ navigation }) => {
     location?.geometry?.location?.lng
   );
 
+  console.log(JSON.stringify(daysWithIntervals));
+
   const onChange = (event, selectedDate) => {
     const currentDate = selectedDate;
     setShow(Platform.OS === "ios");
@@ -133,7 +138,8 @@ const ScheduleListing = ({ navigation }) => {
   const handleslotType = () => {
     const newAddon = {
       day: [],
-      intervals: [],
+      intervals:
+        selectedItem === "Time" ? [] : [{ totalSlots: "0", price: "" }],
     };
     dispatch(registerupdateScheduleListing(newAddon));
   };
@@ -142,18 +148,13 @@ const ScheduleListing = ({ navigation }) => {
     setselectedTime({ ...selectedTime, [key]: value });
   };
 
-  const handleSlotchanges = (key, value) => {
-    setselectedslots({ ...selectedSlots, [key]: value });
-  };
-
   const handleintervalSubmit = (index) => {
-    setselectedTime({ ...selectedTime, start: "", end: "" });
+    setselectedTime({ price: "", start: "", end: "" });
     dispatch(addDayWithIntervals(index, selectedTime));
   };
 
-  const handleSlotSubmit = (index) => {
-    setselectedslots({ totalSlots: "" });
-    dispatch(addDayWithIntervals(index, selectedSlots));
+  const handleSlotchanges = (key, index, intervalIndex, value) => {
+    dispatch(registerIntervalslottextInputs(key, index, intervalIndex, value));
   };
 
   const renderdays = ({ item, daysIndex, index }) => {
@@ -192,7 +193,11 @@ const ScheduleListing = ({ navigation }) => {
         style={styles.intervalButt}
         onPress={() => dispatch(removeDayWithIntervals(index, intervalIndex))}
       >
-        <Text style={styles.intervalTxt}>{`${item.start} - ${item.end}`} </Text>
+        <View>
+          <Text style={styles.intervalTxt}>
+            {`${item?.start} - ${item?.end} (₹${item?.price})`}
+          </Text>
+        </View>
         <Ionicons name="close-sharp" size={20} color="white" />
       </TouchableOpacity>
     ) : (
@@ -218,9 +223,11 @@ const ScheduleListing = ({ navigation }) => {
 
   const handlePublishevent = async () => {
     try {
-      await dispatch(createFinalListingData(generatedFormData)).unwrap();
-      setSuccess(true);
-      showToast("Listing created sucessfully", "success");
+      if (validateSchedule(daysWithIntervals)) {
+        await dispatch(createFinalListingData(generatedFormData)).unwrap();
+        setSuccess(true);
+        showToast("Listing created sucessfully", "success");
+      }
     } catch (rejectedValueOrSerializedError) {
       console.log(rejectedValueOrSerializedError);
       showToast(
@@ -335,6 +342,19 @@ const ScheduleListing = ({ navigation }) => {
                   placeholder="Select date"
                 />
               </Pressable>
+              <Text style={[styles.labelTxt, { marginHorizontal: 10 }]}>
+                Price
+              </Text>
+              <View style={styles.searchContainer}>
+                <TextInput
+                  style={styles.placeHolderText}
+                  value={selectedTime?.price?.toString()}
+                  placeholder="Enter Price"
+                  onChangeText={(text) =>
+                    handleIntervalchanges("price", Number(text))
+                  }
+                />
+              </View>
 
               <Pressable
                 style={[styles.intervalButt]}
@@ -345,34 +365,61 @@ const ScheduleListing = ({ navigation }) => {
             </>
           ) : (
             <>
-              <Text style={[styles.labelTxt, { marginHorizontal: 10 }]}>
-                Slot No
-              </Text>
-              <View style={[styles.searchContainer]}>
-                <TextInput
-                  style={[styles.placeHolderText]}
-                  value={selectedSlots?.totalSlots}
-                  keyboardType="number-pad"
-                  onChangeText={(text) => handleSlotchanges("totalSlots", text)}
-                  placeholder="Input Slot No"
-                />
-              </View>
-              <Pressable
-                style={[styles.intervalButt]}
-                onPress={() => handleSlotSubmit(index)}
-              >
-                <Text style={styles.LoginButton}>Add Slots</Text>
-              </Pressable>
+              {item?.intervals?.map((intervals, intervalIndex) => (
+                <View key={intervalIndex}>
+                  <Text style={[styles.labelTxt, { marginHorizontal: 10 }]}>
+                    Total Slots
+                  </Text>
+                  <View style={[styles.searchContainer]}>
+                    <TextInput
+                      style={[styles.placeHolderText]}
+                      value={intervals?.totalSlots}
+                      keyboardType="number-pad"
+                      onChangeText={(text) =>
+                        handleSlotchanges(
+                          "totalSlots",
+                          index,
+                          intervalIndex,
+                          text
+                        )
+                      }
+                      placeholder="Input Slot No"
+                    />
+                  </View>
+                  <Text style={[styles.labelTxt, { marginHorizontal: 10 }]}>
+                    Price
+                  </Text>
+                  <View style={[styles.searchContainer]}>
+                    <TextInput
+                      style={[styles.placeHolderText]}
+                      value={intervals?.price?.toString()}
+                      keyboardType="number-pad"
+                      onChangeText={(text) =>
+                        handleSlotchanges(
+                          "price",
+                          index,
+                          intervalIndex,
+                          Number(text)
+                        )
+                      }
+                      placeholder="Enter Price"
+                    />
+                  </View>
+                </View>
+              ))}
             </>
           )}
 
-          <FlatList
-            data={item.intervals}
-            scrollEnabled={false}
-            renderItem={({ item, index: intervalIndex }) =>
-              renderIntervals({ item, intervalIndex, index })
-            }
-          />
+          {selectedItem === "Time" && (
+            <FlatList
+              data={item.intervals}
+              scrollEnabled={false}
+              key={(item) => item.day}
+              renderItem={({ item, index: intervalIndex }) =>
+                renderIntervals({ item, intervalIndex, index })
+              }
+            />
+          )}
         </View>
       ))}
 
@@ -444,6 +491,7 @@ const styles = StyleSheet.create({
   placeHolderText: {
     flex: 1,
     fontFamily: FONTS.Poppins_400Regular,
+    color: "black",
     fontSize: 14,
     paddingHorizontal: 10,
   },

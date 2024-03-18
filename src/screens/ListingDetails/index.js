@@ -11,10 +11,10 @@ import {
   ImageBackground,
   ScrollView,
 } from "react-native";
-import { Entypo, Ionicons } from "@expo/vector-icons";
+import { Entypo, Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
 import { Display, Seperator } from "../../util";
 import { COLORS, FONTS } from "../../constants";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchListingDetails } from "../../store/listings/fetchListingDetails";
 import { Pagination } from "../../components/Common/swiperPagination";
@@ -27,6 +27,7 @@ import {
 } from "../../store/actions/EditListingActions/listingsActions";
 import { FetchListingData } from "../../store/listings/fetchListings";
 import { FetchBookingsData } from "../../store/bookings/bookings";
+import { useFocusEffect } from "@react-navigation/native";
 
 const ListingDetails = ({
   navigation,
@@ -60,26 +61,28 @@ const ListingDetails = ({
     );
   }, []);
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const originalPromiseResult = await dispatch(
-          fetchListingDetails(id)
-        ).unwrap();
+  useFocusEffect(
+    useCallback(() => {
+      const fetchData = async () => {
+        try {
+          const originalPromiseResult = await dispatch(
+            fetchListingDetails(id)
+          ).unwrap();
 
-        dispatch(
-          editfetchlistingsApiData(
-            originalPromiseResult?.data,
-            categoryList_data
-          )
-        );
-      } catch (rejectedValueOrSerializedError) {
-        // console.log("error--->", rejectedValueOrSerializedError);
-      }
-    };
+          dispatch(
+            editfetchlistingsApiData(
+              originalPromiseResult?.data,
+              categoryList_data
+            )
+          );
+        } catch (rejectedValueOrSerializedError) {
+          // console.log("error--->", rejectedValueOrSerializedError);
+        }
+      };
 
-    fetchData();
-  }, []);
+      fetchData();
+    }, [dispatch])
+  );
 
   const renderItem = ({ item, index }) => {
     return (
@@ -173,6 +176,13 @@ const ListingDetails = ({
 
         <TopBar />
       </ScrollView>
+      <TouchableOpacity
+        style={styles.cartIcon}
+        activeOpacity={0.7}
+        onPress={() => navigation.navigate("CalenderPage")}
+      >
+        <MaterialCommunityIcons name="cart-plus" size={24} color="white" />
+      </TouchableOpacity>
     </View>
   );
 };
@@ -255,6 +265,17 @@ const styles = StyleSheet.create({
   },
   editTxt: {
     fontFamily: FONTS.Poppins_500Medium,
+  },
+  cartIcon: {
+    width: 50,
+    height: 50,
+    position: "absolute",
+    alignItems: "center",
+    justifyContent: "center",
+    bottom: Display.height * 0.05,
+    right: Display.width * 0.06,
+    backgroundColor: COLORS.primary,
+    borderRadius: 50 / 2,
   },
 });
 

@@ -18,6 +18,7 @@ import { COLORS, FONTS, images } from "../../constants";
 import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import Generalstyles from "../../constants/Genstyles";
+import EmptyStateMessage from "../Common/emptyData";
 
 const BookingPage = () => {
   const { Bookings_data, Bookings_loading, Bookings_error } = useSelector(

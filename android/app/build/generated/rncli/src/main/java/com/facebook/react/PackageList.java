@@ -29,14 +29,14 @@ import com.BV.LinearGradient.LinearGradientPackage;
 import com.rnmaps.maps.MapsPackage;
 // react-native-pager-view
 import com.reactnativepagerview.PagerViewPackage;
+// react-native-reanimated
+import com.swmansion.reanimated.ReanimatedPackage;
 // react-native-safe-area-context
 import com.th3rdwave.safeareacontext.SafeAreaContextPackage;
 // react-native-screens
 import com.swmansion.rnscreens.RNScreensPackage;
 // react-native-webview
 import com.reactnativecommunity.webview.RNCWebViewPackage;
-// react-native-reanimated
-import com.swmansion.reanimated.ReanimatedPackage;
 
 public class PackageList {
   private Application application;
@@ -91,10 +91,10 @@ public class PackageList {
       new LinearGradientPackage(),
       new MapsPackage(),
       new PagerViewPackage(),
+      new ReanimatedPackage(),
       new SafeAreaContextPackage(),
       new RNScreensPackage(),
-      new RNCWebViewPackage(),
-      new ReanimatedPackage()
+      new RNCWebViewPackage()
     ));
   }
 }

@@ -22,6 +22,7 @@ import {
   ADD_DAY_WITH_INTERVALS,
   REMOVE_DAY_WITH_INTERVALS,
   REMOVE_ALL_DAYSANDINTERVALS,
+  REGISTER_SLOTS_TEXTINPUT_INTERVALS,
 } from "./actiontypes";
 
 export const registerUpdateForms = (key, value) => {
@@ -149,5 +150,17 @@ export const removeDayWithIntervals = (index, intervalIndex) => {
 export const removeAllDayandIntervals = () => {
   return {
     type: REMOVE_ALL_DAYSANDINTERVALS,
+  };
+};
+
+export const registerIntervalslottextInputs = (
+  key,
+  index,
+  intervalIndex,
+  value
+) => {
+  return {
+    type: REGISTER_SLOTS_TEXTINPUT_INTERVALS,
+    payload: { key, index, intervalIndex, value },
   };
 };

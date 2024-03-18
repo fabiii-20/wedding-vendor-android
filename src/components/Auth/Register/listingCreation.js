@@ -248,7 +248,7 @@ const ListingCreation = ({ navigation }) => {
       case "input":
         return (
           <View style={styles.ctgItemcont}>
-            <Text style={[styles.categoryTxt, { marginBottom: 10 }]}>
+            <Text style={[styles.categoryTxt, { marginBottom: 5 }]}>
               {item.name}
             </Text>
             <View style={[styles.catergoryInputCont]}>
@@ -278,6 +278,8 @@ const ListingCreation = ({ navigation }) => {
                   <Checkbox.Item
                     label={option}
                     labelStyle={styles.categoryButtonTxt}
+                    style={styles.radioCont}
+                    color={COLORS.primary}
                     status={isChecked ? "checked" : "unchecked"}
                     onPress={() =>
                       handleAnswerChange(item.name, option, "checkbox")
@@ -304,6 +306,8 @@ const ListingCreation = ({ navigation }) => {
                   <RadioButton.Item
                     label={option}
                     value={option}
+                    style={styles.radioCont}
+                    color={COLORS.primary}
                     labelStyle={styles.categoryButtonTxt}
                     status={isChecked ? "checked" : "unchecked"}
                     onPress={() =>
@@ -357,18 +361,21 @@ const ListingCreation = ({ navigation }) => {
         <TextInput
           placeholder="Mention here"
           placeholderTextColor="#A1A1A1"
+          value={venueName}
           selectionColor="black"
           style={styles.placeHolderText}
           onChangeText={(text) => handleInputFormChange("venueName", text)}
         />
       </View>
       <Text style={styles.labelTxt}>Description</Text>
-      <View style={styles.searchContainer}>
+      <View style={styles.despContainer}>
         <TextInput
           placeholder="Type Your Description ..."
           placeholderTextColor="#A1A1A1"
           selectionColor="black"
-          style={styles.placeHolderText}
+          value={description}
+          multiline
+          style={[styles.placeHolderText, { textAlignVertical: "top" }]}
           onChangeText={(text) => handleInputFormChange("description", text)}
         />
       </View>
@@ -399,6 +406,7 @@ const ListingCreation = ({ navigation }) => {
           placeholder="Type your amount"
           placeholderTextColor="#A1A1A1"
           selectionColor="black"
+          value={price}
           style={styles.placeHolderText}
           keyboardType="number-pad"
           onChangeText={(text) => handleInputFormChange("price", text)}
@@ -411,6 +419,7 @@ const ListingCreation = ({ navigation }) => {
           placeholderTextColor="#A1A1A1"
           selectionColor="black"
           style={styles.placeHolderText}
+          value={advanceAmount}
           keyboardType="number-pad"
           onChangeText={(text) => handleInputFormChange("advanceAmount", text)}
         />
@@ -433,7 +442,10 @@ const ListingCreation = ({ navigation }) => {
       {selectedAddons.map((addon, index) => (
         <View key={index} style={styles.addonCont}>
           <TouchableOpacity
-            style={{ marginLeft: "auto", paddingHorizontal: 10 }}
+            style={{
+              marginLeft: "auto",
+              paddingHorizontal: 10,
+            }}
             activeOpacity={0.7}
             onPress={() => dispatch(removeSelectedAddons(index))}
           >
@@ -479,7 +491,7 @@ const ListingCreation = ({ navigation }) => {
             style={{
               marginLeft: "auto",
               paddingHorizontal: 10,
-              paddingVertical: 5,
+              paddingBottom: 17,
             }}
             activeOpacity={0.7}
             onPress={() => dispatch(removeSelectedLinks(index))}
@@ -532,7 +544,7 @@ const ListingCreation = ({ navigation }) => {
             style={styles.amenitiesClose}
             onPress={() => dispatch(removeSelectedamenities(index))}
           >
-            <Ionicons name="close" size={24} color="white" />
+            <Ionicons name="close" size={20} color="white" />
           </Pressable>
         </View>
       ))}
@@ -607,6 +619,16 @@ const styles = StyleSheet.create({
 
     textAlign: "center",
   },
+  despContainer: {
+    height: 100,
+    borderWidth: 1,
+    marginTop: 3,
+    borderColor: "#A1A1A1",
+    paddingVertical: 10,
+    marginHorizontal: 20,
+    borderRadius: 5,
+    backgroundColor: "white",
+  },
 
   searchContainer: {
     flexDirection: "row",
@@ -617,7 +639,6 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     marginHorizontal: 20,
     borderRadius: 5,
-    alignItems: "center",
     backgroundColor: "white",
   },
   placeHolderText: {
@@ -625,6 +646,7 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.Poppins_400Regular,
     fontSize: 14,
     paddingHorizontal: 10,
+    color: "black",
   },
   labelTxt: {
     marginTop: 20,
@@ -704,7 +726,7 @@ const styles = StyleSheet.create({
   addButton: {
     marginHorizontal: 15,
     marginVertical: 10,
-    paddingVertical: 10,
+    paddingVertical: 6,
     paddingHorizontal: 20,
     borderRadius: 5,
     alignSelf: "flex-start",
@@ -718,7 +740,7 @@ const styles = StyleSheet.create({
   addonCont: {
     marginHorizontal: 15,
     marginVertical: 10,
-    paddingVertical: 10,
+    paddingVertical: 20,
     borderWidth: 1,
     borderRadius: 10,
     borderColor: "#EBEBEB",
@@ -732,10 +754,10 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     marginHorizontal: 15,
     marginVertical: 5,
-    paddingVertical: 10,
+    paddingVertical: 6,
     paddingHorizontal: 20,
     borderRadius: 42,
-    alignItems: "center",
+    // alignItems: "center",
     alignSelf: "flex-start",
     backgroundColor: COLORS.primary,
   },
@@ -744,7 +766,7 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.Poppins_400Regular,
   },
   amenitiesClose: {
-    paddingStart: 20,
+    paddingStart: 10,
     marginLeft: "auto",
   },
   divider: {
@@ -794,6 +816,10 @@ const styles = StyleSheet.create({
     borderRadius: 5,
     alignItems: "center",
     backgroundColor: "white",
+  },
+
+  radioCont: {
+    paddingVertical: 4,
   },
 });
 

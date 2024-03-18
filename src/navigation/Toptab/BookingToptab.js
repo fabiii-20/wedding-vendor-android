@@ -19,21 +19,6 @@ import BookingRejected from "../../components/Bookings/BookingsTabs/bookingsReje
 import { useDispatch } from "react-redux";
 import { FilterBookingsUpdateForms } from "../../store/actions/BookingActions/BookingActions";
 
-function HomeScreen() {
-  return (
-    <View
-      style={{
-        flex: 1,
-        justifyContent: "center",
-        alignItems: "center",
-        backgroundColor: "white",
-      }}
-    >
-      <Text>pending</Text>
-    </View>
-  );
-}
-
 function MyBookingTabBar({ state, descriptors, navigation, position }) {
   return (
     <View style={styles.tabCont}>
@@ -158,7 +143,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 5,
     paddingVertical: 10,
-    paddingHorizontal: 15,
+    paddingHorizontal: 20,
   },
 });
 

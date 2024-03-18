@@ -31,7 +31,13 @@ import Register from "../screens/Auth/Register";
 import BusinessType from "../components/Auth/Register/businessType";
 import ListingCreation from "../components/Auth/Register/listingCreation";
 
-import { MaterialIcons, Ionicons, Entypo, Feather } from "@expo/vector-icons";
+import {
+  MaterialIcons,
+  Ionicons,
+  Entypo,
+  Feather,
+  MaterialCommunityIcons,
+} from "@expo/vector-icons";
 import LocationPage from "../screens/Location";
 import ScheduleListing from "../components/Auth/Register/scheduleListing";
 import Bottomtabs from "./Bottom/bottom";
@@ -48,11 +54,13 @@ import EditListings from "../components/EditListings/editListings";
 import DeleteListings from "../components/EditListings/deleteListing";
 import ProfilechangePassword from "../components/Profiles/changePassword";
 import BookingDetailsPage from "../screens/BookingDetails";
+import CalendarComponent from "../screens/Calender";
 
 MaterialIcons.loadFont();
 Ionicons.loadFont();
 Entypo.loadFont();
 Feather.loadFont();
+MaterialCommunityIcons.loadFont();
 
 const Stack = createStackNavigator();
 
@@ -178,6 +186,19 @@ function MyTabs() {
                 },
               }}
             />
+            <Stack.Screen
+              name="CalenderPage"
+              component={CalendarComponent}
+              options={{
+                headerShown: true,
+                title: "Calender",
+                headerTitleAlign: "center",
+                headerStyle: { elevation: 20 },
+                headerTitleStyle: {
+                  fontFamily: FONTS.Poppins_700Bold,
+                },
+              }}
+            />
           </>
         ) : (
           <>
@@ -191,7 +212,19 @@ function MyTabs() {
         )}
         <Stack.Screen name="BusinessType" component={BusinessType} />
         <Stack.Screen name="Listingcreate" component={ListingCreation} />
-        <Stack.Screen name="Location" component={LocationPage} />
+        <Stack.Screen
+          name="Location"
+          component={LocationPage}
+          options={{
+            headerShown: true,
+            title: "Select Location",
+            headerTitleAlign: "center",
+            headerStyle: { elevation: 20 },
+            headerTitleStyle: {
+              fontFamily: FONTS.Poppins_700Bold,
+            },
+          }}
+        />
         <Stack.Screen name="ScheduleListing" component={ScheduleListing} />
         <Stack.Screen name="MapView" component={Mapview} />
       </Stack.Navigator>

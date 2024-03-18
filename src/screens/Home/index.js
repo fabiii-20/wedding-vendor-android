@@ -1,81 +1,62 @@
-// CalendarComponent.js
-
-import dayjs from "dayjs";
-import React from "react";
+import React, { useState } from "react";
 import { View, Text, TouchableOpacity } from "react-native";
 import { Calendar } from "react-native-calendars";
+import dayjs from "dayjs";
+import { FONTS } from "../../constants/fonts";
+import { COLORS } from "../../constants/theme";
 
 const CalendarComponent = () => {
   const prices = {
     "2024-03-01": 500,
     "2024-03-05": 70,
     "2024-03-10": 60,
-    "2024-03-25": 160,
+    "2024-04-01": 80,
+    "2024-04-05": 90,
+    "2024-04-10": 70,
     // Add more dates and prices as needed
   };
 
-  const markedDates = ["2024-03-01", "2024-03-05"];
+  const [selectedDates, setSelectedDates] = useState([]);
 
-  //   const renderDay = (day) => {
-  //     const today = new Date();
-  //     const currentMonth = `${today.getFullYear()}-${(today.getMonth() + 1)
-  //       .toString()
-  //       .padStart(2, "0")}`;
-  //     const currentDate = new Date(
-  //       today.getFullYear(),
-  //       today.getMonth(),
-  //       today.getDate()
-  //     );
-  //     const dayDate = new Date(day.timestamp);
+  console.log(selectedDates);
 
-  //     const price = prices[day.dateString];
-
-  //     const disabledStyle = dayDate < currentDate ? { opacity: 0.3 } : {}; // Disable dates from the previous month
-
-  //     return (
-  //       <TouchableOpacity
-  //         onPress={() => console.log(day)}
-  //         disabled={dayDate < currentDate}
-  //         style={[
-  //           { alignItems: "center", paddingVertical: 10, paddingHorizontal: 10 },
-  //           disabledStyle,
-  //         ]}
-  //       >
-  //         <Text>{day.day}</Text>
-  //         {price && <Text>₹{price}</Text>}
-  //       </TouchableOpacity>
-  //     );
-  //   };
+  const toggleDateSelection = (dateString) => {
+    setSelectedDates((prevSelectedDates) =>
+      prevSelectedDates.includes(dateString)
+        ? prevSelectedDates.filter((date) => date !== dateString)
+        : [...prevSelectedDates, dateString]
+    );
+  };
 
   const renderDay = (day) => {
-    const today = dayjs();
-    const currentMonth = today.format("YYYY-MM");
-    const currentDate = today.format("YYYY-MM-DD");
-    const dayDate = dayjs(day.timestamp);
-
-    const isCurrentMonth = dayDate.format("YYYY-MM") === currentMonth;
-
+    const currentDate = dayjs().format("YYYY-MM-DD");
+    const isSelected = selectedDates.includes(day.dateString);
     const price = prices[day.dateString];
-    const disabledStyle = dayDate.isBefore(today, "day")
-      ? { opacity: 0.3 }
-      : {};
+    const isDisabled = dayjs(day.dateString).isBefore(currentDate);
+    const isToday = day.dateString === currentDate;
 
-    const isToday = dayDate.format("YYYY-MM-DD") === currentDate;
-    const todayStyle = isToday
-      ? { backgroundColor: "blue", paddingHorizontal: 10 }
-      : {};
+    const handleDayPress = () => {
+      toggleDateSelection(day.dateString);
+    };
 
     return (
       <TouchableOpacity
-        onPress={() => console.log(day)}
-        disabled={dayDate.isBefore(today, "day")}
+        onPress={handleDayPress}
+        disabled={isDisabled}
         style={[
-          { alignItems: "center", paddingVertical: 10 },
-          disabledStyle,
-          todayStyle,
+          { alignItems: "center", paddingVertical: 10, paddingHorizontal: 10 },
+          isDisabled ? { opacity: 0.3 } : {},
+          isSelected ? { backgroundColor: COLORS.primary } : {},
         ]}
       >
-        <Text style={{ color: isToday ? "white" : "black" }}>{day.day}</Text>
+        <Text
+          style={{
+            fontFamily: FONTS.Poppins_500Medium,
+            color: isSelected ? "white" : isToday ? "blue" : "black",
+          }}
+        >
+          {day.day}
+        </Text>
         {price && <Text>₹{price}</Text>}
       </TouchableOpacity>
     );
@@ -85,7 +66,7 @@ const CalendarComponent = () => {
     <View style={{ marginTop: 10 }}>
       <Calendar
         dayComponent={({ date }) => renderDay(date)}
-        hideExtraDays={true}
+        hideExtraDays={true} // Hide days from other months
       />
     </View>
   );

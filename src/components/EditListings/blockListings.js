@@ -60,49 +60,83 @@ const BlockListings = ({
     setselectedTime({ ...selectedTime, [dataField]: formattedDate });
   };
 
-  const onNext = async () => {
+  const onNext = async (data) => {
     try {
-      await dispatch(
-        updateBlockedDates({ id: id, formData: selectedTime })
-      ).unwrap();
-      showToast({ msg: "Added successfully", type: "success" });
+      await dispatch(updateBlockedDates({ id: id, formData: data })).unwrap();
+      showToast({ msg: "Updated successfully", type: "success" });
+      setselectedTime({ fromDate: "", toDate: "" });
       await dispatch(fetchListingDetails(id));
     } catch (rejectedValueOrSerializedError) {
       showToast({ msg: rejectedValueOrSerializedError, type: "danger" });
     }
   };
 
-  function checkBlockedDates(startDate, endDate, blockDates) {
+  function checkBlockedDates(startDate, endDate, blockDates, removedDates) {
     const startTimestamp = new Date(startDate).getTime();
     const endTimestamp = new Date(endDate).getTime();
+    const todaysDate = new Date().getTime();
+
+    console.log(startTimestamp, todaysDate, 86400000);
+
+    if (startDate === "" || endDate === "") {
+      showToast({
+        msg: "Invalid start or end date",
+        type: "danger",
+      });
+      return null;
+    }
+
+    if (endTimestamp < todaysDate) {
+      showToast({
+        msg: "End date cannot be set to a date earlier than today",
+        type: "danger",
+      });
+      return null;
+    }
 
     for (let i = startTimestamp; i <= endTimestamp; i += 86400000) {
       const date = new Date(i);
       const dateString = date.toISOString().slice(0, 10); // Convert to yyyy-mm-dd format
-      if (blockDates.includes(dateString)) {
-        return true;
+      if (
+        blockDates.some((item) =>
+          removedDates?.some((date) => date === dateString)
+        )
+      ) {
+        showToast({
+          msg: "One or more dates in the selected range already exist in Blocked Dates.",
+          type: "danger",
+        });
+        return null;
       }
     }
 
-    return false; // No dates in the selected range are in Blocked Dates
+    let dateRangeArray = [];
+    blockDates?.forEach((dateObj) => {
+      dateRangeArray = [
+        ...dateRangeArray,
+        { fromDate: dateObj.fromDate, toDate: dateObj.toDate },
+      ];
+    });
+
+    const datevalue = { fromDate: startDate, toDate: endDate };
+    dateRangeArray = [...dateRangeArray, datevalue];
+
+    return dateRangeArray;
   }
 
   const submitHandler = async () => {
-    if (
-      checkBlockedDates(
-        selectedTime.fromDate,
-        selectedTime.toDate,
-        ListingDetails_data?.BlockedDates
-          ? ListingDetails_data?.BlockedDates
-          : []
-      )
-    ) {
-      showToast({
-        msg: "One or more dates in the selected range already exist in Blocked Dates.",
-        type: "danger",
-      });
-    } else {
-      await onNext();
+    const blockDates = ListingDetails_data?.BlockedDates || [];
+    const removedDates = ListingDetails_data?.removedDates || [];
+
+    const mergedArray = checkBlockedDates(
+      selectedTime.fromDate,
+      selectedTime.toDate,
+      blockDates,
+      removedDates
+    );
+
+    if (mergedArray) {
+      await onNext(mergedArray);
     }
   };
 
@@ -112,28 +146,40 @@ const BlockListings = ({
     });
   };
 
+  const removeBlockDate = async (dateObject) => {
+    const updatedDateArray = ListingDetails_data?.BlockedDates?.filter(
+      (item) => item !== dateObject
+    );
+    const dateRangeArray = updatedDateArray?.map((dateObj) => ({
+      fromDate: dateObj.fromDate,
+      toDate: dateObj.toDate,
+    }));
+    await onNext(dateRangeArray);
+  };
+
+  const formatDates = (item) => {
+    const formattedFromDate = dayjs(item.fromDate).format("DD-MM-YYYY");
+    const formattedToDate = dayjs(item.toDate).format("DD-MM-YYYY");
+    return `${formattedFromDate} - ${formattedToDate}`;
+  };
+
   const renderDates = ({ item, index }) => {
     return (
-      <FlatList
-        data={item?.removedDates}
-        keyExtractor={(item) => item?._id}
-        renderItem={({ item, index }) => (
-          <View
-            style={[
-              styles.slotCont,
-              { paddingHorizontal: 20, borderRadius: 20 },
-            ]}
-          >
-            <Text style={styles.dayTxt}>{item.date}</Text>
-          </View>
-        )}
-      />
+      <View style={[styles.slotCont]}>
+        <Text style={styles.dayTxt}>{formatDates(item)}</Text>
+        <TouchableOpacity onPress={() => removeBlockDate(item)}>
+          <Ionicons name="close-sharp" size={20} color="white" />
+        </TouchableOpacity>
+      </View>
     );
   };
   return (
     <View style={styles.container}>
       <StatusBar translucent barStyle="dark-content" backgroundColor="white" />
-      <ScrollView showsVerticalScrollIndicator={false}>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{ flexGrow: 1 }}
+      >
         <Text style={[styles.labelTxt]}>Start Date</Text>
         <Pressable
           style={styles.searchContainer}
@@ -169,20 +215,24 @@ const BlockListings = ({
         <Seperator height={Display.setHeight(1)} />
 
         <View style={styles.catergoryCont}>
-          <Text style={styles.catgTitleTxt}>Blocked Dates:</Text>
+          <Text style={styles.catgTitleTxt}>Blocked Dates</Text>
 
-          <FlatList
-            horizontal
-            data={ListingDetails_data?.BlockedDates}
-            renderItem={renderDates}
-            keyExtractor={(item) => item?._id}
-            ListEmptyComponent={
-              <EmptyStateMessage
-                onLoading={ListingDetails_loading}
-                emptyText="No Blocked Dates"
-              />
-            }
-          />
+          {ListingDetails_loading ? (
+            <ActivityIndicator size="large" color={COLORS.primary} />
+          ) : (
+            <FlatList
+              scrollEnabled={false}
+              data={ListingDetails_data?.BlockedDates}
+              renderItem={renderDates}
+              keyExtractor={(item) => item?._id}
+              ListEmptyComponent={
+                <EmptyStateMessage
+                  onLoading={ListingDetails_loading}
+                  emptyText="No Blocked Dates"
+                />
+              }
+            />
+          )}
         </View>
       </ScrollView>
 
@@ -257,14 +307,15 @@ const styles = StyleSheet.create({
     borderRadius: 5,
   },
   slotCont: {
+    flexDirection: "row",
+    gap: 10,
+    borderRadius: 20,
     paddingHorizontal: 20,
     borderRadius: 20,
     paddingVertical: 10,
     marginVertical: 5,
     backgroundColor: COLORS.primary,
     alignSelf: "flex-start",
-    alignItems: "center",
-    marginEnd: 10,
   },
   dayTxt: {
     color: "white",

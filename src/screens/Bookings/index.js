@@ -45,7 +45,7 @@ const BookingsPage = ({ navigation }) => {
     (state) => state.BookingsList
   );
 
-  // console.log();
+  console.log(tabName);
 
   useEffect(() => {
     dispatch(FetchCatergoriesListing());

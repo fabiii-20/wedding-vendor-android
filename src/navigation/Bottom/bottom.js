@@ -45,7 +45,7 @@ function MyTabBar({ state, descriptors, navigation }) {
       style={{
         flexDirection: "row",
         paddingHorizontal: 5,
-        paddingVertical: 10,
+        paddingVertical: 15,
 
         elevation: 5,
 
@@ -130,10 +130,10 @@ export default function Bottomtabs() {
               width: 0,
               height: 2,
             },
-            shadowColor: "black",
+            shadowColor: "#000000",
             shadowOpacity: 1,
             shadowRadius: 3.84,
-            elevation: 3,
+            elevation: 2,
           },
           headerTitleStyle: { fontFamily: FONTS.Poppins_700Bold },
 

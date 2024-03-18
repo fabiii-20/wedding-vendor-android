@@ -119,7 +119,6 @@ const ListingsPage = () => {
   return (
     <View style={Styles.container}>
       <StatusBar translucent barStyle="dark-content" backgroundColor="white" />
-      <Seperator height={StatusBar.currentHeight} />
 
       <FlatList
         data={Listings_data}
@@ -131,7 +130,7 @@ const ListingsPage = () => {
         }
         ListEmptyComponent={() =>
           Listing_loading ? (
-            <ActivityIndicator size="large" />
+            <ActivityIndicator size="large" color={COLORS.primary} />
           ) : (
             <SuccessCard
               title="Ready to showcase your services?"
@@ -149,15 +148,17 @@ const ListingsPage = () => {
         onEndReached={fetchNextPage}
         ListFooterComponent={ListEndLoader}
       />
-      <TouchableOpacity
-        style={Styles.cartIcon}
-        activeOpacity={0.7}
-        onPress={() => {
-          navigation.navigate("BusinessType", { isSkip: true });
-        }}
-      >
-        <Entypo name="plus" size={26} color="white" />
-      </TouchableOpacity>
+      {Listings_data.length > 0 && (
+        <TouchableOpacity
+          style={Styles.cartIcon}
+          activeOpacity={0.7}
+          onPress={() => {
+            navigation.navigate("BusinessType", { isSkip: true });
+          }}
+        >
+          <Entypo name="plus" size={26} color="white" />
+        </TouchableOpacity>
+      )}
     </View>
   );
 };

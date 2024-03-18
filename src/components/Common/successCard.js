@@ -5,25 +5,32 @@ import {
   Text,
   Image,
   TouchableOpacity,
+  ScrollView,
 } from "react-native";
 import { COLORS, FONTS, images } from "../../constants";
 import { Display, Seperator } from "../../util";
 import PropTypes from "prop-types";
+import Generalstyles from "../../constants/Genstyles";
 
 const SuccessCard = ({ title, subTitle, buttonText, path, onActionPress }) => {
   return (
-    <View style={styles.container}>
+    <ScrollView
+      showsVerticalScrollIndicator={false}
+      contentContainerStyle={styles.container}
+    >
       <Image
         source={images.successImage}
         style={styles.ellipseImg}
         resizeMode="contain"
       />
-      <Seperator height={Display.setHeight(5)} />
-      <Text style={styles.headingTxt}>{title}</Text>
-      <Seperator height={Display.setHeight(1)} />
+      <Seperator height={Display.setHeight(6)} />
+      <View style={styles.textCont}>
+        <Text style={styles.headingTxt}>{title}</Text>
+        <Seperator height={Display.setHeight(2)} />
 
-      <Text style={styles.placeHolderText}>{subTitle}</Text>
-      <Seperator height={Display.setHeight(3)} />
+        <Text style={styles.placeHolderText}>{subTitle}</Text>
+      </View>
+      <Seperator height={Display.setHeight(4)} />
 
       <TouchableOpacity
         style={styles.LoginButtonCont}
@@ -32,7 +39,7 @@ const SuccessCard = ({ title, subTitle, buttonText, path, onActionPress }) => {
       >
         <Text style={styles.LoginButton}>{buttonText}</Text>
       </TouchableOpacity>
-    </View>
+    </ScrollView>
   );
 };
 
@@ -50,9 +57,13 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
+
   ellipseImg: {
     width: 226,
     height: 277,
+  },
+  textCont: {
+    marginHorizontal: 40,
   },
   headingTxt: {
     fontFamily: "Poppins_700Bold",

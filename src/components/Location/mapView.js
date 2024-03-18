@@ -223,6 +223,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 20,
     paddingVertical: 10,
     marginVertical: 5,
+    borderRadius: 6,
     alignItems: "center",
     backgroundColor: COLORS.primary,
   },

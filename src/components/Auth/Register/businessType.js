@@ -15,7 +15,7 @@ import {
   RefreshControl,
 } from "react-native";
 import { COLORS, FONTS, images } from "../../../constants";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import { Display, Seperator } from "../../../util";
 import { Checkbox } from "react-native-paper";
@@ -48,9 +48,9 @@ const BusinessType = ({
     dispatch(Fetchcategorylist());
   }, []);
 
-  const onRefresh = async () => {
+  const onRefresh = useCallback(async () => {
     dispatch(Fetchcategorylist()).then(() => setRefreshing(false));
-  };
+  }, [refreshing]);
 
   const onhandleNextEvent = () => {
     if (categoryName) {
@@ -164,7 +164,7 @@ const styles = StyleSheet.create({
   },
 
   searchContainer: {
-    marginVertical: 10,
+    marginVertical: 8,
     borderWidth: 1,
     borderColor: "#A1A1A1",
     paddingVertical: 10,
@@ -174,7 +174,7 @@ const styles = StyleSheet.create({
     backgroundColor: "white",
   },
   selectedContainer: {
-    marginVertical: 10,
+    marginVertical: 8,
     borderWidth: 1,
     borderColor: COLORS.primary,
 
@@ -199,7 +199,8 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.primary,
     paddingVertical: 10,
     marginHorizontal: 100,
-    marginVertical: 10,
+    marginVertical: 15,
+
     borderRadius: 10,
   },
   LoginButton: {

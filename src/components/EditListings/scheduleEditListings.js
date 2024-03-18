@@ -12,6 +12,7 @@ import {
   Pressable,
   FlatList,
   Keyboard,
+  StatusBar,
 } from "react-native";
 import { COLORS, FONTS, images } from "../../constants";
 import { useRef, useState } from "react";
@@ -49,19 +50,24 @@ const EditScheduleListing = ({
   const [show, setShow] = useState(false);
   const [dataField, setdataField] = useState("");
 
-  const [selectedItem, setSelectedItem] = useState("Time");
+  const { editIntervals, editslotType } = useSelector(
+    (state) => state.editListings
+  );
+  const { ScheduledDates_loading } = useSelector(
+    (state) => state.updateScheduledListings
+  );
+
+  console.log(JSON.stringify(editIntervals));
+
+  // const [editslotType, setSelectedItem] = useState("Time");
 
   const [selectedTime, setselectedTime] = useState({
     start: "",
     end: "",
+    price: "",
   });
 
   const pickerRef = useRef();
-
-  const { editIntervals } = useSelector((state) => state.editListings);
-  const { ScheduledDates_loading } = useSelector(
-    (state) => state.updateScheduledListings
-  );
 
   const generatedFormData = editListingFormData(editIntervals);
 
@@ -81,7 +87,8 @@ const EditScheduleListing = ({
   const handleslotType = () => {
     const newAddon = {
       day: [],
-      intervals: selectedItem === "Time" ? [] : [{ totalSlots: "0" }],
+      intervals:
+        editslotType === "Time" ? [] : [{ totalSlots: "0", price: "" }],
     };
 
     dispatch(editupdateScheduleIntervals(newAddon));
@@ -130,7 +137,7 @@ const EditScheduleListing = ({
   };
 
   const renderIntervals = ({ item, intervalIndex, index }) => {
-    return selectedItem === "Time" ? (
+    return editslotType === "Time" ? (
       <TouchableOpacity
         activeOpacity={0.7}
         style={styles.intervalButt}
@@ -138,7 +145,9 @@ const EditScheduleListing = ({
           dispatch(editremoveDayWithIntervals(index, intervalIndex))
         }
       >
-        <Text style={styles.intervalTxt}>{`${item.start} - ${item.end}`} </Text>
+        <Text
+          style={styles.intervalTxt}
+        >{`${item?.start} - ${item?.end} (₹${item?.price})`}</Text>
         <Ionicons name="close-sharp" size={20} color="white" />
       </TouchableOpacity>
     ) : (
@@ -175,150 +184,184 @@ const EditScheduleListing = ({
   };
 
   return (
-    <ScrollView
-      style={styles.container}
-      contentContainerStyle={{ flexGrow: 1 }}
-    >
-      <Seperator height={Display.setHeight(2)} />
-      <Text style={styles.labelTxt}>Select Slot Type</Text>
+    <View style={styles.container}>
+      <StatusBar translucent barStyle="dark-content" backgroundColor="white" />
+      <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
+        <Text style={styles.labelTxt}>Select Slot Type</Text>
 
-      <View style={styles.dropdown}>
-        <Picker
-          ref={pickerRef}
-          selectedValue={selectedItem}
-          onValueChange={(itemValue, itemIndex) => {
-            setSelectedItem(itemValue);
-            dispatch(editremoveAllDayandIntervals());
-          }}
-        >
-          {items.map((item, index) => (
-            <Picker.Item label={item.label} value={item.value} key={index} />
-          ))}
-        </Picker>
-      </View>
-      <TouchableOpacity style={styles.addButton} onPress={handleslotType}>
-        <Text style={styles.buttonTxt}>Add</Text>
-      </TouchableOpacity>
-
-      {editIntervals.map((item, index) => (
-        <View key={index} style={styles.addonCont}>
-          <TouchableOpacity
-            style={{
-              paddingHorizontal: 10,
-              paddingVertical: 5,
-              marginLeft: "auto",
+        <View style={styles.dropdown}>
+          <Picker
+            ref={pickerRef}
+            selectedValue={editslotType}
+            enabled={false}
+            onValueChange={(itemValue, itemIndex) => {
+              // setSelectedItem(itemValue);
+              dispatch(editremoveAllDayandIntervals());
             }}
-            activeOpacity={0.7}
-            onPress={() => dispatch(editremoveScheduleIntervals(index))}
           >
-            <Feather name="minus-circle" size={20} color={COLORS.border} />
-          </TouchableOpacity>
-          <FlatList
-            scrollEnabled={false}
-            numColumns={2}
-            data={daysOfWeek}
-            renderItem={({ item, index: daysIndex }) =>
-              renderdays({ item, daysIndex, index })
-            }
-          />
+            {items.map((item, index) => (
+              <Picker.Item label={item.label} value={item.value} key={index} />
+            ))}
+          </Picker>
+        </View>
+        <TouchableOpacity style={styles.addButton} onPress={handleslotType}>
+          <Text style={styles.buttonTxt}>Add</Text>
+        </TouchableOpacity>
 
-          {selectedItem === "Time" ? (
-            <>
-              <Text style={[styles.labelTxt, { marginHorizontal: 10 }]}>
-                From
-              </Text>
+        {editIntervals.map((item, index) => (
+          <View key={index} style={styles.addonCont}>
+            <TouchableOpacity
+              style={{
+                paddingHorizontal: 10,
+                paddingVertical: 5,
+                marginLeft: "auto",
+              }}
+              activeOpacity={0.7}
+              onPress={() => dispatch(editremoveScheduleIntervals(index))}
+            >
+              <Feather name="minus-circle" size={20} color={COLORS.border} />
+            </TouchableOpacity>
+            <FlatList
+              scrollEnabled={false}
+              numColumns={2}
+              data={daysOfWeek}
+              renderItem={({ item, index: daysIndex }) =>
+                renderdays({ item, daysIndex, index })
+              }
+            />
 
-              <Pressable
-                style={styles.searchContainer}
-                onPress={() => showDatePicker("start")}
-              >
-                <TextInput
-                  style={styles.placeHolderText}
-                  editable={false}
-                  value={selectedTime?.start}
-                  placeholder="Select date"
-                />
-              </Pressable>
-              <Text style={[styles.labelTxt, { marginHorizontal: 10 }]}>
-                To
-              </Text>
-              <Pressable
-                style={styles.searchContainer}
-                onPress={() => showDatePicker("end")}
-              >
-                <TextInput
-                  style={styles.placeHolderText}
-                  editable={false}
-                  value={selectedTime?.end}
-                  placeholder="Select date"
-                />
-              </Pressable>
+            {editslotType === "Time" ? (
+              <>
+                <Text style={[styles.labelTxt, { marginHorizontal: 10 }]}>
+                  From
+                </Text>
 
-              <Pressable
-                style={[styles.intervalButt]}
-                onPress={() => handleintervalSubmit(index)}
-              >
-                <Text style={styles.LoginButton}>Add Interval</Text>
-              </Pressable>
-            </>
-          ) : (
-            <>
-              <Text style={[styles.labelTxt, { marginHorizontal: 10 }]}>
-                Total Slots
-              </Text>
-              {item?.intervals?.map((intervals, intervalIndex) => (
-                <View style={[styles.searchContainer]} key={intervalIndex}>
+                <Pressable
+                  style={styles.searchContainer}
+                  onPress={() => showDatePicker("start")}
+                >
                   <TextInput
-                    style={[styles.placeHolderText]}
-                    value={intervals?.totalSlots}
-                    keyboardType="number-pad"
+                    style={styles.placeHolderText}
+                    editable={false}
+                    value={selectedTime?.start}
+                    placeholder="Select date"
+                  />
+                </Pressable>
+                <Text style={[styles.labelTxt, { marginHorizontal: 10 }]}>
+                  To
+                </Text>
+                <Pressable
+                  style={styles.searchContainer}
+                  onPress={() => showDatePicker("end")}
+                >
+                  <TextInput
+                    style={styles.placeHolderText}
+                    editable={false}
+                    value={selectedTime?.end}
+                    placeholder="Select date"
+                  />
+                </Pressable>
+                <Text style={[styles.labelTxt, { marginHorizontal: 10 }]}>
+                  Price
+                </Text>
+                <View style={styles.searchContainer}>
+                  <TextInput
+                    style={styles.placeHolderText}
+                    value={selectedTime?.price}
+                    placeholder="Enter Price"
                     onChangeText={(text) =>
-                      handleSlotchanges(
-                        "totalSlots",
-                        index,
-                        intervalIndex,
-                        text
-                      )
+                      handleIntervalchanges("price", Number(text))
                     }
-                    placeholder="Input Slot No"
                   />
                 </View>
-              ))}
-            </>
-          )}
 
-          <FlatList
-            data={item?.intervals}
-            scrollEnabled={false}
-            renderItem={({ item, index: intervalIndex }) =>
-              renderIntervals({ item, intervalIndex, index })
-            }
+                <Pressable
+                  style={[styles.intervalButt]}
+                  onPress={() => handleintervalSubmit(index)}
+                >
+                  <Text style={styles.LoginButton}>Add Interval</Text>
+                </Pressable>
+              </>
+            ) : (
+              <>
+                {item?.intervals?.map((intervals, intervalIndex) => (
+                  <View key={intervalIndex}>
+                    <Text style={[styles.labelTxt, { marginHorizontal: 10 }]}>
+                      Total Slots
+                    </Text>
+                    <View style={[styles.searchContainer]}>
+                      <TextInput
+                        style={[styles.placeHolderText]}
+                        value={intervals?.totalSlots?.toString()}
+                        keyboardType="number-pad"
+                        onChangeText={(text) =>
+                          handleSlotchanges(
+                            "totalSlots",
+                            index,
+                            intervalIndex,
+                            text
+                          )
+                        }
+                        placeholder="Input Slot No"
+                      />
+                    </View>
+                    <Text style={[styles.labelTxt, { marginHorizontal: 10 }]}>
+                      Price
+                    </Text>
+                    <View style={[styles.searchContainer]}>
+                      <TextInput
+                        style={[styles.placeHolderText]}
+                        value={intervals?.price?.toString()}
+                        keyboardType="number-pad"
+                        onChangeText={(text) =>
+                          handleSlotchanges(
+                            "price",
+                            index,
+                            intervalIndex,
+                            Number(text)
+                          )
+                        }
+                        placeholder="Enter Price"
+                      />
+                    </View>
+                  </View>
+                ))}
+              </>
+            )}
+
+            <FlatList
+              data={item?.intervals}
+              scrollEnabled={false}
+              renderItem={({ item, index: intervalIndex }) =>
+                renderIntervals({ item, intervalIndex, index })
+              }
+            />
+          </View>
+        ))}
+
+        {show && (
+          <DateTimePicker
+            testID="dateTimePicker"
+            value={new Date()}
+            mode="time"
+            is24Hour={true}
+            display="spinner"
+            onChange={onChange}
           />
-        </View>
-      ))}
-
-      {show && (
-        <DateTimePicker
-          testID="dateTimePicker"
-          value={new Date()}
-          mode="time"
-          is24Hour={true}
-          display="default"
-          onChange={onChange}
-        />
-      )}
-
-      <TouchableOpacity
-        style={styles.LoginButtonCont}
-        activeOpacity={0.7}
-        onPress={handlesaveChanges}
-      >
-        <Text style={styles.LoginButton}>Save Changes</Text>
-        {ScheduledDates_loading && (
-          <ActivityIndicator size="small" color="white" />
         )}
-      </TouchableOpacity>
-    </ScrollView>
+
+        <TouchableOpacity
+          style={styles.LoginButtonCont}
+          activeOpacity={0.7}
+          onPress={handlesaveChanges}
+        >
+          <Text style={styles.LoginButton}>Save Changes</Text>
+          {ScheduledDates_loading && (
+            <ActivityIndicator size="small" color="white" />
+          )}
+        </TouchableOpacity>
+      </ScrollView>
+    </View>
   );
 };
 
@@ -367,6 +410,7 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.Poppins_400Regular,
     fontSize: 14,
     paddingHorizontal: 10,
+    color: "black",
   },
   labelTxt: {
     marginTop: 20,

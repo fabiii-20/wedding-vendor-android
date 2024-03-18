@@ -52,15 +52,6 @@ const LocationPage = ({
   return (
     <View style={Styles.container}>
       <StatusBar translucent barStyle="dark-content" backgroundColor="white" />
-      <Seperator height={StatusBar.currentHeight} />
-      <Seperator height={Display.setHeight(2)} />
-      <View style={Styles.headerCont}>
-        <TouchableOpacity onPress={() => navigation.goBack()}>
-          <Ionicons name="arrow-back-sharp" size={24} color="black" />
-        </TouchableOpacity>
-        <Text style={Styles.headerTxt}>Select a Location</Text>
-        <View></View>
-      </View>
       <Seperator height={Display.setHeight(2)} />
 
       <GooglePlacesAutocomplete
@@ -127,7 +118,7 @@ const Styles = StyleSheet.create({
     flexDirection: "row",
     flexWrap: "wrap",
     gap: 5,
-    marginVertical: 5,
+    marginVertical: 6,
   },
   locationTxt: {
     fontFamily: FONTS.Poppins_600SemiBold,

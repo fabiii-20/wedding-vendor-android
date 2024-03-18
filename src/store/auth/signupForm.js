@@ -22,6 +22,7 @@ import {
   ADD_DAY_WITH_INTERVALS,
   REMOVE_DAY_WITH_INTERVALS,
   REMOVE_ALL_DAYSANDINTERVALS,
+  REGISTER_SLOTS_TEXTINPUT_INTERVALS,
 } from "../actions/actiontypes";
 
 const initialState = {
@@ -264,27 +265,27 @@ const signUpreducer = (state = initialState, action) => {
         daysWithIntervals: [],
       };
 
-    // case ADD_DAY_WITH_INTERVALS:
-    //   return {
-    //     ...state,
-    //     daysWithIntervals: state.daysWithIntervals.map((day, dayIndex) => {
-    //       if (dayIndex === action.payload.index) {
-    //         return {
-    //           ...day,
-    //           intervals: day.intervals.map((interval, intervalIdx) => {
-    //             if (intervalIdx === action.payload.intervalIndex) {
-    //               return {
-    //                 ...interval,
-    //                 [action.payload.key]: action.payload.value,
-    //               };
-    //             }
-    //             return interval;
-    //           }),
-    //         };
-    //       }
-    //       return day;
-    //     }),
-    //   };
+    case REGISTER_SLOTS_TEXTINPUT_INTERVALS:
+      return {
+        ...state,
+        daysWithIntervals: state.daysWithIntervals.map((day, dayIndex) => {
+          if (dayIndex === action.payload.index) {
+            return {
+              ...day,
+              intervals: day.intervals.map((interval, intervalIdx) => {
+                if (intervalIdx === action.payload.intervalIndex) {
+                  return {
+                    ...interval,
+                    [action.payload.key]: action.payload.value,
+                  };
+                }
+                return interval;
+              }),
+            };
+          }
+          return day;
+        }),
+      };
 
     default:
       return state;
