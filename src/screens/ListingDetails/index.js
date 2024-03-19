@@ -97,13 +97,23 @@ const ListingDetails = ({
           >
             <Ionicons name="arrow-back" size={22} color="black" />
           </TouchableOpacity>
-          <TouchableOpacity
-            style={styles.backIcon}
-            activeOpacity={0.7}
-            onPress={() => setEditButton(!editButton)}
-          >
-            <Entypo name="dots-three-vertical" size={16} color="black" />
-          </TouchableOpacity>
+          <View style={styles.headersubCont}>
+            <TouchableOpacity
+              style={styles.backIcon}
+              activeOpacity={0.7}
+              onPress={() => navigation.navigate("CartPage")}
+            >
+              <MaterialCommunityIcons name="cart" size={22} color="black" />
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={styles.backIcon}
+              activeOpacity={0.7}
+              onPress={() => setEditButton(!editButton)}
+            >
+              <Entypo name="dots-three-vertical" size={16} color="black" />
+            </TouchableOpacity>
+          </View>
         </View>
 
         <View style={styles.imgSubcont}>
@@ -185,7 +195,7 @@ const ListingDetails = ({
           })
         }
       >
-        <MaterialCommunityIcons name="cart" size={24} color="white" />
+        <Ionicons name="calendar" size={24} color="white" />
       </TouchableOpacity>
     </View>
   );
@@ -240,8 +250,9 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "space-between",
     top: Display.height * 0.05,
-    marginHorizontal: Display.width * 0.03,
+    marginHorizontal: 15,
   },
+  headersubCont: { flexDirection: "row", gap: 10 },
   backIcon: {
     width: 35,
     height: 35,

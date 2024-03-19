@@ -12,14 +12,14 @@ export const EDIT_CONSTANTS = [
     onNext: "EditScheduleListings",
   },
   {
-    title: "Blocked",
-    image: images.blockedIcon,
-    onNext: "BlockedListing",
+    title: "Custom",
+    image: images.custompriceIcon,
+    onNext: "CustomListings",
   },
   {
-    title: "Delete",
-    image: images.deleteIcon,
-    onNext: "DeleteListings",
+    title: "Block date",
+    image: images.blockedIcon,
+    onNext: "BlockedListing",
   },
 ];
 

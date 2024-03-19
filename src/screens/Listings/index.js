@@ -148,6 +148,7 @@ const ListingsPage = () => {
         onEndReached={fetchNextPage}
         ListFooterComponent={ListEndLoader}
       />
+
       {Listings_data.length > 0 && (
         <TouchableOpacity
           style={Styles.cartIcon}

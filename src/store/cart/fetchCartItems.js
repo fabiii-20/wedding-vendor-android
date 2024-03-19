@@ -3,9 +3,9 @@ import CartService from "../../services/cart";
 
 export const fetchCartItems = createAsyncThunk(
   "cart/fetchCartItemsData",
-  async ({ page }, { rejectWithValue }) => {
+  async (_, { rejectWithValue }) => {
     try {
-      const data = await CartService.fetchCartItems(page);
+      const data = await CartService.fetchCartItems();
       return data;
     } catch (error) {
       return rejectWithValue(error);

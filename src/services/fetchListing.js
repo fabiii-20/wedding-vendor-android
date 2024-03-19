@@ -49,4 +49,10 @@ ListingService.deleteListings = async (id, formData) => {
   return data;
 };
 
+ListingService.updateCustomPrices = async (id, formData) => {
+  const route = `${url}/update/${id}/customPricing`;
+  const { data } = await axiosInstance.patch(route, formData);
+  return data;
+};
+
 export default ListingService;

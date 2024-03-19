@@ -40,6 +40,9 @@ const AddonsPage = ({
 
   const [checked, setChecked] = useState([]);
 
+  const totalAddons = checked?.reduce((total, item) => total + item.charge, 0);
+  const totalcartPrice = selectedItem?.intervals?.price + totalAddons;
+
   const handleItemSelect = (item) => {
     if (checked.includes(item)) {
       setChecked(checked.filter((selectedItem) => selectedItem !== item));
@@ -108,22 +111,54 @@ const AddonsPage = ({
       <FlatList
         data={addOns}
         renderItem={renderItems}
-        keyExtractor={(item) => item?._id}
+        keyExtractor={(item) => item?.name}
         ListEmptyComponent={() => (
           <EmptyStateMessage emptyText="No addons found" />
         )}
       />
 
-      <TouchableOpacity
-        activeOpacity={0.7}
-        style={styles.buttoncont}
-        onPress={handlecartevent}
-      >
-        {CreateCart_loading && (
-          <ActivityIndicator size="small" animating={true} color="white" />
-        )}
-        <Text style={styles.buttonTxt}>Add to cart</Text>
-      </TouchableOpacity>
+      <View style={styles.bottomCont}>
+        <View style={styles.priceCont}>
+          <Text style={styles.priceTxt}>Price</Text>
+          <Text style={[styles.priceTxt, { color: COLORS.primary }]}>
+            ₹{selectedItem?.intervals?.price}
+          </Text>
+        </View>
+        <View
+          style={[styles.priceCont, { borderBottomWidth: 0, marginTop: 5 }]}
+        >
+          <Text style={styles.priceTxt}>Addons</Text>
+          <Text style={[styles.priceTxt, { color: COLORS.primary }]}>
+            ₹{totalAddons}
+          </Text>
+        </View>
+        <View style={styles.totalCont}>
+          <Text style={styles.priceTxt}>
+            Total Price : <Text style={styles.totaltxt}>₹{totalcartPrice}</Text>
+          </Text>
+        </View>
+        <View style={styles.boxCont}>
+          <TouchableOpacity
+            activeOpacity={0.7}
+            style={styles.buttoncont}
+            onPress={handlecartevent}
+          >
+            {CreateCart_loading && (
+              <ActivityIndicator size="small" animating={true} color="white" />
+            )}
+            <Text style={styles.buttonTxt}>Add to cart</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            activeOpacity={0.7}
+            style={styles.buttoncont2}
+            onPress={() => setChecked([])}
+          >
+            <Text style={[styles.buttonTxt, { color: COLORS.primary }]}>
+              Clear All
+            </Text>
+          </TouchableOpacity>
+        </View>
+      </View>
     </View>
   );
 };
@@ -150,23 +185,69 @@ const styles = StyleSheet.create({
     textAlign: "left",
     flexGrow: 0,
   },
-  buttoncont: {
-    marginTop: "auto",
-    flexDirection: "row",
+  bottomCont: {
     gap: 10,
-    marginHorizontal: 20,
-    marginVertical: 10,
-    marginBottom: 15,
-    paddingVertical: 10,
-    borderRadius: 6,
-    backgroundColor: COLORS.primary,
-    alignItems: "center",
-    justifyContent: "center",
+    paddingHorizontal: 10,
+    paddingVertical: 15,
+    backgroundColor: "white",
+    elevation: 10,
   },
+
   buttonTxt: {
     fontFamily: FONTS.Poppins_600SemiBold,
     fontSize: 17,
     color: "white",
+  },
+  priceCont: {
+    marginHorizontal: 10,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingBottom: 5,
+    borderBottomWidth: 1,
+    borderColor: "#EDEDED",
+  },
+  priceTxt: {
+    fontFamily: FONTS.Poppins_500Medium,
+  },
+  totalCont: {
+    backgroundColor: "#F3F3F3",
+    paddingHorizontal: 20,
+    paddingVertical: 10,
+    marginHorizontal: 5,
+    borderRadius: 6,
+  },
+  totaltxt: {
+    fontFamily: FONTS.Poppins_500Medium,
+    color: COLORS.primary,
+  },
+  boxCont: {
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+    marginHorizontal: 20,
+    marginVertical: 10,
+    gap: 10,
+  },
+  buttoncont: {
+    flex: 1,
+    paddingVertical: 10,
+    paddingHorizontal: 20,
+    borderRadius: 6,
+    borderWidth: 1,
+    borderColor: COLORS.primary,
+    backgroundColor: COLORS.primary,
+    alignItems: "center",
+  },
+  buttoncont2: {
+    // flex: 1,
+    paddingVertical: 10,
+    paddingHorizontal: 20,
+    borderRadius: 6,
+    borderWidth: 1,
+    borderColor: COLORS.primary,
+    backgroundColor: "white",
+    alignItems: "center",
   },
 });
 

@@ -37,13 +37,13 @@ const CartPage = ({ navigation }) => {
   );
 
   useEffect(() => {
-    dispatch(fetchCartItems({ page: 1 }));
+    dispatch(fetchCartItems());
   }, []);
 
   const updateCartItems = async (id) => {
     try {
       await dispatch(deleteCartItems(id)).unwrap();
-      await dispatch(fetchCartItems({ page: 1 })).unwrap();
+      await dispatch(fetchCartItems()).unwrap();
       showToast({ msg: "Deleted Sucessfully", type: "success" });
     } catch (error) {
       showToast({ msg: error, type: "danger" });
@@ -93,7 +93,11 @@ const CartPage = ({ navigation }) => {
             <EmptyCart
               title="Your Cart is Empty!"
               subTitle="Add to Cart"
-              onActionPress={() => console.log()}
+              onActionPress={() =>
+                navigation.navigate("Bottommenu", {
+                  screen: "Listings",
+                })
+              }
             />
           )
         }

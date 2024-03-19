@@ -60,6 +60,7 @@ import CartPage from "../screens/Cart";
 import SearchCustomer from "../screens/FindCustomers";
 import AddCustomer from "../screens/AddCustomer";
 import Checkout from "../screens/Checkout";
+import CustomListings from "../components/EditListings/customListings";
 
 MaterialIcons.loadFont();
 Ionicons.loadFont();
@@ -262,6 +263,19 @@ function MyTabs() {
               options={{
                 headerShown: true,
                 title: "Checkout",
+                headerTitleAlign: "center",
+                headerStyle: { elevation: 20 },
+                headerTitleStyle: {
+                  fontFamily: FONTS.Poppins_700Bold,
+                },
+              }}
+            />
+            <Stack.Screen
+              name="CustomListings"
+              component={CustomListings}
+              options={{
+                headerShown: true,
+                title: "Custom Pricing",
                 headerTitleAlign: "center",
                 headerStyle: { elevation: 20 },
                 headerTitleStyle: {

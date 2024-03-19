@@ -13,16 +13,14 @@ import {
 } from "react-native";
 import { Entypo, Ionicons } from "@expo/vector-icons";
 import { Display, Seperator } from "../../util";
-import { COLORS, FONTS } from "../../constants";
+import { COLORS, FONTS, images } from "../../constants";
 import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import YoutubePlayer from "react-native-youtube-iframe";
 
-const Description = () => {
+const Description = ({ navigation }) => {
   const { ListingDetails_data, ListingDetails_loading, ListingDetails_error } =
     useSelector((state) => state.ListingDetails);
-
-  console.log(ListingDetails_data?.BlockedDates);
 
   function extractYouTubeVideoId(url) {
     const youtubeRegex =
@@ -54,7 +52,7 @@ const Description = () => {
 
   const renderSlots = ({ item, index }) => {
     return (
-      <View style={styles.slotCont}>
+      <View style={[styles.slotCont]}>
         <FlatList
           horizontal
           data={item?.day}
@@ -67,9 +65,14 @@ const Description = () => {
           horizontal
           data={item?.intervals}
           renderItem={({ item: intervals, index }) => (
-            <Text
-              style={styles.dayTxt}
-            >{`${intervals?.start} - ${intervals?.end}`}</Text>
+            <View style={{ alignItems: "center" }}>
+              <Text style={styles.dayTxt}>
+                {intervals?.totalSlots
+                  ? `total slots : ${intervals?.totalSlots}`
+                  : `${intervals?.start} - ${intervals?.end}`}
+              </Text>
+              <Text style={styles.dayTxt}>₹{intervals?.price}</Text>
+            </View>
           )}
         />
       </View>
@@ -79,7 +82,10 @@ const Description = () => {
   const renderAmenties = ({ item, index }) => {
     return (
       <View
-        style={[styles.slotCont, { paddingHorizontal: 20, borderRadius: 20 }]}
+        style={[
+          styles.slotCont,
+          { paddingHorizontal: 30, paddingVertical: 6, borderRadius: 20 },
+        ]}
       >
         <Text style={styles.dayTxt}>{item}</Text>
       </View>
@@ -143,14 +149,7 @@ const Description = () => {
       <View style={styles.divider} />
       <View style={styles.catergoryCont}>
         <Text style={styles.catgTitleTxt}>Payments:</Text>
-        <View style={styles.catgSubCont}>
-          <Text style={styles.catgSubTxt}>
-            Amount :{" "}
-            <Text style={styles.catgsubHighTxt}>
-              ₹{ListingDetails_data?.price}
-            </Text>
-          </Text>
-        </View>
+
         <View style={styles.catgSubCont}>
           <Text style={styles.catgSubTxt}>
             Advance Amount :{" "}
@@ -180,15 +179,18 @@ const Description = () => {
         />
       </View>
 
-      {/* <View style={styles.catergoryCont}>
-        <Text style={styles.catgTitleTxt}>Blocked Dates:</Text>
-
-        <FlatList
-          horizontal
-          data={ListingDetails_data?.BlockedDates}
-          renderItem={renderDates}
-        />
-      </View> */}
+      <TouchableOpacity
+        style={styles.buttonCont}
+        activeOpacity={0.7}
+        onPress={() =>
+          navigation.navigate("DeleteListings", {
+            id: ListingDetails_data?._id,
+          })
+        }
+      >
+        <Image source={images.deleteIcon} style={styles.deleteIcon} />
+        <Text style={styles.buttonTxt}>Delete This Listing</Text>
+      </TouchableOpacity>
     </ScrollView>
   );
 };
@@ -275,7 +277,7 @@ const styles = StyleSheet.create({
     color: COLORS.primary,
   },
   slotCont: {
-    paddingHorizontal: 10,
+    paddingHorizontal: 20,
     paddingVertical: 10,
     marginVertical: 5,
     backgroundColor: COLORS.primary,
@@ -287,6 +289,29 @@ const styles = StyleSheet.create({
   dayTxt: {
     color: "white",
     fontFamily: FONTS.Poppins_500Medium,
+  },
+  buttonCont: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginHorizontal: 20,
+    marginVertical: 10,
+    paddingVertical: 10,
+    borderRadius: 6,
+
+    justifyContent: "center",
+    gap: 8,
+    borderWidth: 1,
+    borderColor: COLORS.primary,
+  },
+  buttonTxt: {
+    paddingTop: 3,
+    fontFamily: FONTS.Poppins_600SemiBold,
+    fontSize: 16,
+    color: COLORS.primary,
+  },
+  deleteIcon: {
+    width: 17,
+    height: 17,
   },
 });
 

@@ -8,14 +8,9 @@ cartService.createCart = async (formData) => {
   return data;
 };
 
-cartService.fetchCartItems = async (page) => {
+cartService.fetchCartItems = async () => {
   const url = "/cart/list/all-vendor";
-  const { data } = await axiosInstance.get(url, {
-    params: {
-      page: page,
-      limit: 5,
-    },
-  });
+  const { data } = await axiosInstance.get(url);
   return data;
 };
 cartService.DeleteCartItems = async (id) => {

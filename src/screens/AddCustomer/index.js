@@ -67,7 +67,8 @@ const AddCustomer = () => {
             style={styles.input}
             placeholder="Type Phone Number"
             placeholderTextColor="#A1A1A1"
-            value={searchQuery}
+            keyboardType="number-pad"
+            value={searchQuery?.phone}
             onChangeText={(text) => onChangeSearch("phone", text)}
           />
         </View>
@@ -78,7 +79,7 @@ const AddCustomer = () => {
             style={styles.input}
             placeholder="Type Email"
             placeholderTextColor="#A1A1A1"
-            value={searchQuery}
+            value={searchQuery?.email}
             onChangeText={(text) => onChangeSearch("email", text)}
           />
         </View>

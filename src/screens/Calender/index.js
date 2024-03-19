@@ -54,7 +54,8 @@ const CalendarComponent = ({ navigation }) => {
     // const price = prices[day.dateString];
     const isDisabled =
       removedDates?.includes(day?.dateString) ||
-      !availableDates?.some((item) => item?.date === day?.dateString);
+      !availableDates?.some((item) => item?.date === day?.dateString) ||
+      dayjs(day.dateString).isBefore(currentDate);
 
     const isToday = day.dateString === currentDate;
     //
@@ -129,9 +130,16 @@ const CalendarComponent = ({ navigation }) => {
   };
 
   const handleNext = () => {
+    console.log(selectedDates);
     if (checked || slotType === "Slot") {
       navigation.navigate("AddonsPage", {
-        selectedItem: slotType === "Slot" ? selectedDates : checked,
+        selectedItem:
+          slotType === "Slot"
+            ? {
+                date: selectedDates?.date,
+                intervals: selectedDates?.intervals[0],
+              }
+            : checked,
       });
     } else {
       toast.show("Invalid Selection", {
