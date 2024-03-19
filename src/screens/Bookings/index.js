@@ -9,7 +9,7 @@ import {
   RefreshControl,
   ActivityIndicator,
 } from "react-native";
-import { Entypo, Ionicons } from "@expo/vector-icons";
+import { Entypo, Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
 import { Display, Seperator } from "../../util";
 import { COLORS, FONTS } from "../../constants";
 
@@ -45,8 +45,6 @@ const BookingsPage = ({ navigation }) => {
     (state) => state.BookingsList
   );
 
-  console.log(tabName);
-
   useEffect(() => {
     dispatch(FetchCatergoriesListing());
   }, []);
@@ -67,7 +65,7 @@ const BookingsPage = ({ navigation }) => {
   );
 
   const handleapplyFilters = async () => {
-    const status = tabName?.toLowerCase();
+    const status = tabName;
     const filters = {
       fromDate: fromDate,
       toDate: toDate,
@@ -105,7 +103,7 @@ const BookingsPage = ({ navigation }) => {
 
   const handleresetFilters = async () => {
     setclearButton(true);
-    const status = tabName?.toLowerCase();
+    const status = tabName;
     await dispatch(FetchBookingsData({ status: status }))
       .unwrap()
       .then((originalPromiseResult) => {
@@ -127,6 +125,14 @@ const BookingsPage = ({ navigation }) => {
         sortonPress={() => console.log("sort pressed")}
         filteronPress={openBottomSheet}
       />
+
+      <TouchableOpacity
+        style={styles.cartIcon}
+        activeOpacity={0.7}
+        onPress={() => navigation.navigate("CartPage")}
+      >
+        <MaterialCommunityIcons name="cart" size={24} color="white" />
+      </TouchableOpacity>
 
       <BottomSheet
         ref={bottomSheetRef}
@@ -213,6 +219,18 @@ const styles = StyleSheet.create({
   buttonTxt: {
     fontFamily: FONTS.Poppins_600SemiBold,
     color: "white",
+  },
+
+  cartIcon: {
+    width: 50,
+    height: 50,
+    position: "absolute",
+    alignItems: "center",
+    justifyContent: "center",
+    bottom: Display.height * 0.05,
+    right: Display.width * 0.06,
+    backgroundColor: COLORS.primary,
+    borderRadius: 50 / 2,
   },
 });
 

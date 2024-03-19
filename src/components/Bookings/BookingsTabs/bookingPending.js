@@ -39,7 +39,7 @@ const BookingPendings = ({ sortonPress, filteronPress }) => {
     useCallback(() => {
       setIsLoading(true);
       dispatch(FilterBookingsUpdateForms("tabName", route?.name));
-      dispatch(FetchBookingsData({ status: "pending" })).then(() =>
+      dispatch(FetchBookingsData({ status: "Pending" })).then(() =>
         setIsLoading(false)
       );
     }, [])
@@ -47,7 +47,7 @@ const BookingPendings = ({ sortonPress, filteronPress }) => {
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
-    dispatch(FetchBookingsData({ status: "pending" })).then(() =>
+    dispatch(FetchBookingsData({ status: "Pending" })).then(() =>
       setRefreshing(false)
     );
   }, [refreshing]);

@@ -44,7 +44,7 @@ const BookingConfirmed = ({ sortonPress, filteronPress }) => {
     useCallback(() => {
       setIsLoading(true);
       dispatch(FilterBookingsUpdateForms("tabName", route?.name));
-      dispatch(FetchBookingsData({ status: "confirmed" })).then(() =>
+      dispatch(FetchBookingsData({ status: "Confirmed" })).then(() =>
         setIsLoading(false)
       );
     }, [])
@@ -52,7 +52,7 @@ const BookingConfirmed = ({ sortonPress, filteronPress }) => {
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
-    dispatch(FetchBookingsData({ status: "confirmed" })).then(() =>
+    dispatch(FetchBookingsData({ status: "Confirmed" })).then(() =>
       setRefreshing(false)
     );
   }, [refreshing]);

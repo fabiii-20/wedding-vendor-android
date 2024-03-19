@@ -97,6 +97,7 @@ const Tab = createMaterialTopTabNavigator();
 export default function BookingsTabs({ sortonPress, filteronPress }) {
   return (
     <Tab.Navigator
+      initialRouteName="Confirmed"
       tabBar={(props) => <MyBookingTabBar {...props} />}
       scrollEventThrottle={16}
       screenOptions={{ lazy: true }}

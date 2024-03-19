@@ -27,6 +27,7 @@ import deleteIcon from "../../assets/deleteIcon.png";
 
 import sortIcon from "../../assets/sortIcon.png";
 import filterIcon from "../../assets/filterIcon.png";
+import clearIcon from "../../assets/clearIcon.png";
 
 export default {
   ellipse,
@@ -56,4 +57,5 @@ export default {
   deleteIcon,
   sortIcon,
   filterIcon,
+  clearIcon,
 };

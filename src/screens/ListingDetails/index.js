@@ -179,9 +179,13 @@ const ListingDetails = ({
       <TouchableOpacity
         style={styles.cartIcon}
         activeOpacity={0.7}
-        onPress={() => navigation.navigate("CalenderPage")}
+        onPress={() =>
+          navigation.navigate("CalenderPage", {
+            type: "Cart",
+          })
+        }
       >
-        <MaterialCommunityIcons name="cart-plus" size={24} color="white" />
+        <MaterialCommunityIcons name="cart" size={24} color="white" />
       </TouchableOpacity>
     </View>
   );

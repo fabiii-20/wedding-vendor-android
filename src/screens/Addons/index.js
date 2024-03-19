@@ -19,6 +19,7 @@ import Separator from "../../util/Seperator";
 import Display from "../../util/Display";
 import EmptyStateMessage from "../../components/Common/emptyData";
 import { createCartData } from "../../store/cart/createCart";
+import { StackActions } from "@react-navigation/native";
 
 const AddonsPage = ({
   navigation,
@@ -28,19 +29,6 @@ const AddonsPage = ({
 }) => {
   const toast = useToast();
   const dispatch = useDispatch();
-
-  const toogleForm =
-    slotType === "Time"
-      ? {
-          selectedDate: selectedItem?.date,
-          slotNo: selectedItem?.intervals?.slotNo,
-          start: selectedItem?.intervals?.start,
-          end: selectedItem?.intervals?.end,
-        }
-      : {
-          selectedDate: selectedItem?.date,
-          slots: 1,
-        };
 
   const { ListingDetails_data } = useSelector((state) => state.ListingDetails);
 
@@ -78,18 +66,30 @@ const AddonsPage = ({
   };
 
   const handlecartevent = async () => {
+    const toogleForm =
+      slotType === "Time"
+        ? {
+            selectedDate: selectedItem?.date,
+            slotNo: selectedItem?.intervals?.slotNo,
+            start: selectedItem?.intervals?.start,
+            end: selectedItem?.intervals?.end,
+          }
+        : {
+            selectedDate: selectedItem?.date,
+            slots: 1,
+          };
     const formData = {
       listingId: _id,
-      // addOns: checked,
-      // "remark": "string"
+      addOns: checked,
       ...toogleForm,
     };
-    console.log(formData);
+
     try {
       await dispatch(createCartData(formData)).unwrap();
-      showToast({ msg: "Listing Added Sucessfully", type: "danger" });
+      const popAction = StackActions.pop(2);
+      navigation.dispatch(popAction);
+      showToast({ msg: "Listing Added to Cart Sucessfully", type: "success" });
     } catch (rejectedValueOrSerializedError) {
-      // handle error here
       showToast({ msg: rejectedValueOrSerializedError, type: "danger" });
     }
   };

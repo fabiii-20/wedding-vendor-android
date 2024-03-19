@@ -56,6 +56,10 @@ import ProfilechangePassword from "../components/Profiles/changePassword";
 import BookingDetailsPage from "../screens/BookingDetails";
 import CalendarComponent from "../screens/Calender";
 import AddonsPage from "../screens/Addons";
+import CartPage from "../screens/Cart";
+import SearchCustomer from "../screens/FindCustomers";
+import AddCustomer from "../screens/AddCustomer";
+import Checkout from "../screens/Checkout";
 
 MaterialIcons.loadFont();
 Ionicons.loadFont();
@@ -92,7 +96,7 @@ function MyTabs() {
   );
   const dispatch = useDispatch();
 
-  console.log("from navigation index-->", token);
+  console.log("from navigation--->", token);
 
   useEffect(() => {
     dispatch(getTokenFromAsyncStorage());
@@ -206,6 +210,58 @@ function MyTabs() {
               options={{
                 headerShown: true,
                 title: "Addons",
+                headerTitleAlign: "center",
+                headerStyle: { elevation: 20 },
+                headerTitleStyle: {
+                  fontFamily: FONTS.Poppins_700Bold,
+                },
+              }}
+            />
+            <Stack.Screen
+              name="CartPage"
+              component={CartPage}
+              options={{
+                headerShown: true,
+                title: "Cart",
+                headerTitleAlign: "center",
+                headerStyle: { elevation: 20 },
+                headerTitleStyle: {
+                  fontFamily: FONTS.Poppins_700Bold,
+                },
+              }}
+            />
+            <Stack.Screen
+              name="SearchCustomer"
+              component={SearchCustomer}
+              options={{
+                headerShown: true,
+                title: "Find Customer",
+                headerTitleAlign: "center",
+                headerStyle: { elevation: 20 },
+                headerTitleStyle: {
+                  fontFamily: FONTS.Poppins_700Bold,
+                },
+              }}
+            />
+            <Stack.Screen
+              name="AddCustomer"
+              component={AddCustomer}
+              options={{
+                headerShown: true,
+                title: "New Customer",
+                headerTitleAlign: "center",
+                headerStyle: { elevation: 20 },
+                headerTitleStyle: {
+                  fontFamily: FONTS.Poppins_700Bold,
+                },
+              }}
+            />
+            <Stack.Screen
+              name="Checkout"
+              component={Checkout}
+              options={{
+                headerShown: true,
+                title: "Checkout",
                 headerTitleAlign: "center",
                 headerStyle: { elevation: 20 },
                 headerTitleStyle: {

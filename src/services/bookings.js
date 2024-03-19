@@ -19,4 +19,10 @@ bookingsService.fetchbookingsDetails = async (id) => {
   return data;
 };
 
+bookingsService.Createbooking = async (formData) => {
+  const url = `/booking/create/vendor&admin`;
+  const { data } = await axiosInstance.post(url, formData);
+  return data;
+};
+
 export default bookingsService;

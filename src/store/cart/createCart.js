@@ -4,6 +4,8 @@ import CartService from "../../services/cart";
 export const createCartData = createAsyncThunk(
   "cart/createcartData",
   async (formData, { rejectWithValue }) => {
+    console.log("from create api-->", formData);
+
     try {
       const data = await CartService.createCart(formData);
       return data;

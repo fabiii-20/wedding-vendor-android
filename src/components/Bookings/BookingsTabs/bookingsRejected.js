@@ -39,7 +39,7 @@ const BookingRejected = ({ sortonPress, filteronPress }) => {
     useCallback(() => {
       setIsLoading(true);
       dispatch(FilterBookingsUpdateForms("tabName", route?.name));
-      dispatch(FetchBookingsData({ status: "rejected" })).then(() =>
+      dispatch(FetchBookingsData({ status: "Rejected" })).then(() =>
         setIsLoading(false)
       );
     }, [])
@@ -47,7 +47,7 @@ const BookingRejected = ({ sortonPress, filteronPress }) => {
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
-    dispatch(FetchBookingsData({ status: "rejected" })).then(() =>
+    dispatch(FetchBookingsData({ status: "Rejected" })).then(() =>
       setRefreshing(false)
     );
   }, [refreshing]);
