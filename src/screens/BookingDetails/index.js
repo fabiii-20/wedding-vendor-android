@@ -23,6 +23,7 @@ import CardBookingsDetails from "../../components/Bookings/CardBookings/cardbook
 import FooterBookingDetails from "../../components/Bookings/CardBookings/FooterBookingDetails";
 
 const BookingDetailsPage = ({
+  navigation,
   route: {
     params: { id },
   },
@@ -52,13 +53,20 @@ const BookingDetailsPage = ({
         createdDate={BookingDetails_data?.createdAt}
         bookingNumber={BookingDetails_data?.bookingNumber}
         advanceAmount={item?.advanceAmount}
-        onPress={() => navigation.navigate("BookingDetails", { id: item?._id })}
+        onPress={() =>
+          navigation.navigate("Transactionpage", {
+            id: BookingDetails_data?._id,
+            bookingItemsId: item?._id,
+          })
+        }
       />
     );
   };
 
   const renderFooter = (
     <FooterBookingDetails
+      bookingItems={BookingDetails_data?.items}
+      bookingID={BookingDetails_data?._id}
       bookingNumber={BookingDetails_data?.bookingNumber}
       customerName={BookingDetails_data?.customerName}
       customerEmail={BookingDetails_data?.customerEmail}
@@ -82,7 +90,7 @@ const BookingDetailsPage = ({
         ListEmptyComponent={() => (
           <EmptyStateMessage onLoading={BookingDetails_loading} />
         )}
-        ListFooterComponent={renderFooter}
+        ListFooterComponent={!BookingDetails_loading ? renderFooter : null}
       />
     </View>
   );

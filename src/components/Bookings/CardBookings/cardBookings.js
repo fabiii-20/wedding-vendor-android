@@ -7,6 +7,7 @@ import {
   Linking,
   FlatList,
   Pressable,
+  TouchableOpacity,
 } from "react-native";
 
 import { useToast } from "react-native-toast-notifications";
@@ -77,7 +78,8 @@ const CardBookings = ({
           </Text>
 
           <View style={styles.buttonCont}>
-            <Pressable
+            <TouchableOpacity
+              activeOpacity={0.8}
               style={styles.buttonsubCont2}
               onPress={() => openDailer(customerPhone)}
             >
@@ -87,10 +89,14 @@ const CardBookings = ({
                 resizeMode="contain"
               />
               <Text style={styles.buttonTxt}>{customerPhone}</Text>
-            </Pressable>
-            <Pressable style={styles.buttonsubCont} onPress={onPress}>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.buttonsubCont}
+              onPress={onPress}
+              activeOpacity={0.8}
+            >
               <Text style={styles.buttonTxt}>Details</Text>
-            </Pressable>
+            </TouchableOpacity>
           </View>
         </View>
       </View>

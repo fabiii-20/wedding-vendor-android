@@ -43,3 +43,24 @@ export const daysOfWeek = [
   "Saturday",
   "Sunday",
 ];
+
+export const paymentMethod = [
+  {
+    value: "online",
+  },
+  {
+    value: "offline",
+  },
+];
+
+export const paymentStatus = [
+  {
+    value: "Pending",
+  },
+  {
+    value: "Completed",
+  },
+  {
+    value: "Rejected",
+  },
+];

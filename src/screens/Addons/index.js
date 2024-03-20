@@ -231,6 +231,8 @@ const styles = StyleSheet.create({
   },
   buttoncont: {
     flex: 1,
+    flexDirection: "row",
+    gap: 10,
     paddingVertical: 10,
     paddingHorizontal: 20,
     borderRadius: 6,
@@ -238,6 +240,7 @@ const styles = StyleSheet.create({
     borderColor: COLORS.primary,
     backgroundColor: COLORS.primary,
     alignItems: "center",
+    justifyContent: "center",
   },
   buttoncont2: {
     // flex: 1,

@@ -61,6 +61,8 @@ import SearchCustomer from "../screens/FindCustomers";
 import AddCustomer from "../screens/AddCustomer";
 import Checkout from "../screens/Checkout";
 import CustomListings from "../components/EditListings/customListings";
+import Transactionpage from "../screens/Transactions";
+import AccountPage from "../components/Profiles/myAccount";
 
 MaterialIcons.loadFont();
 Ionicons.loadFont();
@@ -276,6 +278,32 @@ function MyTabs() {
               options={{
                 headerShown: true,
                 title: "Custom Pricing",
+                headerTitleAlign: "center",
+                headerStyle: { elevation: 20 },
+                headerTitleStyle: {
+                  fontFamily: FONTS.Poppins_700Bold,
+                },
+              }}
+            />
+            <Stack.Screen
+              name="Transactionpage"
+              component={Transactionpage}
+              options={{
+                headerShown: true,
+                title: "Payment Details",
+                headerTitleAlign: "center",
+                headerStyle: { elevation: 20 },
+                headerTitleStyle: {
+                  fontFamily: FONTS.Poppins_700Bold,
+                },
+              }}
+            />
+            <Stack.Screen
+              name="Account"
+              component={AccountPage}
+              options={{
+                headerShown: true,
+                title: "Account",
                 headerTitleAlign: "center",
                 headerStyle: { elevation: 20 },
                 headerTitleStyle: {

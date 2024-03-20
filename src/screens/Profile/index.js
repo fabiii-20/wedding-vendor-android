@@ -11,11 +11,26 @@ import { COLORS, FONTS, images } from "../../constants";
 import { Display, Seperator } from "../../util";
 import { useDispatch, useSelector } from "react-redux";
 import { logout } from "../../store/auth/authSlice";
+import { useCallback, useEffect } from "react";
+import { fetchUserprofile } from "../../store/profiles/getuserProfile";
+import ActivityLoader from "../../components/Common/ActivityLoader";
+import { useFocusEffect } from "@react-navigation/native";
 
 const Profile = ({ navigation }) => {
   const dispatch = useDispatch();
 
-  const { token } = useSelector((state) => state.auth);
+  const { userProfile_data, userProfile_loading, userProfile_error } =
+    useSelector((state) => state.userProfile);
+
+  useFocusEffect(
+    useCallback(() => {
+      dispatch(fetchUserprofile());
+    }, [dispatch])
+  );
+
+  if (userProfile_loading) {
+    return <ActivityLoader />;
+  }
 
   return (
     <View style={Styles.container}>
@@ -37,7 +52,7 @@ const Profile = ({ navigation }) => {
         </View>
       </ImageBackground>
       <Seperator height={Display.setHeight(6)} />
-      <Text style={Styles.usernameTxt}>{token?.user?.name}</Text>
+      <Text style={Styles.usernameTxt}>{userProfile_data?.name}</Text>
       <Seperator height={Display.setHeight(2)} />
       <TouchableOpacity
         style={Styles.buttonsCont}
@@ -69,7 +84,10 @@ const Profile = ({ navigation }) => {
         />
         <Text style={Styles.buttonTxt}>Bookings</Text>
       </TouchableOpacity>
-      <TouchableOpacity style={Styles.buttonsCont}>
+      <TouchableOpacity
+        style={Styles.buttonsCont}
+        onPress={() => navigation.navigate("Account")}
+      >
         <Image
           style={Styles.buttonImg}
           source={images.profileOutlineImage}

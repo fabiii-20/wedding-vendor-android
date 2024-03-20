@@ -19,16 +19,21 @@ import PropTypes from "prop-types";
 import { COLORS, FONTS, images } from "../../../constants";
 import dayjs from "dayjs";
 import { Display, Seperator } from "../../../util";
+import { useNavigation } from "@react-navigation/native";
 
 const FooterBookingDetails = ({
+  bookingID,
   bookingNumber,
   customerName,
   customerEmail,
   customerPhone,
   paymentStatus,
   bookingStatus,
+  bookingItems,
   advanceTotal,
 }) => {
+  const navigation = useNavigation();
+
   const getBookingStatusColor = (bookingStatus) => {
     switch (bookingStatus) {
       case "pending":
@@ -53,7 +58,7 @@ const FooterBookingDetails = ({
           Email : <Text style={styles.namehoverTxt}>{customerEmail}</Text>
         </Text>
         <Text style={styles.nameTxt}>
-          Location : <Text style={styles.namehoverTxt}></Text>
+          Location : <Text style={styles.namehoverTxt}>N/A</Text>
         </Text>
         <Pressable
           style={styles.buttonsubCont}
@@ -100,9 +105,6 @@ const FooterBookingDetails = ({
           </Text>
         </Text>
       </View>
-      <Pressable style={styles.paymentButton}>
-        <Text style={styles.paymentButtonTxt}>Add Payment</Text>
-      </Pressable>
     </View>
   );
 };
@@ -172,29 +174,17 @@ const styles = StyleSheet.create({
     fontSize: 16,
     textTransform: "capitalize",
   },
-  paymentButton: {
-    marginVertical: 20,
-    backgroundColor: COLORS.primary,
-    paddingVertical: 10,
-    paddingHorizontal: 40,
-    alignItems: "center",
-    alignSelf: "center",
-    borderRadius: 10,
-  },
-  paymentButtonTxt: {
-    color: "white",
-    fontFamily: FONTS.Poppins_600SemiBold,
-    fontSize: 16,
-  },
 });
 
 FooterBookingDetails.propTypes = {
+  bookingID: PropTypes.string,
   bookingNumber: PropTypes.string,
   customerName: PropTypes.string,
   customerEmail: PropTypes.string,
   customerPhone: PropTypes.string,
   paymentStatus: PropTypes.string,
   bookingStatus: PropTypes.string,
+  bookingItems: PropTypes.array,
   advanceTotal: PropTypes.number,
 };
 

@@ -5,6 +5,10 @@ const initialState = {
   fileImage: [],
   fileLoading: false,
   fileError: null,
+
+  fileSingleImage: [],
+  fileSingleLoading: false,
+  fileSingleError: null,
 };
 
 export const uploadAllImages = createAsyncThunk(
@@ -14,6 +18,18 @@ export const uploadAllImages = createAsyncThunk(
       const { imageUrls } = await fileManagerService.getImagesUrl(
         documentFiles
       );
+      return imageUrls;
+    } catch (error) {
+      return rejectWithValue(error);
+    }
+  }
+);
+
+export const uploadSingleImages = createAsyncThunk(
+  "fileManager/uploadSingleImages",
+  async ({ documentFiles }, { rejectWithValue, dispatch }) => {
+    try {
+      const { imageUrls } = await fileManagerService.getImageUrl(documentFiles);
       return imageUrls;
     } catch (error) {
       return rejectWithValue(error);
@@ -38,6 +54,19 @@ const fileManagerSlice = createSlice({
         state.fileLoading = false;
         state.fileError = action.payload;
         state.fileImage = [];
+      })
+      //single image
+      .addCase(uploadSingleImages.pending, (state) => {
+        state.fileSingleLoading = true;
+      })
+      .addCase(uploadSingleImages.fulfilled, (state, action) => {
+        state.fileSingleLoading = false;
+        state.fileSingleImage = action.payload;
+      })
+      .addCase(uploadSingleImages.rejected, (state, action) => {
+        state.fileSingleLoading = false;
+        state.fileSingleError = action.payload;
+        state.fileSingleImage = [];
       });
   },
 });

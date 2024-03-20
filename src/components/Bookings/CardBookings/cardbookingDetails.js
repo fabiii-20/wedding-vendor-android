@@ -1,4 +1,4 @@
-import { View, StyleSheet, Text, Image } from "react-native";
+import { View, StyleSheet, Text, Image, TouchableOpacity } from "react-native";
 
 import { useToast } from "react-native-toast-notifications";
 import { useDispatch, useSelector } from "react-redux";
@@ -12,6 +12,7 @@ const CardBookingsDetails = ({
   ListingsDate,
   createdDate,
   bookingNumber,
+  onPress,
   advanceAmount,
 }) => {
   return (
@@ -45,6 +46,13 @@ const CardBookingsDetails = ({
           </Text>
         </Text>
       </View>
+      <TouchableOpacity
+        style={styles.paymentButton}
+        activeOpacity={0.7}
+        onPress={onPress}
+      >
+        <Text style={styles.paymentButtonTxt}>Add Payment</Text>
+      </TouchableOpacity>
     </View>
   );
 };
@@ -69,7 +77,7 @@ const styles = StyleSheet.create({
   },
   subCont: {
     marginHorizontal: 20,
-    marginVertical: 20,
+    marginTop: 15,
     gap: 5,
   },
 
@@ -118,6 +126,20 @@ const styles = StyleSheet.create({
     marginHorizontal: 10,
     marginVertical: 5,
     gap: 5,
+  },
+  paymentButton: {
+    marginVertical: 15,
+    backgroundColor: COLORS.primary,
+    paddingVertical: 10,
+    paddingHorizontal: 40,
+    alignItems: "center",
+    alignSelf: "center",
+    borderRadius: 10,
+  },
+  paymentButtonTxt: {
+    color: "white",
+    fontFamily: FONTS.Poppins_600SemiBold,
+    fontSize: 16,
   },
 });
 
