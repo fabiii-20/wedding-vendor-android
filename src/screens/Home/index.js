@@ -1,75 +1,163 @@
 import React, { useState } from "react";
-import { View, Text, TouchableOpacity } from "react-native";
-import { Calendar } from "react-native-calendars";
-import dayjs from "dayjs";
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  StatusBar,
+  StyleSheet,
+} from "react-native";
 import { FONTS } from "../../constants/fonts";
-import { COLORS } from "../../constants/theme";
+import Separator from "../../util/Seperator";
+import { Feather, Ionicons } from "@expo/vector-icons";
+import Display from "../../util/Display";
+import DateTimePicker from "@react-native-community/datetimepicker";
+import dayjs from "dayjs";
+import { COLORS } from "../../constants";
 
-const CalendarComponent = () => {
-  const prices = {
-    "2024-03-01": 500,
-    "2024-03-05": 70,
-    "2024-03-10": 60,
-    "2024-04-01": 80,
-    "2024-04-05": 90,
-    "2024-04-10": 70,
-    // Add more dates and prices as needed
-  };
+const Home = () => {
+  const thisMonth = dayjs().format("MMMM");
+  const [showPicker, setShowPicker] = useState(false);
+  const [selectedMonth, setSelectedMonth] = useState(thisMonth);
 
-  const [selectedDates, setSelectedDates] = useState([]);
+  const onChange = (event, selectedDate) => {
+    const currentDate = selectedDate;
+    setShowPicker(Platform.OS === "ios");
+    const formattedDate = dayjs(currentDate).format("MMMM");
 
-  console.log(selectedDates);
-
-  const toggleDateSelection = (dateString) => {
-    setSelectedDates((prevSelectedDates) =>
-      prevSelectedDates.includes(dateString)
-        ? prevSelectedDates.filter((date) => date !== dateString)
-        : [...prevSelectedDates, dateString]
-    );
-  };
-
-  const renderDay = (day) => {
-    const currentDate = dayjs().format("YYYY-MM-DD");
-    const isSelected = selectedDates.includes(day.dateString);
-    const price = prices[day.dateString];
-    const isDisabled = dayjs(day.dateString).isBefore(currentDate);
-    const isToday = day.dateString === currentDate;
-
-    const handleDayPress = () => {
-      toggleDateSelection(day.dateString);
-    };
-
-    return (
-      <TouchableOpacity
-        onPress={handleDayPress}
-        disabled={isDisabled}
-        style={[
-          { alignItems: "center", paddingVertical: 10, paddingHorizontal: 10 },
-          isDisabled ? { opacity: 0.3 } : {},
-          isSelected ? { backgroundColor: COLORS.primary } : {},
-        ]}
-      >
-        <Text
-          style={{
-            fontFamily: FONTS.Poppins_500Medium,
-            color: isSelected ? "white" : isToday ? "blue" : "black",
-          }}
-        >
-          {day.day}
-        </Text>
-        {price && <Text>₹{price}</Text>}
-      </TouchableOpacity>
-    );
+    setSelectedMonth(formattedDate);
   };
 
   return (
-    <View style={{ marginTop: 10 }}>
-      <Calendar
-        dayComponent={({ date }) => renderDay(date)}
-        hideExtraDays={true} // Hide days from other months
-      />
+    <View style={styles.container}>
+      <StatusBar translucent barStyle="dark-content" backgroundColor="white" />
+      <Separator height={StatusBar.currentHeight} />
+      <View style={styles.headerCont}>
+        <TouchableOpacity
+          activeOpacity={0.8}
+          style={styles.monthCont}
+          onPress={() => setShowPicker(true)}
+        >
+          <Text style={styles.headerTxt}>{selectedMonth}</Text>
+          <Ionicons name="caret-down-outline" size={22} color="black" />
+        </TouchableOpacity>
+
+        <TouchableOpacity activeOpacity={0.8} style={styles.calenderCont}>
+          <Text style={styles.calenderTxt}>Calender</Text>
+        </TouchableOpacity>
+      </View>
+      <View style={styles.boxCont}>
+        <View style={styles.cardCont}>
+          <View style={[styles.cardVertical, { backgroundColor: "#FFE6E6" }]}>
+            <Text style={styles.labelTxt}>Total Request</Text>
+            <View style={styles.cardBottomCont}>
+              <TouchableOpacity activeOpacity={0.8} style={styles.iconCont}>
+                <Feather name="arrow-right" size={24} color="black" />
+              </TouchableOpacity>
+              <Text style={styles.reportTxt}>8</Text>
+            </View>
+          </View>
+          <View style={[styles.cardVertical, { backgroundColor: "#FFADAD" }]}>
+            <Text style={styles.labelTxt}>Bookings Confirmed</Text>
+            <View style={styles.cardBottomCont}>
+              <TouchableOpacity activeOpacity={0.8} style={styles.iconCont}>
+                <Feather name="arrow-right" size={24} color="black" />
+              </TouchableOpacity>
+              <Text style={styles.reportTxt}>8</Text>
+            </View>
+          </View>
+        </View>
+      </View>
+      {showPicker && (
+        <DateTimePicker
+          testID="dateTimePicker"
+          value={new Date()}
+          mode="date"
+          is24Hour={true}
+          display="spinner"
+          onChange={onChange}
+        />
+      )}
     </View>
   );
 };
 
-export default CalendarComponent;
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "white",
+  },
+  headerCont: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginHorizontal: 20,
+  },
+  headerTxt: {
+    fontFamily: FONTS.Poppins_500Medium,
+    fontSize: 16,
+  },
+  monthCont: {
+    flexDirection: "row",
+    gap: 10,
+    borderWidth: 1,
+    paddingVertical: 6,
+    borderColor: "#EAEBED",
+    paddingHorizontal: 20,
+    borderRadius: 6,
+  },
+  calenderCont: {
+    paddingHorizontal: 20,
+    paddingVertical: 6,
+    backgroundColor: COLORS.primary,
+    borderRadius: 6,
+  },
+  calenderTxt: {
+    fontFamily: FONTS.Poppins_500Medium,
+    fontSize: 16,
+    color: "white",
+  },
+  boxCont: {
+    marginTop: 30,
+    marginHorizontal: 20,
+    marginVertical: 10,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  cardCont: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 20,
+  },
+  cardVertical: {
+    flex: 1,
+    width: 185,
+    height: 156,
+    paddingHorizontal: 15,
+    paddingTop: 10,
+    borderRadius: 16,
+  },
+  labelTxt: {
+    fontFamily: FONTS.Poppins_600SemiBold,
+    fontSize: 16,
+  },
+  cardBottomCont: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginTop: "auto",
+  },
+  iconCont: {
+    width: 40,
+    height: 40,
+    justifyContent: "center",
+    alignItems: "center",
+    borderRadius: 40 / 2,
+    backgroundColor: "rgba(255, 102, 102, 0.1)",
+  },
+  reportTxt: {
+    fontFamily: FONTS.Poppins_700Bold,
+    fontSize: 60,
+  },
+});
+
+export default Home;

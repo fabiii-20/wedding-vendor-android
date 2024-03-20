@@ -104,9 +104,8 @@ const ListingCreation = ({ navigation }) => {
 
   const handleRegisterUpdateAddons = () => {
     const newAddon = {
-      price: "",
-      remarks: "",
-      focused: false,
+      name: "",
+      charge: "",
     };
     dispatch(registerUpdateAddons(newAddon));
   };
@@ -119,7 +118,6 @@ const ListingCreation = ({ navigation }) => {
     const newAddon = {
       title: "",
       link: "",
-      focused: false,
     };
     dispatch(registerupdateSelectedLinks(newAddon));
   };
@@ -451,27 +449,24 @@ const ListingCreation = ({ navigation }) => {
           >
             <Feather name="minus-circle" size={20} color={COLORS.border} />
           </TouchableOpacity>
-          <Text style={styles.addonsLabel}>Price</Text>
+          <Text style={styles.addonsLabel}>Charge</Text>
           <View style={styles.searchContainer}>
             <TextInput
               style={styles.placeHolderText}
-              value={addon.price}
-              onChangeText={(text) => handleInputChange(index, "price", text)}
+              value={addon.charge}
+              onChangeText={(text) => handleInputChange(index, "charge", text)}
               placeholder="Price"
             />
           </View>
 
-          <Text style={styles.addonsLabel}>Remarks</Text>
+          <Text style={styles.addonsLabel}>Name</Text>
 
           <View style={[styles.searchContainer]}>
             <TextInput
-              style={[
-                styles.placeHolderText,
-                { height: 100, textAlignVertical: "top" },
-              ]}
-              value={addon.remarks}
-              onChangeText={(text) => handleInputChange(index, "remarks", text)}
-              placeholder="Remarks"
+              style={[styles.placeHolderText]}
+              value={addon.name}
+              onChangeText={(text) => handleInputChange(index, "name", text)}
+              placeholder="Name"
             />
           </View>
         </View>

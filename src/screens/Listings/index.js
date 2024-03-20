@@ -79,9 +79,16 @@ const ListingsPage = () => {
         onPress={() =>
           navigation.navigate("ListingDetails", {
             id: item?._id,
+            route: "Description",
           })
         }
         onSchedulePress={() => handleScheduledListings(item?._id)}
+        onBookingPress={() =>
+          navigation.navigate("ListingDetails", {
+            id: item?._id,
+            route: "Bookings",
+          })
+        }
       />
     );
   };

@@ -38,18 +38,8 @@ const initialState = {
   advanceAmount: "",
   selectedImages: [],
   location: null,
-  selectedAddons: [
-    {
-      price: "",
-      remarks: "",
-    },
-  ],
-  links: [
-    {
-      title: "",
-      link: "",
-    },
-  ],
+  selectedAddons: [],
+  links: [],
   amenities: [],
   categoryQusetions: [],
   daysWithIntervals: [],

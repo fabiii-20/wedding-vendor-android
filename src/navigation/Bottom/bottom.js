@@ -9,35 +9,13 @@ import {
 } from "react-native";
 import { NavigationContainer } from "@react-navigation/native";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-import { MaterialCommunityIcons } from "@expo/vector-icons";
+import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
 import { COLORS, FONTS, images } from "../../constants";
 import Profile from "../../screens/Profile";
 import ListingsPage from "../../screens/Listings";
 import BookingsPage from "../../screens/Bookings";
 import Home from "../../screens/Home";
-
-function HomeScreen() {
-  return (
-    <View
-      style={{
-        flex: 1,
-        justifyContent: "center",
-        alignItems: "center",
-        backgroundColor: "white",
-      }}
-    >
-      <Text>Home!</Text>
-    </View>
-  );
-}
-
-function SettingsScreen() {
-  return (
-    <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
-      <Text>Settings!</Text>
-    </View>
-  );
-}
+import { HeaderLeft } from "../../components/Common/homeHeader";
 
 function MyTabBar({ state, descriptors, navigation }) {
   return (
@@ -143,9 +121,13 @@ export default function Bottomtabs() {
       >
         <Tab.Screen
           name="Home"
-          component={HomeScreen}
+          component={Home}
           options={{
-            headerShown: false,
+            headerShown: true,
+            headerTitle: "",
+            headerRight: () => (
+              <HeaderLeft onPress={() => console.log("prese")} />
+            ),
             tabBarLabel: "Home",
             tabBarIcon: ({ focused }) =>
               focused ? (

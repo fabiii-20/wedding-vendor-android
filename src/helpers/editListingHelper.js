@@ -27,14 +27,17 @@ export const editAllListingFormdata = (editData, images) => {
           latitude: editLocation?.geometry?.location?.lat,
           longitude: editLocation?.geometry?.location?.lng,
         }
-      : editcoordinates;
+      : {
+          longitude: editcoordinates?.coordinates[1],
+          latitude: editcoordinates?.coordinates[0],
+          locationName: editcoordinates?.locationName,
+        };
 
   return {
     name: editName,
     categoryId: editcategoryName?._id,
     description: editDescription,
-    price: editprice,
-    advanceAmount: editadvanceAmount,
+    advanceAmount: Number(editadvanceAmount),
     address:
       typeof editLocation === "object"
         ? editLocation?.formattedAddress

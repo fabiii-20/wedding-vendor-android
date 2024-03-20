@@ -65,7 +65,6 @@ const ScheduleListing = ({ navigation }) => {
 
   const {
     location,
-    selectedImages,
     selectedAddons,
     links,
     amenities,
@@ -117,10 +116,9 @@ const ScheduleListing = ({ navigation }) => {
     links,
     categoryQusetions,
     location?.geometry?.location?.lat,
-    location?.geometry?.location?.lng
+    location?.geometry?.location?.lng,
+    selectedAddons
   );
-
-  console.log(JSON.stringify(daysWithIntervals));
 
   const onChange = (event, selectedDate) => {
     const currentDate = selectedDate;
@@ -281,7 +279,7 @@ const ScheduleListing = ({ navigation }) => {
           }}
         >
           {items.map((item, index) => (
-            <Picker.Item label={item.label} value={item.value} />
+            <Picker.Item label={item.label} value={item.value} key={index} />
           ))}
         </Picker>
       </View>
@@ -325,7 +323,7 @@ const ScheduleListing = ({ navigation }) => {
                   style={styles.placeHolderText}
                   editable={false}
                   value={selectedTime?.start}
-                  placeholder="Select date"
+                  placeholder="Select time"
                 />
               </Pressable>
               <Text style={[styles.labelTxt, { marginHorizontal: 10 }]}>
@@ -339,7 +337,7 @@ const ScheduleListing = ({ navigation }) => {
                   style={styles.placeHolderText}
                   editable={false}
                   value={selectedTime?.end}
-                  placeholder="Select date"
+                  placeholder="Select time"
                 />
               </Pressable>
               <Text style={[styles.labelTxt, { marginHorizontal: 10 }]}>

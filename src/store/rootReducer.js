@@ -26,6 +26,7 @@ import createTransactionsApiSlice from "./transactions/createTranactions";
 import changePasswordsApiSlice from "./profiles/changePassword";
 import userProfileApiSlice from "./profiles/getuserProfile";
 import changeuserProfileDetailsApiSlice from "./profiles/changeProfileDetails";
+import CreatecustomerApiSlice from "./customers/createCustomer";
 
 const appReducer = combineReducers({
   auth: authSlice,
@@ -55,6 +56,7 @@ const appReducer = combineReducers({
   changePassword: changePasswordsApiSlice,
   userProfile: userProfileApiSlice,
   changeUserProfileDetails: changeuserProfileDetailsApiSlice,
+  createCustomer: CreatecustomerApiSlice,
 });
 
 const rootReducer = (state, action) => {

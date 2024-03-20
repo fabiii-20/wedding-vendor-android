@@ -13,6 +13,7 @@ import Description from "../../components/ListingDetails/description";
 import { ScrollView } from "react-native-gesture-handler";
 import { useRef } from "react";
 import BookingPage from "../../components/ListingDetails/booking";
+import PropTypes from "prop-types";
 
 function MyTabBar({ state, descriptors, navigation, position }) {
   return (
@@ -93,9 +94,10 @@ function MyTabBar({ state, descriptors, navigation, position }) {
 
 const Tab = createMaterialTopTabNavigator();
 
-export default function TopBar() {
+export default function TopBar({ route }) {
   return (
     <Tab.Navigator
+      initialRouteName={route}
       tabBar={(props) => <MyTabBar {...props} />}
       style={{
         height: Display.setHeight(100),
@@ -110,6 +112,10 @@ export default function TopBar() {
     </Tab.Navigator>
   );
 }
+
+TopBar.propTypes = {
+  route: PropTypes.string.isRequired,
+};
 
 const styles = StyleSheet.create({
   tabCont: {

@@ -25,6 +25,7 @@ const CardListing = ({
   listingID,
   onPress,
   onSchedulePress,
+  onBookingPress,
 }) => {
   const { ListingDetails_loading, ListingDetails_ID } = useSelector(
     (state) => state.ListingDetails
@@ -49,12 +50,15 @@ const CardListing = ({
         <Text style={styles.categoryTxt}>{categoryName}</Text>
         <View>
           <Text style={styles.addressTxt}>{address}</Text>
-          <Text style={styles.priceTxt}>₹{price}</Text>
         </View>
       </View>
       <View style={styles.divider} />
       <View style={styles.buttonCont}>
-        <TouchableOpacity style={styles.buttonsubCont} activeOpacity={0.7}>
+        <TouchableOpacity
+          style={styles.buttonsubCont}
+          activeOpacity={0.7}
+          onPress={onBookingPress}
+        >
           <Text style={styles.buttonTxt}>Bookings</Text>
         </TouchableOpacity>
         <TouchableOpacity
@@ -83,6 +87,7 @@ CardListing.propTypes = {
   listingID: PropTypes.string.isRequired,
   onPress: PropTypes.func.isRequired,
   onSchedulePress: PropTypes.func.isRequired,
+  onBookingPress: PropTypes.func.isRequired,
 };
 
 const styles = StyleSheet.create({
@@ -123,6 +128,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   divider: {
+    marginVertical: 5,
     borderBottomWidth: 1,
     borderColor: "#DDDDDD",
     borderStyle: "dashed",
@@ -132,17 +138,18 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     marginVertical: 15,
+    marginHorizontal: 15,
+    gap: 10,
   },
   buttonsubCont: {
     flex: 1,
     backgroundColor: COLORS.primary,
     borderWidth: 1,
     borderColor: COLORS.primary,
-    marginHorizontal: 15,
     paddingVertical: 10,
     paddingHorizontal: 20,
     alignItems: "center",
-    borderRadius: 5,
+    borderRadius: 6,
   },
   buttonsubCont2: {
     flex: 1,
@@ -151,12 +158,11 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: COLORS.primary,
     backgroundColor: "white",
-    marginHorizontal: 15,
     paddingVertical: 10,
     paddingHorizontal: 20,
     alignItems: "center",
     justifyContent: "center",
-    borderRadius: 5,
+    borderRadius: 6,
   },
   buttonTxt: {
     fontFamily: FONTS.Poppins_600SemiBold,

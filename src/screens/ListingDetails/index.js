@@ -32,7 +32,7 @@ import { useFocusEffect } from "@react-navigation/native";
 const ListingDetails = ({
   navigation,
   route: {
-    params: { id },
+    params: { id, route },
   },
 }) => {
   const dispatch = useDispatch();
@@ -184,7 +184,7 @@ const ListingDetails = ({
           <Text style={styles.addressTxt}>{ListingDetails_data?.address}</Text>
         </View>
 
-        <TopBar />
+        <TopBar route={route} />
       </ScrollView>
       <TouchableOpacity
         style={styles.cartIcon}

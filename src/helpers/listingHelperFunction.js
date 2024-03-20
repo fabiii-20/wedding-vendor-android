@@ -13,7 +13,8 @@ export const generateListingFormData = (
   videos,
   categoryQusetions,
   longitude,
-  latitude
+  latitude,
+  addOns
 ) => {
   return {
     name,
@@ -32,6 +33,8 @@ export const generateListingFormData = (
     location: {
       longitude,
       latitude,
+      locationName: address,
     },
+    addOns,
   };
 };

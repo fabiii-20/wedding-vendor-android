@@ -55,6 +55,7 @@ import {
   editRegisterUpdateImages,
   editRegisterUpdateLinksInputs,
   editRegisterUpdateSelectedLinks,
+  editRegisterUpdateTextinputs,
   editRemoveSelectedAmenities,
   editRemoveSelectedLinks,
   editSetCategoryAnswers,
@@ -87,16 +88,17 @@ const EditListings = ({
     editcategoryQusetions,
     editslotType,
     editIntervals,
+    editcoordinates,
   } = useSelector((state) => state.editListings);
+
+  console.log(editcoordinates);
 
   const initialListingFormData = useSelector((state) => state.editListings);
 
   const { categoryList_data } = useSelector((state) => state.CategoryList);
-  const {
-    categoryQuestions_data,
-    categoryQuestions_loading,
-    categoryQuestions_error,
-  } = useSelector((state) => state.CategoryQuestions);
+  const { categoryQuestions_data } = useSelector(
+    (state) => state.CategoryQuestions
+  );
   const { fileImage, fileLoading, fileError } = useSelector(
     (state) => state.fileManager
   );
@@ -121,7 +123,7 @@ const EditListings = ({
   };
 
   const handleInputChange = (index, key, value) => {
-    dispatch(registerUpdateTextinputs(index, key, value));
+    dispatch(editRegisterUpdateTextinputs(index, key, value));
   };
 
   const handleInputFormChange = (key, value) => {
@@ -130,9 +132,8 @@ const EditListings = ({
 
   const handleRegisterUpdateAddons = () => {
     const newAddon = {
-      price: "",
-      remarks: "",
-      focused: false,
+      name: "",
+      charge: "",
     };
     dispatch(registerUpdateAddons(newAddon));
   };
@@ -193,12 +194,7 @@ const EditListings = ({
     Keyboard.dismiss();
 
     switch (true) {
-      case !notEmptyIsValid(
-        editName,
-        editDescription,
-        editprice,
-        editadvanceAmount
-      ):
+      case !notEmptyIsValid(editName, editDescription, editadvanceAmount):
         showToast("Please fill the form");
         nextstep = false;
         break;
@@ -455,18 +451,6 @@ const EditListings = ({
             style={styles.locationIcon}
           />
         </TouchableOpacity>
-        <Text style={styles.labelTxt}>Amount</Text>
-        <View style={styles.searchContainer}>
-          <TextInput
-            placeholder="Type your amount"
-            placeholderTextColor="#A1A1A1"
-            selectionColor="black"
-            style={styles.placeHolderText}
-            value={editprice?.toString()}
-            keyboardType="number-pad"
-            onChangeText={(text) => handleInputFormChange("editprice", text)}
-          />
-        </View>
         <Text style={styles.labelTxt}>Advance Amount</Text>
         <View style={styles.searchContainer}>
           <TextInput
@@ -509,25 +493,22 @@ const EditListings = ({
             <View style={styles.searchContainer}>
               <TextInput
                 style={styles.placeHolderText}
-                value={addon.price}
-                onChangeText={(text) => handleInputChange(index, "price", text)}
-                placeholder="Price"
+                value={addon.charge}
+                onChangeText={(text) =>
+                  handleInputChange(index, "charge", text)
+                }
+                placeholder="Charge"
               />
             </View>
 
-            <Text style={styles.addonsLabel}>Remarks</Text>
+            <Text style={styles.addonsLabel}>Name</Text>
 
             <View style={[styles.searchContainer]}>
               <TextInput
-                style={[
-                  styles.placeHolderText,
-                  { height: 100, textAlignVertical: "top" },
-                ]}
-                value={addon.remarks}
-                onChangeText={(text) =>
-                  handleInputChange(index, "remarks", text)
-                }
-                placeholder="Remarks"
+                style={[styles.placeHolderText]}
+                value={addon.name}
+                onChangeText={(text) => handleInputChange(index, "name", text)}
+                placeholder="Name"
               />
             </View>
           </View>

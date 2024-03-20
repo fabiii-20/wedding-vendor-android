@@ -13,4 +13,10 @@ customerService.fetchCustomers = async (phone) => {
   return data;
 };
 
+customerService.createCustomers = async (formData) => {
+  const url = "/user/create/byVendor";
+  const { data } = await axiosInstance.post(url, formData);
+  return data;
+};
+
 export default customerService;

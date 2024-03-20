@@ -23,17 +23,70 @@ import { COLORS, FONTS } from "../../constants";
 import { useDispatch, useSelector } from "react-redux";
 import { useToast } from "react-native-toast-notifications";
 import { useEffect, useState } from "react";
-import { Searchbar } from "react-native-paper";
+import { createCustomers } from "../../store/customers/createCustomer";
+import { notEmptyIsValid } from "../../validators/authValidators";
 
-const AddCustomer = () => {
+const AddCustomer = ({
+  navigation,
+  route: {
+    params: { totalPrice },
+  },
+}) => {
+  const dispatch = useDispatch();
+  const toast = useToast();
+
+  const { createCustomer_data, createCustomer_loading } = useSelector(
+    (state) => state.createCustomer
+  );
+
+  console.log(createCustomer_data);
+
   const [searchQuery, setSearchQuery] = useState({
     name: "",
     email: "",
-    phone: "",
+    phoneNo: "",
+    status: "ACTIVE",
   });
 
   const onChangeSearch = (key, text) => {
     setSearchQuery({ ...searchQuery, [key]: text });
+  };
+
+  const handleNext = async () => {
+    if (
+      notEmptyIsValid(searchQuery.name, searchQuery.phoneNo, searchQuery.email)
+    ) {
+      try {
+        const formData = {
+          ...searchQuery,
+          phoneNo: `+91${searchQuery.phoneNo}`,
+        };
+        const originalPromiseResult = await dispatch(
+          createCustomers(formData)
+        ).unwrap();
+
+        navigation.navigate("Checkout", {
+          name: originalPromiseResult?.name,
+          email: originalPromiseResult?.email,
+          phone: originalPromiseResult?.phoneNo,
+          customerId: originalPromiseResult?._id,
+          totalPrice: totalPrice,
+        });
+        console.log(formData);
+      } catch (rejectedValueOrSerializedError) {
+        // handle error here
+        showToast({ msg: rejectedValueOrSerializedError, type: "danger" });
+      }
+    } else {
+      showToast({ msg: "Please fill required fields", type: "danger" });
+    }
+  };
+
+  const showToast = ({ msg, type }) => {
+    toast.show(msg, {
+      type: type,
+      placement: "top",
+    });
   };
 
   return (
@@ -68,8 +121,9 @@ const AddCustomer = () => {
             placeholder="Type Phone Number"
             placeholderTextColor="#A1A1A1"
             keyboardType="number-pad"
-            value={searchQuery?.phone}
-            onChangeText={(text) => onChangeSearch("phone", text)}
+            maxLength={10}
+            value={searchQuery?.phoneNo}
+            onChangeText={(text) => onChangeSearch("phoneNo", text)}
           />
         </View>
         <Seperator height={Display.setHeight(2)} />
@@ -84,7 +138,15 @@ const AddCustomer = () => {
           />
         </View>
       </ScrollView>
-      <TouchableOpacity activeOpacity={0.7} style={styles.submitCont}>
+      <TouchableOpacity
+        activeOpacity={0.7}
+        style={styles.submitCont}
+        disabled={createCustomer_loading}
+        onPress={handleNext}
+      >
+        {createCustomer_loading && (
+          <ActivityIndicator size="small" color="white" />
+        )}
         <Text style={styles.submitTxt}>Add Customer</Text>
       </TouchableOpacity>
     </View>
@@ -143,12 +205,15 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.Poppins_400Regular,
   },
   submitCont: {
+    flexDirection: "row",
     marginVertical: 15,
     marginHorizontal: 25,
     backgroundColor: COLORS.primary,
     paddingVertical: 8,
     borderRadius: 6,
     alignItems: "center",
+    justifyContent: "center",
+    gap: 10,
   },
 
   submitTxt: {

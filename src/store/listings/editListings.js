@@ -30,18 +30,8 @@ const initialState = {
   editadvanceAmount: "",
   editselectedImages: [],
   editLocation: null,
-  editAddons: [
-    {
-      price: "",
-      remarks: "",
-    },
-  ],
-  editlinks: [
-    {
-      title: "",
-      link: "",
-    },
-  ],
+  editAddons: [],
+  editlinks: [],
   editAmenities: [],
   editcategoryQusetions: [],
   editslotType: "",
@@ -70,18 +60,8 @@ const editListingreducer = (state = initialState, action) => {
         editadvanceAmount: item.advanceAmount || "",
         editselectedImages: imageUrls || [],
         editLocation: item.address || null,
-        editAddons: item.addons || [
-          {
-            price: "",
-            remarks: "",
-          },
-        ],
-        editlinks: item.videos || [
-          {
-            title: "",
-            link: "",
-          },
-        ],
+        editAddons: item.addOns || [],
+        editlinks: item.videos || [],
         editAmenities: item.amentiesNames || [],
         editcategoryQusetions: item.categoryQusetions || [],
         editslotType: item.slotType || "",
