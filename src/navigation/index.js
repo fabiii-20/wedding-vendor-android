@@ -63,6 +63,8 @@ import Checkout from "../screens/Checkout";
 import CustomListings from "../components/EditListings/customListings";
 import Transactionpage from "../screens/Transactions";
 import AccountPage from "../components/Profiles/myAccount";
+import PaymentsHistory from "../components/Home/paymentHistory";
+import CalenderAgenda from "../components/Home/calenderAgenda";
 
 MaterialIcons.loadFont();
 Ionicons.loadFont();
@@ -304,6 +306,32 @@ function MyTabs() {
               options={{
                 headerShown: true,
                 title: "Account",
+                headerTitleAlign: "center",
+                headerStyle: { elevation: 20 },
+                headerTitleStyle: {
+                  fontFamily: FONTS.Poppins_700Bold,
+                },
+              }}
+            />
+            <Stack.Screen
+              name="PaymentHistory"
+              component={PaymentsHistory}
+              options={{
+                headerShown: true,
+                title: "Payment History",
+                headerTitleAlign: "center",
+                headerStyle: { elevation: 20 },
+                headerTitleStyle: {
+                  fontFamily: FONTS.Poppins_700Bold,
+                },
+              }}
+            />
+            <Stack.Screen
+              name="CalenderAgenda"
+              component={CalenderAgenda}
+              options={{
+                headerShown: true,
+                title: "Agenda",
                 headerTitleAlign: "center",
                 headerStyle: { elevation: 20 },
                 headerTitleStyle: {

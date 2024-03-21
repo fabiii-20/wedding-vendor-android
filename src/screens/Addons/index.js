@@ -40,7 +40,10 @@ const AddonsPage = ({
 
   const [checked, setChecked] = useState([]);
 
-  const totalAddons = checked?.reduce((total, item) => total + item.charge, 0);
+  const totalAddons = checked?.reduce(
+    (total, item) => total + Number(item?.charge),
+    0
+  );
   const totalcartPrice = selectedItem?.intervals?.price + totalAddons;
 
   const handleItemSelect = (item) => {
