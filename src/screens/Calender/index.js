@@ -6,6 +6,7 @@ import {
   StyleSheet,
   StatusBar,
   FlatList,
+  ScrollView,
 } from "react-native";
 import { Calendar } from "react-native-calendars";
 import dayjs from "dayjs";
@@ -50,8 +51,6 @@ const CalendarComponent = ({ navigation }) => {
   const renderDay = (day) => {
     const currentDate = dayjs().format("YYYY-MM-DD");
     const isSelected = selectedDates?.date === day.dateString;
-
-    // const price = prices[day.dateString];
     const isDisabled =
       removedDates?.includes(day?.dateString) ||
       !availableDates?.some((item) => item?.date === day?.dateString) ||
@@ -68,12 +67,10 @@ const CalendarComponent = ({ navigation }) => {
 
     const mergedPriceData = {
       ...priceData,
-      intervals: [
-        {
-          ...priceData?.intervals?.[0],
-          ...(customPrice?.price && { price: customPrice.price }),
-        },
-      ],
+      intervals: priceData?.intervals?.map((interval) => ({
+        ...interval,
+        price: customPrice?.price || interval.price,
+      })),
     };
 
     const price = mergedPriceData?.intervals?.[0]?.price ?? null;
@@ -130,7 +127,6 @@ const CalendarComponent = ({ navigation }) => {
   };
 
   const handleNext = () => {
-    console.log(selectedDates);
     if (checked || slotType === "Slot") {
       navigation.navigate("AddonsPage", {
         selectedItem:
@@ -152,28 +148,34 @@ const CalendarComponent = ({ navigation }) => {
   return (
     <View style={styles.container}>
       <StatusBar translucent barStyle="dark-content" backgroundColor="white" />
-      <Calendar
-        dayComponent={({ date }) => renderDay(date)}
-        hideExtraDays={true} // Hide days from other months
-        style={styles.calenderCont}
-      />
-      {selectedDates && slotType === "Time" && (
-        <>
-          <Text style={styles.labelTxt}>Select</Text>
-          <FlatList
-            data={selectedDates?.intervals}
-            renderItem={renderItems}
-            keyExtractor={(item) => item?._id}
-          />
-        </>
-      )}
-      <TouchableOpacity
-        activeOpacity={0.7}
-        style={styles.buttoncont}
-        onPress={handleNext}
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.scrollCont}
       >
-        <Text style={styles.buttonTxt}>Continue</Text>
-      </TouchableOpacity>
+        <Calendar
+          dayComponent={({ date }) => renderDay(date)}
+          hideExtraDays={true} // Hide days from other months
+          style={styles.calenderCont}
+        />
+        {selectedDates && slotType === "Time" && (
+          <>
+            <Text style={styles.labelTxt}>Select</Text>
+            <FlatList
+              data={selectedDates?.intervals}
+              scrollEnabled={false}
+              renderItem={renderItems}
+              keyExtractor={(item) => item?._id}
+            />
+          </>
+        )}
+        <TouchableOpacity
+          activeOpacity={0.7}
+          style={styles.buttoncont}
+          onPress={handleNext}
+        >
+          <Text style={styles.buttonTxt}>Continue</Text>
+        </TouchableOpacity>
+      </ScrollView>
     </View>
   );
 };
@@ -183,6 +185,7 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: "white",
   },
+  scrollCont: { flexGrow: 1 },
   calenderCont: {
     borderBottomWidth: 1,
     paddingHorizontal: 10,

@@ -26,7 +26,6 @@ const BookingPage = () => {
   );
 
   const renderItems = ({ item, index }) => {
-    console.log(item);
     return (
       <View style={styles.subCont}>
         <Text style={styles.nameTxt}>Booking Id : {item?.bookingNumber}</Text>

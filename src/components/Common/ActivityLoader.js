@@ -12,7 +12,7 @@ import { COLORS } from "../../constants";
 
 const ActivityLoader = () => (
   <View style={styles.container}>
-    <StatusBar barStyle="dark-content" backgroundColor="#F5F5F5" translucent />
+    <StatusBar barStyle="dark-content" backgroundColor="white" translucent />
     <Separator height={StatusBar.currentHeight} />
     <Separator height={Display.setHeight(2)} />
     <View style={styles.loading}>

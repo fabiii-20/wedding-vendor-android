@@ -8,4 +8,16 @@ transactionService.createTransactions = async (formData) => {
   return data;
 };
 
+transactionService.fetchTransactions = async (page, filters) => {
+  const url = "/transactions/get/all/vendor";
+  const { data } = await axiosInstance.get(url, {
+    params: {
+      page: page,
+      limit: 2,
+      ...filters,
+    },
+  });
+  return data;
+};
+
 export default transactionService;

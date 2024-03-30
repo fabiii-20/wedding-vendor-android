@@ -37,10 +37,11 @@ const CalenderAgenda = ({ navigation }) => {
         const originalPromiseResult = await dispatch(
           FetchBookingsData({ status: null })
         ).unwrap();
-        const agendaData = convertToAgendaFormat(originalPromiseResult);
+        const agendaData = convertToAgendaFormat(originalPromiseResult?.data);
         setAgendaData(agendaData);
         setIsLoading(false);
       } catch (rejectedValueOrSerializedError) {
+        console.log(rejectedValueOrSerializedError);
         setIsLoading(false);
       }
     };

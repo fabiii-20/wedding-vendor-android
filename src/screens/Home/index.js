@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import {
   View,
   Text,
@@ -6,6 +6,7 @@ import {
   StatusBar,
   StyleSheet,
   ScrollView,
+  RefreshControl,
 } from "react-native";
 import { FONTS } from "../../constants/fonts";
 import Separator from "../../util/Seperator";
@@ -14,27 +15,82 @@ import Display from "../../util/Display";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import dayjs from "dayjs";
 import { COLORS } from "../../constants";
-import { useNavigation } from "@react-navigation/native";
+import { useFocusEffect, useNavigation } from "@react-navigation/native";
+import { useDispatch, useSelector } from "react-redux";
+import { fetchBookingReports } from "../../store/bookings/fetchbookingReports";
+import ActivityLoader from "../../components/Common/ActivityLoader";
 
 const Home = () => {
+  const today = dayjs();
   const navigation = useNavigation();
+  const dispatch = useDispatch();
 
-  const thisMonth = dayjs().format("MMMM");
   const [showPicker, setShowPicker] = useState(false);
-  const [selectedMonth, setSelectedMonth] = useState(thisMonth);
+  const [refreshing, setRefreshing] = useState(false);
+
+  const [fromDate, setFromDate] = useState({
+    fromDate: today.startOf("month").format("YYYY-MM-DD"),
+    toDate: today.endOf("month").format("YYYY-MM-DD"),
+  });
+
+  const { BookingReports_data, BookingReports_loading, BookingReports_error } =
+    useSelector((state) => state.BookingReports);
+
+  useFocusEffect(
+    useCallback(() => {
+      dispatch(fetchBookingReports(fromDate));
+    }, [dispatch, fromDate])
+  );
 
   const onChange = (event, selectedDate) => {
     const currentDate = selectedDate;
     setShowPicker(Platform.OS === "ios");
-    const formattedDate = dayjs(currentDate).format("MMMM");
 
-    setSelectedMonth(formattedDate);
+    const parsedDate = dayjs(currentDate);
+    const startOfMonth = parsedDate.startOf("month").format("YYYY-MM-DD");
+    const endOfMonth = parsedDate.endOf("month").format("YYYY-MM-DD");
+
+    setFromDate({ fromDate: startOfMonth, toDate: endOfMonth });
   };
+
+  const formatPrice = (price) => {
+    console.log(price);
+    if (price >= 10000000) {
+      return `₹${(price / 10000000).toFixed(2)}Cr`;
+    } else if (price >= 100000) {
+      return `₹${(price / 100000).toFixed(2)}L`;
+    } else if (price >= 1000) {
+      return `₹${(price / 1000).toFixed(2)}K`;
+    } else {
+      return `₹${price}`;
+    }
+  };
+
+  const onRefresh = useCallback(async () => {
+    dispatch(fetchBookingReports(fromDate))
+      .unwrap()
+      .then((originalPromiseResult) => {
+        setRefreshing(false);
+      })
+      .catch((rejectedValueOrSerializedError) => {
+        setRefreshing(false);
+      });
+  }, [refreshing, fromDate]);
+
+  if (BookingReports_loading) {
+    return <ActivityLoader />;
+  }
 
   return (
     <View style={styles.container}>
       <StatusBar translucent barStyle="dark-content" backgroundColor="white" />
-      <ScrollView showsVerticalScrollIndicator={false}>
+
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+        }
+      >
         <Separator height={StatusBar.currentHeight} />
         <View style={styles.headerCont}>
           <TouchableOpacity
@@ -42,7 +98,9 @@ const Home = () => {
             style={styles.monthCont}
             onPress={() => setShowPicker(true)}
           >
-            <Text style={styles.headerTxt}>{selectedMonth}</Text>
+            <Text style={styles.headerTxt}>
+              {dayjs(fromDate?.fromDate).format("MMMM")}
+            </Text>
             <Ionicons name="caret-down-outline" size={22} color="black" />
           </TouchableOpacity>
 
@@ -56,73 +114,108 @@ const Home = () => {
         </View>
         <View style={styles.boxCont}>
           <View style={styles.cardCont}>
-            <View style={[styles.cardVertical, { backgroundColor: "#FFE6E6" }]}>
+            <TouchableOpacity
+              style={[styles.cardVertical, { backgroundColor: "#FFE6E6" }]}
+              activeOpacity={0.7}
+              onPress={() =>
+                navigation.navigate("BookingReports", {
+                  selectedDate: fromDate,
+                })
+              }
+            >
               <Text style={styles.labelTxt}>Total Request</Text>
               <View style={[styles.cardBottomCont]}>
                 <TouchableOpacity activeOpacity={0.8} style={styles.iconCont}>
                   <Feather name="arrow-right" size={24} color="black" />
                 </TouchableOpacity>
-                <Text style={styles.reportTxt}>8</Text>
+                <Text style={styles.reportTxt}>
+                  {BookingReports_data?.totalBookings}
+                </Text>
               </View>
-            </View>
-            <View style={[styles.cardVertical, { backgroundColor: "#FFADAD" }]}>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[styles.cardVertical, { backgroundColor: "#FFADAD" }]}
+              activeOpacity={0.7}
+              onPress={() =>
+                navigation.navigate("BookingReports", {
+                  selectedDate: fromDate,
+                })
+              }
+            >
               <Text style={styles.labelTxt}>Bookings Confirmed</Text>
               <View style={styles.cardBottomCont}>
                 <TouchableOpacity activeOpacity={0.8} style={styles.iconCont}>
                   <Feather name="arrow-right" size={24} color="black" />
                 </TouchableOpacity>
-                <Text style={styles.reportTxt}>8</Text>
+                <Text style={styles.reportTxt}>
+                  {BookingReports_data?.totalConfirmedBookings}
+                </Text>
               </View>
-            </View>
+            </TouchableOpacity>
           </View>
           <TouchableOpacity
             style={styles.cardHorizontal}
             activeOpacity={0.7}
-            onPress={() => navigation.navigate("PaymentHistory")}
+            onPress={() =>
+              navigation.navigate("PaymentHistory", {
+                selectedDate: fromDate,
+              })
+            }
           >
             <Text style={styles.labelTxt}>Payment Received</Text>
-            <View style={[styles.cardBottomCont, { marginTop: 0 }]}>
+            <View style={[styles.cardBottomCont]}>
               <View activeOpacity={0.8} style={styles.iconCont}>
                 <Feather name="arrow-right" size={24} color="black" />
               </View>
-              <Text style={styles.reportTxt}>8</Text>
+              <Text style={styles.reportTxt2}>
+                {formatPrice(BookingReports_data?.totalReceivedPayment)}
+              </Text>
             </View>
           </TouchableOpacity>
-          <View style={styles.cardHorizontal}>
+          <TouchableOpacity
+            style={styles.cardHorizontal}
+            activeOpacity={0.7}
+            onPress={() =>
+              navigation.navigate("PaymentHistory", {
+                selectedDate: fromDate,
+              })
+            }
+          >
             <Text style={styles.labelTxt}>Pending Payment</Text>
-            <View style={[styles.cardBottomCont, { marginTop: 0 }]}>
+            <View style={[styles.cardBottomCont]}>
               <TouchableOpacity activeOpacity={0.8} style={styles.iconCont}>
                 <Feather name="arrow-right" size={24} color="black" />
               </TouchableOpacity>
-              <Text style={styles.reportTxt}>8</Text>
+              <Text style={styles.reportTxt2}>
+                {formatPrice(BookingReports_data?.totalPendingPayment)}
+              </Text>
             </View>
-          </View>
-          <View style={styles.cardCont}>
-            <View style={[styles.cardVertical, { backgroundColor: "#FFE6E6" }]}>
-              <Text style={styles.labelTxt}>Function Dates</Text>
-              <View style={[styles.cardBottomCont]}>
-                <TouchableOpacity activeOpacity={0.8} style={styles.iconCont}>
-                  <Feather name="arrow-right" size={24} color="black" />
-                </TouchableOpacity>
-                <Text style={styles.reportTxt}>8</Text>
-              </View>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={[styles.cardHorizontal, { backgroundColor: "#FFADAD" }]}
+            activeOpacity={0.7}
+            onPress={() =>
+              navigation.navigate("BookingReports", {
+                selectedDate: fromDate,
+              })
+            }
+          >
+            <Text style={styles.labelTxt}>Bookings Completed</Text>
+            <View style={[styles.cardBottomCont]}>
+              <TouchableOpacity activeOpacity={0.8} style={styles.iconCont}>
+                <Feather name="arrow-right" size={24} color="black" />
+              </TouchableOpacity>
+              <Text style={styles.reportTxt2}>
+                {BookingReports_data?.totalCompletedBookings}
+              </Text>
             </View>
-            <View style={[styles.cardVertical, { backgroundColor: "#FFADAD" }]}>
-              <Text style={styles.labelTxt}>Function Completed</Text>
-              <View style={styles.cardBottomCont}>
-                <TouchableOpacity activeOpacity={0.8} style={styles.iconCont}>
-                  <Feather name="arrow-right" size={24} color="black" />
-                </TouchableOpacity>
-                <Text style={styles.reportTxt}>8</Text>
-              </View>
-            </View>
-          </View>
+          </TouchableOpacity>
         </View>
       </ScrollView>
       {showPicker && (
         <DateTimePicker
           testID="dateTimePicker"
-          value={new Date()}
+          value={dayjs(fromDate.fromDate).toDate()}
           mode="date"
           is24Hour={true}
           display="spinner"
@@ -210,6 +303,10 @@ const styles = StyleSheet.create({
   reportTxt: {
     fontFamily: FONTS.Poppins_700Bold,
     fontSize: 60,
+  },
+  reportTxt2: {
+    fontFamily: FONTS.Poppins_700Bold,
+    fontSize: 40,
   },
   cardHorizontal: {
     width: "100%",
