@@ -7,6 +7,7 @@ import {
   EDIT_REGISTER_CATEGORY_ANSWERS,
   EDIT_REGISTER_REMOVE_AMENITIES,
   EDIT_REGISTER_REMOVE_IMAGES,
+  EDIT_REGISTER_UPDATE_ADDONS,
   EDIT_REGISTER_UPDATE_AMENITIES,
   EDIT_REGISTER_UPDATE_EVENTTYPES,
   EDIT_REGISTER_UPDATE_FORMS,
@@ -64,7 +65,8 @@ const editListingreducer = (state = initialState, action) => {
         editLocation: item.address || null,
         editAddons: item.addOns || [],
         editlinks: item.videos || [],
-        editAmenities: item.amenitiesNames || [],
+        editAmenities:
+          item.amenitiesNames?.map((item) => item?.amenityId) || [],
         editcategoryQuestions: item.categoryQuestions || [],
         editslotType: item.slotType || "",
         editIntervals: item.daysWithIntervals || [],
@@ -81,7 +83,7 @@ const editListingreducer = (state = initialState, action) => {
     case EDIT_REGISTER_UPDATE_IMAGES:
       return {
         ...state,
-        editselectedImages: [...state.editselectedImages, action.payload],
+        editselectedImages: [action.payload, ...state.editselectedImages],
       };
 
     case EDIT_REGISTER_REMOVE_IMAGES:
@@ -92,7 +94,7 @@ const editListingreducer = (state = initialState, action) => {
         ),
       };
 
-    case EDIT_REGISTER_UPDATE_IMAGES:
+    case EDIT_REGISTER_UPDATE_ADDONS:
       return {
         ...state,
         editAddons: [...state.editAddons, action.payload],
@@ -152,7 +154,7 @@ const editListingreducer = (state = initialState, action) => {
     case EDIT_REGISTER_UPDATE_AMENITIES:
       return {
         ...state,
-        editAmenities: [...state.editAmenities, action.payload],
+        editAmenities: action.payload,
       };
 
     case EDIT_REGISTER_REMOVE_AMENITIES:

@@ -121,10 +121,7 @@ const BookingsPage = ({ navigation }) => {
     <View style={styles.container}>
       <StatusBar translucent barStyle="dark-content" backgroundColor="white" />
       <Seperator height={StatusBar.currentHeight} />
-      <BookingsTabs
-        sortonPress={() => console.log("sort pressed")}
-        filteronPress={openBottomSheet}
-      />
+      <BookingsTabs filteronPress={openBottomSheet} />
 
       <TouchableOpacity
         style={styles.cartIcon}
@@ -227,7 +224,7 @@ const styles = StyleSheet.create({
     position: "absolute",
     alignItems: "center",
     justifyContent: "center",
-    bottom: Display.height * 0.05,
+    bottom: Display.height * 0.03,
     right: Display.width * 0.06,
     backgroundColor: COLORS.primary,
     borderRadius: 50 / 2,

@@ -59,7 +59,7 @@ const signUpreducer = (state = initialState, action) => {
     case REGISTER_UPDATE_IMAGES:
       return {
         ...state,
-        selectedImages: [...state.selectedImages, action.payload],
+        selectedImages: [action.payload, ...state.selectedImages],
       };
 
     case REGISTER_REMOVE_IMAGES:
@@ -128,7 +128,7 @@ const signUpreducer = (state = initialState, action) => {
     case REGISTER_UPDATE_AMENITIES:
       return {
         ...state,
-        amenities: [...state.amenities, action.payload],
+        amenities: action.payload,
       };
 
     case REGISTER_REMOVE_AMENITIES:
@@ -138,8 +138,6 @@ const signUpreducer = (state = initialState, action) => {
           (_, index) => index !== action.payload.index
         ),
       };
-
-    //
 
     //
     case REGISTER_CATERGORY_ANSWERS:

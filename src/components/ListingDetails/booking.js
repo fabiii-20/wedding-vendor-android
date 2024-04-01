@@ -11,6 +11,7 @@ import {
   ImageBackground,
   ScrollView,
   Pressable,
+  Linking,
 } from "react-native";
 import { Entypo, Ionicons } from "@expo/vector-icons";
 import { Display, Seperator } from "../../util";
@@ -19,11 +20,15 @@ import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import Generalstyles from "../../constants/Genstyles";
 import EmptyStateMessage from "../Common/emptyData";
+import dayjs from "dayjs";
+import { useNavigation } from "@react-navigation/native";
 
 const BookingPage = () => {
   const { Bookings_data, Bookings_loading, Bookings_error } = useSelector(
     (state) => state.BookingsList
   );
+
+  const navigation = useNavigation();
 
   const renderItems = ({ item, index }) => {
     return (
@@ -36,27 +41,35 @@ const BookingPage = () => {
           Email : <Text style={styles.namehoverTxt}>{item?.customerEmail}</Text>
         </Text>
         <Text style={styles.nameTxt}>
-          Date :{" "}
+          Created At :{" "}
           <Text
             style={[
               styles.namehoverTxt,
               { fontFamily: FONTS.Poppins_600SemiBold, color: COLORS.primary },
             ]}
           >
-            {item?.customerId}
+            {dayjs(item?.createdAt).format("DD MMM YYYY")}
           </Text>
         </Text>
         <View style={styles.buttonCont}>
-          <Pressable style={styles.buttonsubCont}>
-            <Text style={styles.buttonTxt}>Bookings</Text>
+          <Pressable
+            style={styles.buttonsubCont}
+            onPress={() =>
+              navigation.navigate("BookingDetails", { id: item?._id })
+            }
+          >
+            <Text style={styles.buttonTxt}>Details</Text>
           </Pressable>
-          <Pressable style={styles.buttonsubCont2}>
+          <Pressable
+            style={styles.buttonsubCont2}
+            onPress={() => Linking.openURL(`tel:${item?.customerPhoneNo}`)}
+          >
             <Image
               source={images.phoneImg}
               style={styles.phoneimg}
               resizeMode="contain"
             />
-            <Text style={styles.buttonTxt}>91232456789</Text>
+            <Text style={styles.buttonTxt}>Contact</Text>
           </Pressable>
         </View>
       </View>
@@ -76,7 +89,10 @@ const BookingPage = () => {
         keyExtractor={(item) => item?._id}
         renderItem={renderItems}
         ListEmptyComponent={() => (
-          <EmptyStateMessage onLoading={Bookings_loading} />
+          <EmptyStateMessage
+            onLoading={Bookings_loading}
+            emptyText="No Bookings Found"
+          />
         )}
       />
     </ScrollView>
@@ -135,7 +151,8 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
     paddingHorizontal: 20,
     alignItems: "center",
-    gap: 5,
+    justifyContent: "center",
+    gap: 10,
     borderRadius: 20,
   },
   buttonTxt: {

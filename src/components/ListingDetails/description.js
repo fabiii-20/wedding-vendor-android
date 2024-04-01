@@ -17,6 +17,7 @@ import { COLORS, FONTS, images } from "../../constants";
 import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import YoutubePlayer from "react-native-youtube-iframe";
+import { items } from "../../constants/GeneralContants";
 
 const Description = ({ navigation }) => {
   const { ListingDetails_data, ListingDetails_loading, ListingDetails_error } =
@@ -36,7 +37,7 @@ const Description = ({ navigation }) => {
   const renderItem = ({ item, index }) => {
     return (
       <View style={styles.questionsCont}>
-        <Text style={styles.questionsTxt}>{item?.question}?</Text>
+        <Text style={styles.questionsTxt}>{item?.question}</Text>
         <FlatList
           horizontal
           data={item?.answer}
@@ -69,7 +70,7 @@ const Description = ({ navigation }) => {
             <View style={styles.timeSlotCont}>
               <Text style={styles.slotTxt}>
                 {intervals?.totalSlots
-                  ? `total slots : ${intervals?.totalSlots}`
+                  ? `Total slots - ${intervals?.totalSlots}`
                   : `${intervals?.start} - ${intervals?.end}`}
                 {" : "}
                 <Text style={styles.slothoverTxt}>₹{intervals?.price} </Text>
@@ -83,13 +84,18 @@ const Description = ({ navigation }) => {
 
   const renderamenities = ({ item, index }) => {
     return (
-      <View
-        style={[
-          styles.slotCont,
-          { paddingHorizontal: 30, paddingVertical: 6, borderRadius: 20 },
-        ]}
-      >
-        <Text style={styles.dayTxt}>{item}</Text>
+      <View style={[styles.slotCont]}>
+        <Text style={styles.dayTxt}>{item?.amenityName}</Text>
+      </View>
+    );
+  };
+  const renderAddons = ({ item, index }) => {
+    return (
+      <View style={styles.catgSubCont}>
+        <Text style={styles.catgSubTxt}>
+          {item?.name} :{" "}
+          <Text style={styles.catgsubHighTxt}>₹{item?.charge}</Text>
+        </Text>
       </View>
     );
   };
@@ -109,27 +115,33 @@ const Description = ({ navigation }) => {
         scrollEnabled={false}
         data={ListingDetails_data?.categoryQuestions}
         renderItem={renderItem}
-        keyExtractor={(item) => item.question}
+        keyExtractor={(item) => item?.question}
       />
-      <View style={styles.divider} />
 
-      <FlatList
-        horizontal
-        data={ListingDetails_data?.videos}
-        keyExtractor={(item) => item}
-        renderItem={({ item, index }) => (
-          <View style={styles.youtubeCont}>
-            <YoutubePlayer
-              height={111}
-              width={210}
-              play={false}
-              videoId={extractYouTubeVideoId(item?.link)}
+      {Array.isArray(ListingDetails_data?.videos) &&
+        ListingDetails_data.videos.length > 0 && (
+          <>
+            <View style={styles.divider} />
+            <FlatList
+              horizontal
+              data={ListingDetails_data?.videos}
+              keyExtractor={(item) => item}
+              renderItem={({ item, index }) => (
+                <View style={styles.youtubeCont}>
+                  <YoutubePlayer
+                    height={111}
+                    width={210}
+                    play={false}
+                    videoId={extractYouTubeVideoId(item?.link)}
+                  />
+                  <Text style={styles.youtubeTxt}>{item?.title}</Text>
+                </View>
+              )}
             />
-            <Text style={styles.youtubeTxt}>{item?.title}</Text>
-          </View>
+            <View style={styles.divider} />
+          </>
         )}
-      />
-      <View style={styles.divider} />
+
       <View style={styles.catergoryCont}>
         <Text style={styles.catgTitleTxt}>Payments:</Text>
 
@@ -141,6 +153,17 @@ const Description = ({ navigation }) => {
             </Text>
           </Text>
         </View>
+      </View>
+
+      <View style={styles.catergoryCont}>
+        <Text style={styles.catgTitleTxt}>Addons:</Text>
+
+        <FlatList
+          scrollEnabled={false}
+          data={ListingDetails_data?.addOns}
+          keyExtractor={(item) => item?._id}
+          renderItem={renderAddons}
+        />
       </View>
       <View style={styles.catergoryCont}>
         <Text style={styles.catgTitleTxt}>Slots:</Text>
@@ -156,8 +179,9 @@ const Description = ({ navigation }) => {
         <Text style={styles.catgTitleTxt}>Amenities:</Text>
 
         <FlatList
-          horizontal
+          scrollEnabled={false}
           data={ListingDetails_data?.amenitiesNames}
+          keyExtractor={(item) => item?._id}
           renderItem={renderamenities}
         />
       </View>
@@ -244,7 +268,6 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.Poppins_600SemiBold,
   },
   catgSubCont: {
-    marginHorizontal: 10,
     marginVertical: 6,
     borderWidth: 1,
     paddingHorizontal: 20,
@@ -260,14 +283,14 @@ const styles = StyleSheet.create({
     color: COLORS.primary,
   },
   slotCont: {
-    paddingHorizontal: 20,
-    paddingVertical: 10,
     marginVertical: 5,
     backgroundColor: COLORS.primary,
-    alignSelf: "flex-start",
     alignItems: "center",
-    borderRadius: 5,
+    alignSelf: "flex-start",
     marginEnd: 10,
+    paddingHorizontal: 20,
+    paddingVertical: 6,
+    borderRadius: 20,
   },
   dayTxt: {
     color: "white",
@@ -277,7 +300,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     marginHorizontal: 20,
-    marginVertical: 10,
+    marginVertical: 20,
     paddingVertical: 10,
     borderRadius: 6,
 

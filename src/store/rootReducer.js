@@ -30,6 +30,7 @@ import CreatecustomerApiSlice from "./customers/createCustomer";
 import fetchBookingReportsapiSlice from "./bookings/fetchbookingReports";
 import fetchTransactionsApiSlice from "./transactions/fetchTransaction";
 import fetcheventTypesApiSlice from "./constants/eventTypes";
+import fetchamenitiesApiSlice from "./constants/amenities";
 
 const appReducer = combineReducers({
   auth: authSlice,
@@ -63,6 +64,7 @@ const appReducer = combineReducers({
   BookingReports: fetchBookingReportsapiSlice,
   FetchTransactions: fetchTransactionsApiSlice,
   FetchEventTypes: fetcheventTypesApiSlice,
+  FetchAmenities: fetchamenitiesApiSlice,
 });
 
 const rootReducer = (state, action) => {

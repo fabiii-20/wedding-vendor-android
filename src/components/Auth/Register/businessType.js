@@ -29,6 +29,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { Fetchcategorylist } from "../../../store/categories/catergoryListslice";
 import EmptyStateMessage from "../../Common/emptyData";
 import { fetchEventTypes } from "../../../store/constants/eventTypes";
+import { fetchAmenities } from "../../../store/constants/amenities";
 
 const BusinessType = ({
   navigation,
@@ -48,6 +49,7 @@ const BusinessType = ({
   useEffect(() => {
     dispatch(Fetchcategorylist());
     dispatch(fetchEventTypes());
+    dispatch(fetchAmenities());
   }, []);
 
   const onRefresh = useCallback(async () => {

@@ -50,6 +50,7 @@ import { uploadAllImages } from "../../store/auth/auth_uploadImg";
 import {
   editClearCategoryQuestions,
   editRegisterRemoveImages,
+  editRegisterUpdateAddons,
   editRegisterUpdateAmenities,
   editRegisterUpdateForms,
   editRegisterUpdateImages,
@@ -71,8 +72,6 @@ const EditListings = ({
     params: { id },
   },
 }) => {
-  const [selectedItem, setSelectedItem] = useState();
-  const [selectedAmenity, setSelectedAmenity] = useState("");
   const dispatch = useDispatch();
   const toast = useToast();
 
@@ -107,6 +106,7 @@ const EditListings = ({
   const { updateListings_loading } = useSelector(
     (state) => state.updateListings
   );
+  const { amenities_data } = useSelector((state) => state.FetchAmenities);
 
   useEffect(() => {
     dispatch(FetchcategoryQuestions({ categoryId: editcategoryName?._id }));
@@ -137,7 +137,7 @@ const EditListings = ({
       name: "",
       charge: "",
     };
-    dispatch(registerUpdateAddons(newAddon));
+    dispatch(editRegisterUpdateAddons(newAddon));
   };
 
   const handleLinksInputChange = (index, key, value) => {
@@ -151,15 +151,6 @@ const EditListings = ({
     };
 
     dispatch(editRegisterUpdateSelectedLinks(newAddon));
-  };
-
-  const handleRegisteramenities = () => {
-    if (selectedAmenity !== "") {
-      setSelectedAmenity("");
-      dispatch(editRegisterUpdateAmenities(selectedAmenity));
-    } else {
-      showToast("Please enter input on amenity");
-    }
   };
 
   const handleAnswerChange = (question, answer, type) => {
@@ -426,12 +417,13 @@ const EditListings = ({
           />
         </View>
         <Text style={styles.labelTxt}>Description</Text>
-        <View style={styles.searchContainer}>
+        <View style={styles.despContainer}>
           <TextInput
             placeholder="Type Your Description ..."
             placeholderTextColor="#A1A1A1"
+            multiline
             selectionColor="black"
-            style={styles.placeHolderText}
+            style={[styles.placeHolderText, { textAlignVertical: "top" }]}
             value={editDescription}
             onChangeText={(text) =>
               handleInputFormChange("editDescription", text)
@@ -506,6 +498,7 @@ const EditListings = ({
               <TextInput
                 style={styles.placeHolderText}
                 value={addon.charge}
+                keyboardType="numeric"
                 onChangeText={(text) =>
                   handleInputChange(index, "charge", text)
                 }
@@ -602,40 +595,27 @@ const EditListings = ({
         />
 
         <Text style={styles.labelTxt}>Amenities</Text>
+        <MultiSelect
+          style={styles.dropdown}
+          placeholderStyle={styles.placeholderStyle}
+          selectedTextStyle={styles.selectedTextStyle}
+          inputSearchStyle={styles.inputSearchStyle}
+          iconStyle={styles.iconStyle}
+          search
+          data={amenities_data}
+          labelField="name"
+          valueField="_id"
+          placeholder="Select Events"
+          searchPlaceholder="Search..."
+          value={editAmenities}
+          onChange={(item) => {
+            dispatch(editRegisterUpdateAmenities(item));
+          }}
+          selectedStyle={styles.selectedStyle}
+          inside={true}
+        />
 
         <Seperator height={Display.setHeight(1)} />
-
-        {editAmenities.map((item, index) => (
-          <View style={styles.amenitiesCont} key={index}>
-            <View>
-              <Text style={styles.amenitiesTxt}>{item}</Text>
-            </View>
-            <Pressable
-              style={styles.amenitiesClose}
-              onPress={() => dispatch(editRemoveSelectedAmenities(index))}
-            >
-              <Ionicons name="close" size={24} color="white" />
-            </Pressable>
-          </View>
-        ))}
-
-        <View style={[styles.searchContainer]}>
-          <TextInput
-            style={[styles.placeHolderText]}
-            value={selectedAmenity}
-            onChangeText={(text) => setSelectedAmenity(text)}
-            placeholder="Type Your Amenity"
-          />
-        </View>
-
-        <Seperator height={Display.setHeight(1)} />
-
-        <TouchableOpacity
-          style={styles.addButton}
-          onPress={handleRegisteramenities}
-        >
-          <Text style={styles.buttonTxt}>Add</Text>
-        </TouchableOpacity>
 
         <View style={styles.divider} />
 
@@ -658,7 +638,7 @@ const EditListings = ({
           onPress={handleNavigate}
           disabled={fileLoading || updateListings_loading}
         >
-          <Text style={styles.LoginButton}>Next</Text>
+          <Text style={styles.LoginButton}>Save Changes</Text>
           {(fileLoading || updateListings_loading) && (
             <ActivityIndicator size="small" color="white" />
           )}
@@ -714,6 +694,7 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.Poppins_400Regular,
     fontSize: 14,
     paddingHorizontal: 10,
+    color: "black",
   },
   labelTxt: {
     marginTop: 20,
@@ -886,6 +867,16 @@ const styles = StyleSheet.create({
   },
   selectedStyle: {
     borderRadius: 6,
+  },
+  despContainer: {
+    height: 100,
+    borderWidth: 1,
+    marginTop: 3,
+    borderColor: "#A1A1A1",
+    paddingVertical: 10,
+    marginHorizontal: 20,
+    borderRadius: 5,
+    backgroundColor: "white",
   },
 });
 

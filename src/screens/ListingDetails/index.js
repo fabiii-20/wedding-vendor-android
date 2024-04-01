@@ -29,6 +29,7 @@ import { FetchListingData } from "../../store/listings/fetchListings";
 import { FetchBookingsData } from "../../store/bookings/bookings";
 import { useFocusEffect } from "@react-navigation/native";
 import { fetchEventTypes } from "../../store/constants/eventTypes";
+import { fetchAmenities } from "../../store/constants/amenities";
 
 const ListingDetails = ({
   navigation,
@@ -61,6 +62,7 @@ const ListingDetails = ({
       })
     );
     dispatch(fetchEventTypes());
+    dispatch(fetchAmenities());
   }, []);
 
   useFocusEffect(
@@ -89,39 +91,7 @@ const ListingDetails = ({
   const renderItem = ({ item, index }) => {
     return (
       <ImageBackground source={{ uri: item }} style={styles.image}>
-        <View style={styles.headerCont}>
-          <TouchableOpacity
-            style={styles.backIcon}
-            activeOpacity={0.7}
-            onPress={() => {
-              navigation.goBack();
-            }}
-          >
-            <Ionicons name="arrow-back" size={22} color="black" />
-          </TouchableOpacity>
-          <View style={styles.headersubCont}>
-            <TouchableOpacity
-              style={styles.backIcon}
-              activeOpacity={0.7}
-              onPress={() => navigation.navigate("CartPage")}
-            >
-              <MaterialCommunityIcons name="cart" size={22} color="black" />
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              style={styles.backIcon}
-              activeOpacity={0.7}
-              onPress={() => setEditButton(!editButton)}
-            >
-              <Entypo name="dots-three-vertical" size={16} color="black" />
-            </TouchableOpacity>
-          </View>
-        </View>
-
         <View style={styles.imgSubcont}>
-          <View style={styles.priceCont}>
-            <Text style={styles.priceTxt}>₹{ListingDetails_data?.price}</Text>
-          </View>
           <Pagination
             index={welcomeListIndex}
             data={ListingDetails_data?.images}
@@ -156,6 +126,35 @@ const ListingDetails = ({
             onViewableItemsChanged={onViewRef.current}
             renderItem={renderItem}
           />
+
+          <View style={styles.headerCont}>
+            <TouchableOpacity
+              style={styles.backIcon}
+              activeOpacity={0.7}
+              onPress={() => {
+                navigation.goBack();
+              }}
+            >
+              <Ionicons name="arrow-back" size={22} color="black" />
+            </TouchableOpacity>
+            <View style={styles.headersubCont}>
+              <TouchableOpacity
+                style={styles.backIcon}
+                activeOpacity={0.7}
+                onPress={() => navigation.navigate("CartPage")}
+              >
+                <MaterialCommunityIcons name="cart" size={22} color="black" />
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={styles.backIcon}
+                activeOpacity={0.7}
+                onPress={() => setEditButton(!editButton)}
+              >
+                <Entypo name="dots-three-vertical" size={16} color="black" />
+              </TouchableOpacity>
+            </View>
+          </View>
         </View>
         {editButton && (
           <View style={styles.editCont}>
@@ -250,8 +249,11 @@ const styles = StyleSheet.create({
   headerCont: {
     flexDirection: "row",
     alignItems: "center",
+    position: "absolute",
     justifyContent: "space-between",
     top: Display.height * 0.05,
+    left: 0,
+    right: 0,
     marginHorizontal: 15,
   },
   headersubCont: { flexDirection: "row", gap: 10 },

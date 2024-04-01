@@ -27,7 +27,7 @@ const styles = StyleSheet.create({
   headerSubCont: {
     flexDirection: "row",
     alignItems: "center",
-    marginHorizontal: 10,
+    marginHorizontal: 20,
     gap: 10,
   },
   iconCont: {

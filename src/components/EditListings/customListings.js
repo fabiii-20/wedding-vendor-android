@@ -187,7 +187,10 @@ const CustomListings = ({
   const renderDates = ({ item, index }) => {
     return (
       <View style={[styles.slotCont]}>
-        <Text style={styles.dayTxt}>{formatDates(item)}</Text>
+        <View style={{ flex: 1 }}>
+          <Text style={styles.dayTxt}>{formatDates(item)}</Text>
+        </View>
+
         <TouchableOpacity onPress={() => removeBlockDate(item)}>
           <Ionicons name="close-sharp" size={20} color="white" />
         </TouchableOpacity>
@@ -203,7 +206,7 @@ const CustomListings = ({
       >
         <Text style={[styles.labelTxt]}>Start Date</Text>
         <Pressable
-          style={styles.searchContainer}
+          style={[styles.timeContainer]}
           onPress={() => showDatePicker("fromDate")}
         >
           <TextInput
@@ -212,10 +215,11 @@ const CustomListings = ({
             value={selectedTime?.fromDate}
             placeholder="Select date"
           />
+          <Ionicons name="calendar" size={24} color="#666464" />
         </Pressable>
         <Text style={[styles.labelTxt]}>End Date</Text>
         <Pressable
-          style={styles.searchContainer}
+          style={styles.timeContainer}
           onPress={() => showDatePicker("toDate")}
         >
           <TextInput
@@ -224,6 +228,7 @@ const CustomListings = ({
             value={selectedTime?.toDate}
             placeholder="Select date"
           />
+          <Ionicons name="calendar" size={24} color="#666464" />
         </Pressable>
         <Text style={[styles.labelTxt]}>Price</Text>
         <View style={styles.searchContainer}>
@@ -287,6 +292,24 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: "white",
   },
+  timeContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    borderWidth: 1,
+    marginTop: 3,
+    borderColor: "#A1A1A1",
+    paddingVertical: 10,
+    marginHorizontal: 20,
+    paddingHorizontal: 5,
+    paddingEnd: 10,
+    borderRadius: 5,
+    alignItems: "center",
+    justifyContent: "space-between",
+    backgroundColor: "white",
+    gap: 10,
+    width: "50%",
+  },
+
   searchContainer: {
     flexDirection: "row",
     alignItems: "center",
@@ -349,6 +372,7 @@ const styles = StyleSheet.create({
     marginVertical: 5,
     backgroundColor: COLORS.primary,
     alignSelf: "flex-start",
+    alignItems: "center",
   },
   dayTxt: {
     color: "white",

@@ -25,7 +25,7 @@ import { useFocusEffect, useRoute } from "@react-navigation/native";
 import ActivityLoader from "../../Common/ActivityLoader";
 import { FilterBookingsUpdateForms } from "../../../store/actions/BookingActions/BookingActions";
 
-const BookingRejected = ({ sortonPress, filteronPress }) => {
+const BookingRejected = ({ filteronPress }) => {
   const dispatch = useDispatch();
   const route = useRoute();
 
@@ -68,7 +68,7 @@ const BookingRejected = ({ sortonPress, filteronPress }) => {
 
   return (
     <View style={styles.container}>
-      <FilterTabs sortonPress={sortonPress} filteronPress={filteronPress} />
+      <FilterTabs filteronPress={filteronPress} />
       {isLoading ? (
         <ActivityLoader />
       ) : (
@@ -109,7 +109,6 @@ const styles = StyleSheet.create({
 });
 
 BookingRejected.propTypes = {
-  sortonPress: PropTypes.func.isRequired,
   filteronPress: PropTypes.func.isRequired,
 };
 

@@ -20,6 +20,7 @@ export const editAllListingFormdata = (editData, images) => {
     longitude,
     latitude,
     editeventType,
+    editAddons,
   } = editData;
 
   const location =
@@ -49,5 +50,6 @@ export const editAllListingFormdata = (editData, images) => {
     categoryQuestions: editcategoryQuestions,
     location,
     eventTypes: editeventType,
+    addOns: editAddons,
   };
 };

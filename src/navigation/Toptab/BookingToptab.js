@@ -94,7 +94,7 @@ function MyBookingTabBar({ state, descriptors, navigation, position }) {
 
 const Tab = createMaterialTopTabNavigator();
 
-export default function BookingsTabs({ sortonPress, filteronPress }) {
+export default function BookingsTabs({ filteronPress }) {
   return (
     <Tab.Navigator
       initialRouteName="Confirmed"
@@ -104,30 +104,15 @@ export default function BookingsTabs({ sortonPress, filteronPress }) {
     >
       <Tab.Screen
         name="Pending"
-        children={() => (
-          <BookingPendings
-            sortonPress={sortonPress}
-            filteronPress={filteronPress}
-          />
-        )}
+        children={() => <BookingPendings filteronPress={filteronPress} />}
       />
       <Tab.Screen
         name="Confirmed"
-        children={() => (
-          <BookingConfirmed
-            sortonPress={sortonPress}
-            filteronPress={filteronPress}
-          />
-        )}
+        children={() => <BookingConfirmed filteronPress={filteronPress} />}
       />
       <Tab.Screen
         name="Rejected"
-        children={() => (
-          <BookingRejected
-            sortonPress={sortonPress}
-            filteronPress={filteronPress}
-          />
-        )}
+        children={() => <BookingRejected filteronPress={filteronPress} />}
       />
     </Tab.Navigator>
   );
@@ -149,6 +134,5 @@ const styles = StyleSheet.create({
 });
 
 BookingsTabs.propTypes = {
-  sortonPress: PropTypes.func.isRequired,
   filteronPress: PropTypes.func.isRequired,
 };

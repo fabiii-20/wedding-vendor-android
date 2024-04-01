@@ -103,8 +103,6 @@ function MyTabs() {
   );
   const dispatch = useDispatch();
 
-  console.log("from navigation--->", token);
-
   useEffect(() => {
     dispatch(getTokenFromAsyncStorage());
   }, [dispatch]);

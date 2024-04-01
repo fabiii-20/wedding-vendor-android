@@ -125,6 +125,7 @@ export default function Bottomtabs() {
           options={{
             headerShown: true,
             headerTitle: "",
+
             headerRight: () => (
               <HeaderLeft onPress={() => console.log("prese")} />
             ),

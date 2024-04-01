@@ -14,7 +14,7 @@ import { useToast } from "react-native-toast-notifications";
 import { useDispatch, useSelector } from "react-redux";
 import PropTypes from "prop-types";
 
-const FilterTabs = ({ sortonPress, filteronPress }) => {
+const FilterTabs = ({ filteronPress }) => {
   return (
     <View style={styles.filterCont}>
       <TouchableOpacity
@@ -38,7 +38,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     marginTop: 20,
-    marginHorizontal: 20,
+    marginHorizontal: 15,
     marginVertical: 10,
     gap: 10,
     alignSelf: "flex-start",
@@ -65,7 +65,6 @@ const styles = StyleSheet.create({
 });
 
 FilterTabs.propTypes = {
-  sortonPress: PropTypes.func.isRequired,
   filteronPress: PropTypes.func.isRequired,
 };
 

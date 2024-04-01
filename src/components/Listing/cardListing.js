@@ -94,17 +94,21 @@ const styles = StyleSheet.create({
   container: {
     marginHorizontal: 10,
     marginVertical: 10,
+    borderRadius: 12,
     borderWidth: 1,
     borderColor: "#EBEBEB",
   },
   img: {
     width: "100%",
     height: 194,
+    borderTopLeftRadius: 12,
+    borderTopRightRadius: 12,
   },
   subCont: {
     marginHorizontal: 15,
     marginVertical: 10,
     flexDirection: "row",
+    gap: 2,
     flexWrap: "wrap",
     alignItems: "center",
     justifyContent: "space-between",

@@ -80,6 +80,7 @@ const ListingCreation = ({ navigation }) => {
     (state) => state.fileManager
   );
   const { eventTypes_data } = useSelector((state) => state.FetchEventTypes);
+  const { amenities_data } = useSelector((state) => state.FetchAmenities);
 
   useEffect(() => {
     dispatch(FetchcategoryQuestions({ categoryId: categoryName?._id }));
@@ -125,14 +126,14 @@ const ListingCreation = ({ navigation }) => {
     dispatch(registerupdateSelectedLinks(newAddon));
   };
 
-  const handleRegisteramenities = () => {
-    if (selectedAmenity !== "") {
-      setSelectedAmenity("");
-      dispatch(registerupdateamenities(selectedAmenity));
-    } else {
-      showToast("Please enter input on amenity");
-    }
-  };
+  // const handleRegisteramenities = () => {
+  //   if (selectedAmenity !== "") {
+  //     setSelectedAmenity("");
+  //     dispatch(registerupdateamenities(selectedAmenity));
+  //   } else {
+  //     showToast("Please enter input on amenity");
+  //   }
+  // };
 
   const handleAnswerChange = (question, answer, type) => {
     dispatch(setCategoryAnswers(question, answer, type));
@@ -549,11 +550,11 @@ const ListingCreation = ({ navigation }) => {
         selectedStyle={styles.selectedStyle}
         inside={true}
       />
+      <Seperator height={Display.setHeight(1)} />
 
       <Text style={styles.labelTxt}>Amenities</Text>
 
-      <Seperator height={Display.setHeight(1)} />
-
+      {/* 
       {amenities.map((item, index) => (
         <View style={styles.amenitiesCont} key={index}>
           <View>
@@ -566,25 +567,46 @@ const ListingCreation = ({ navigation }) => {
             <Ionicons name="close" size={20} color="white" />
           </Pressable>
         </View>
-      ))}
+      ))} */}
 
-      <View style={[styles.searchContainer]}>
+      {/* <View style={[styles.searchContainer]}>
         <TextInput
           style={[styles.placeHolderText]}
           value={selectedAmenity}
           onChangeText={(text) => setSelectedAmenity(text)}
           placeholder="Type Your Amenity"
         />
-      </View>
+      </View> */}
 
-      <Seperator height={Display.setHeight(1)} />
+      {/* <Seperator height={Display.setHeight(1)} />
 
-      <TouchableOpacity
-        style={styles.addButton}
-        onPress={handleRegisteramenities}
-      >
-        <Text style={styles.buttonTxt}>Add</Text>
-      </TouchableOpacity>
+<TouchableOpacity
+  style={styles.addButton}
+  onPress={handleRegisteramenities}
+>
+  <Text style={styles.buttonTxt}>Add</Text>
+</TouchableOpacity> */}
+      <MultiSelect
+        style={styles.dropdown}
+        placeholderStyle={styles.placeholderStyle}
+        selectedTextStyle={styles.selectedTextStyle}
+        inputSearchStyle={styles.inputSearchStyle}
+        iconStyle={styles.iconStyle}
+        search
+        data={amenities_data}
+        labelField="name"
+        valueField="_id"
+        placeholder="Select Amenities"
+        searchPlaceholder="Search..."
+        value={amenities}
+        onChange={(item) => {
+          dispatch(registerupdateamenities(item));
+        }}
+        selectedStyle={styles.selectedStyle}
+        inside={true}
+      />
+
+      <Seperator height={Display.setHeight(2)} />
 
       <View style={styles.divider} />
 
@@ -798,6 +820,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.primary,
     paddingVertical: 10,
     marginHorizontal: 20,
+    marginVertical: 10,
     borderRadius: 10,
     flexDirection: "row-reverse",
     justifyContent: "center",

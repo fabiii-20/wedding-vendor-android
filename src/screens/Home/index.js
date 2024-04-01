@@ -54,7 +54,6 @@ const Home = () => {
   };
 
   const formatPrice = (price) => {
-    console.log(price);
     if (price >= 10000000) {
       return `₹${(price / 10000000).toFixed(2)}Cr`;
     } else if (price >= 100000) {
@@ -262,10 +261,10 @@ const styles = StyleSheet.create({
     color: "white",
   },
   boxCont: {
-    marginTop: 30,
+    marginTop: 20,
     marginHorizontal: 20,
     marginVertical: 10,
-    gap: 15,
+    gap: 10,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -273,7 +272,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     flexWrap: "wrap",
     alignItems: "center",
-    gap: 20,
+    gap: 10,
   },
   cardVertical: {
     flex: 1,
@@ -310,9 +309,9 @@ const styles = StyleSheet.create({
   },
   cardHorizontal: {
     width: "100%",
-    height: 121,
+    height: 140,
     marginHorizontal: 20,
-    borderRadius: 6,
+    borderRadius: 16,
     backgroundColor: "#FFE6E6",
     paddingHorizontal: 15,
     paddingVertical: 10,
