@@ -13,7 +13,7 @@ transactionService.fetchTransactions = async (page, filters) => {
   const { data } = await axiosInstance.get(url, {
     params: {
       page: page,
-      limit: 2,
+      limit: 10,
       ...filters,
     },
   });

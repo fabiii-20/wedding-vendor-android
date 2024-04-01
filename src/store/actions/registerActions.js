@@ -23,6 +23,8 @@ import {
   REMOVE_DAY_WITH_INTERVALS,
   REMOVE_ALL_DAYSANDINTERVALS,
   REGISTER_SLOTS_TEXTINPUT_INTERVALS,
+  REGISTER_UPDATE_EVENTTYPES,
+  REGISTER_REMOVE_EVENTTYPES,
 } from "./actiontypes";
 
 export const registerUpdateForms = (key, value) => {
@@ -162,5 +164,19 @@ export const registerIntervalslottextInputs = (
   return {
     type: REGISTER_SLOTS_TEXTINPUT_INTERVALS,
     payload: { key, index, intervalIndex, value },
+  };
+};
+//eventtypes
+export const registerupdateEventtypes = (item) => {
+  return {
+    type: REGISTER_UPDATE_EVENTTYPES,
+    payload: item,
+  };
+};
+
+export const registerremoveEventtypes = (index) => {
+  return {
+    type: REGISTER_REMOVE_EVENTTYPES,
+    payload: { index },
   };
 };

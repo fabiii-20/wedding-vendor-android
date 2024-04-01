@@ -16,9 +16,10 @@ export const editAllListingFormdata = (editData, images) => {
     editLocation,
     editlinks,
     editAmenities,
-    editcategoryQusetions,
+    editcategoryQuestions,
     longitude,
     latitude,
+    editeventType,
   } = editData;
 
   const location =
@@ -42,10 +43,11 @@ export const editAllListingFormdata = (editData, images) => {
       typeof editLocation === "object"
         ? editLocation?.formattedAddress
         : editLocation,
-    amentiesNames: editAmenities,
+    amenitiesNames: editAmenities,
     images: images,
     videos: editlinks,
-    categoryQusetions: editcategoryQusetions,
+    categoryQuestions: editcategoryQuestions,
     location,
+    eventTypes: editeventType,
   };
 };

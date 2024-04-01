@@ -7,7 +7,7 @@ bookingsService.fetchbookings = async (status, filters, page) => {
   const { data } = await axiosInstance.get(url, {
     params: {
       page: page,
-      limit: 2,
+      limit: 5,
       bookingStatus: status,
       ...filters,
     },

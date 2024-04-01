@@ -19,9 +19,14 @@ export const confirmPasswordIsValid = (confirmPassword, password) => {
 
 export const notEmptyIsValid = (...inputs) => {
   for (let input of inputs) {
-    if (input === null || input.trim() === "") {
-      return false; // If any input is null or empty, return false
+    if (
+      input === null ||
+      input === undefined ||
+      typeof input !== "string" ||
+      input.trim() === ""
+    ) {
+      return false; // If input is null, undefined, not a string, or empty after trimming, return false
     }
   }
-  return true; // All inputs are not null or empty
+  return true; // All inputs are valid
 };

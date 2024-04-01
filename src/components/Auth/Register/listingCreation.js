@@ -18,7 +18,7 @@ import { useEffect, useState } from "react";
 
 import { Display, Seperator } from "../../../util";
 import { Checkbox, RadioButton } from "react-native-paper";
-import { Dropdown } from "react-native-element-dropdown";
+import { Dropdown, MultiSelect } from "react-native-element-dropdown";
 import {
   Feather,
   Ionicons,
@@ -35,6 +35,7 @@ import {
   registerUpdateImages,
   registerUpdateTextinputs,
   registerUpdatelinksinputs,
+  registerupdateEventtypes,
   registerupdateSelectedLinks,
   registerupdateamenities,
   removeSelectedAddons,
@@ -61,11 +62,12 @@ const ListingCreation = ({ navigation }) => {
     links,
     amenities,
     categoryName,
-    categoryQusetions,
+    categoryQuestions,
     venueName,
     description,
     price,
     advanceAmount,
+    eventTypes,
   } = useSelector((state) => state.signupForm);
 
   const { categoryList_data } = useSelector((state) => state.CategoryList);
@@ -77,6 +79,7 @@ const ListingCreation = ({ navigation }) => {
   const { fileImage, fileLoading, fileError } = useSelector(
     (state) => state.fileManager
   );
+  const { eventTypes_data } = useSelector((state) => state.FetchEventTypes);
 
   useEffect(() => {
     dispatch(FetchcategoryQuestions({ categoryId: categoryName?._id }));
@@ -137,8 +140,8 @@ const ListingCreation = ({ navigation }) => {
 
   const canNavigate = () => {
     return (
-      categoryQusetions.length > 0 &&
-      categoryQusetions.every((item) => item.answer && item.answer.length > 0)
+      categoryQuestions.length > 0 &&
+      categoryQuestions.every((item) => item.answer && item.answer.length > 0)
     );
   };
 
@@ -163,7 +166,7 @@ const ListingCreation = ({ navigation }) => {
     Keyboard.dismiss();
 
     switch (true) {
-      case !notEmptyIsValid(venueName, description, price, advanceAmount):
+      case !notEmptyIsValid(venueName, description, advanceAmount):
         showToast("Please fill the form");
         nextstep = false;
         break;
@@ -268,7 +271,7 @@ const ListingCreation = ({ navigation }) => {
             <FlatList
               data={item.options}
               renderItem={({ item: option }) => {
-                const isChecked = categoryQusetions.some((item) =>
+                const isChecked = categoryQuestions.some((item) =>
                   item.answer.includes(option)
                 );
 
@@ -296,7 +299,7 @@ const ListingCreation = ({ navigation }) => {
             <FlatList
               data={item.options}
               renderItem={({ item: option }) => {
-                const isChecked = categoryQusetions.some((item) =>
+                const isChecked = categoryQuestions.some((item) =>
                   item.answer.includes(option)
                 );
 
@@ -398,7 +401,7 @@ const ListingCreation = ({ navigation }) => {
           style={styles.locationIcon}
         />
       </TouchableOpacity>
-      <Text style={styles.labelTxt}>Amount</Text>
+      {/* <Text style={styles.labelTxt}>Amount</Text>
       <View style={styles.searchContainer}>
         <TextInput
           placeholder="Type your amount"
@@ -409,7 +412,7 @@ const ListingCreation = ({ navigation }) => {
           keyboardType="number-pad"
           onChangeText={(text) => handleInputFormChange("price", text)}
         />
-      </View>
+      </View> */}
       <Text style={styles.labelTxt}>Advance Amount</Text>
       <View style={styles.searchContainer}>
         <TextInput
@@ -454,6 +457,7 @@ const ListingCreation = ({ navigation }) => {
             <TextInput
               style={styles.placeHolderText}
               value={addon.charge}
+              keyboardType="number-pad"
               onChangeText={(text) => handleInputChange(index, "charge", text)}
               placeholder="Price"
             />
@@ -525,6 +529,26 @@ const ListingCreation = ({ navigation }) => {
       >
         <Text style={styles.buttonTxt}>Add</Text>
       </TouchableOpacity>
+      <Text style={styles.labelTxt}>Event Types</Text>
+      <MultiSelect
+        style={styles.dropdown}
+        placeholderStyle={styles.placeholderStyle}
+        selectedTextStyle={styles.selectedTextStyle}
+        inputSearchStyle={styles.inputSearchStyle}
+        iconStyle={styles.iconStyle}
+        search
+        data={eventTypes_data}
+        labelField="name"
+        valueField="_id"
+        placeholder="Select Events"
+        searchPlaceholder="Search..."
+        value={eventTypes}
+        onChange={(item) => {
+          dispatch(registerupdateEventtypes(item));
+        }}
+        selectedStyle={styles.selectedStyle}
+        inside={true}
+      />
 
       <Text style={styles.labelTxt}>Amenities</Text>
 
@@ -815,6 +839,10 @@ const styles = StyleSheet.create({
 
   radioCont: {
     paddingVertical: 4,
+  },
+
+  selectedStyle: {
+    borderRadius: 6,
   },
 });
 

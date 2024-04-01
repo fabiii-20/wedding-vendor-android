@@ -8,6 +8,7 @@ import {
   EDIT_REGISTER_REMOVE_AMENITIES,
   EDIT_REGISTER_REMOVE_IMAGES,
   EDIT_REGISTER_UPDATE_AMENITIES,
+  EDIT_REGISTER_UPDATE_EVENTTYPES,
   EDIT_REGISTER_UPDATE_FORMS,
   EDIT_REGISTER_UPDATE_IMAGES,
   EDIT_REGISTER_UPDATE_LINKS,
@@ -33,10 +34,11 @@ const initialState = {
   editAddons: [],
   editlinks: [],
   editAmenities: [],
-  editcategoryQusetions: [],
+  editcategoryQuestions: [],
   editslotType: "",
   editIntervals: [],
   editcoordinates: {},
+  editeventType: [],
 };
 
 const editListingreducer = (state = initialState, action) => {
@@ -45,7 +47,7 @@ const editListingreducer = (state = initialState, action) => {
       const { item, category } = action.payload;
 
       const filteredData = category.filter(
-        (value) => value._id === item.catagory
+        (value) => value._id === item.category
       );
       const matchedObject = filteredData.length > 0 ? filteredData[0] : null;
 
@@ -62,11 +64,12 @@ const editListingreducer = (state = initialState, action) => {
         editLocation: item.address || null,
         editAddons: item.addOns || [],
         editlinks: item.videos || [],
-        editAmenities: item.amentiesNames || [],
-        editcategoryQusetions: item.categoryQusetions || [],
+        editAmenities: item.amenitiesNames || [],
+        editcategoryQuestions: item.categoryQuestions || [],
         editslotType: item.slotType || "",
         editIntervals: item.daysWithIntervals || [],
         editcoordinates: item?.location,
+        editeventType: item?.eventTypes?.map((item) => item?.eventTypeId) || [],
       };
 
     case EDIT_REGISTER_UPDATE_FORMS:
@@ -163,7 +166,7 @@ const editListingreducer = (state = initialState, action) => {
     case EDIT_REGISTER_CATEGORY_ANSWERS:
       const { question, answer, type } = action.payload;
 
-      const existingQuestionIndex = state.editcategoryQusetions.findIndex(
+      const existingQuestionIndex = state.editcategoryQuestions.findIndex(
         (item) => item.question === question
       );
 
@@ -171,7 +174,7 @@ const editListingreducer = (state = initialState, action) => {
         // If the question exists, update the answer
         return {
           ...state,
-          editcategoryQusetions: state.editcategoryQusetions.map(
+          editcategoryQuestions: state.editcategoryQuestions.map(
             (item, index) => {
               if (index === existingQuestionIndex) {
                 return {
@@ -192,8 +195,8 @@ const editListingreducer = (state = initialState, action) => {
         // If the question doesn't exist, add a new entry
         return {
           ...state,
-          editcategoryQusetions: [
-            ...state.editcategoryQusetions,
+          editcategoryQuestions: [
+            ...state.editcategoryQuestions,
             {
               question: question,
               answer: [answer],
@@ -205,7 +208,7 @@ const editListingreducer = (state = initialState, action) => {
     case EDIT_CLEAR_CATEGORY_QUESTIONS:
       return {
         ...state,
-        editcategoryQusetions: [],
+        editcategoryQuestions: [],
       };
 
     //old
@@ -301,6 +304,12 @@ const editListingreducer = (state = initialState, action) => {
           }
           return day;
         }),
+      };
+
+    case EDIT_REGISTER_UPDATE_EVENTTYPES:
+      return {
+        ...state,
+        editeventType: action.payload,
       };
 
     default:

@@ -24,7 +24,7 @@ import { StackActions } from "@react-navigation/native";
 const AddonsPage = ({
   navigation,
   route: {
-    params: { selectedItem },
+    params: { selectedItem, path },
   },
 }) => {
   const toast = useToast();
@@ -84,6 +84,7 @@ const AddonsPage = ({
             selectedDate: selectedItem?.date,
             slots: 1,
           };
+
     const formData = {
       listingId: _id,
       addOns: checked,
@@ -141,16 +142,33 @@ const AddonsPage = ({
           </Text>
         </View>
         <View style={styles.boxCont}>
-          <TouchableOpacity
-            activeOpacity={0.7}
-            style={styles.buttoncont}
-            onPress={handlecartevent}
-          >
-            {CreateCart_loading && (
-              <ActivityIndicator size="small" animating={true} color="white" />
-            )}
-            <Text style={styles.buttonTxt}>Add to cart</Text>
-          </TouchableOpacity>
+          {path === "Listings" ? (
+            <TouchableOpacity
+              activeOpacity={0.7}
+              style={styles.buttoncont}
+              onPress={handlecartevent}
+            >
+              {CreateCart_loading && (
+                <ActivityIndicator
+                  size="small"
+                  animating={true}
+                  color="white"
+                />
+              )}
+              <Text style={styles.buttonTxt}>Add to cart</Text>
+            </TouchableOpacity>
+          ) : (
+            <TouchableOpacity activeOpacity={0.7} style={styles.buttoncont}>
+              {CreateCart_loading && (
+                <ActivityIndicator
+                  size="small"
+                  animating={true}
+                  color="white"
+                />
+              )}
+              <Text style={styles.buttonTxt}>Update Cart</Text>
+            </TouchableOpacity>
+          )}
           <TouchableOpacity
             activeOpacity={0.7}
             style={styles.buttoncont2}

@@ -34,6 +34,7 @@ export const categoryQuestionsApiSlice = createSlice({
       .addCase(FetchcategoryQuestions.rejected, (state, action) => {
         state.categoryQuestions_loading = false;
         state.categoryQuestions_error = action.payload;
+        state.categoryQuestions_data = [];
       });
   },
 });

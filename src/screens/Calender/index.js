@@ -17,7 +17,12 @@ import { Checkbox, RadioButton } from "react-native-paper";
 import { useToast } from "react-native-toast-notifications";
 import EmptyStateMessage from "../../components/Common/emptyData";
 
-const CalendarComponent = ({ navigation }) => {
+const CalendarComponent = ({
+  navigation,
+  route: {
+    params: { path },
+  },
+}) => {
   const toast = useToast();
 
   const { ListingDetails_data } = useSelector((state) => state.ListingDetails);
@@ -136,6 +141,7 @@ const CalendarComponent = ({ navigation }) => {
                 intervals: selectedDates?.intervals[0],
               }
             : checked,
+        path: path,
       });
     } else {
       toast.show("Invalid Selection", {

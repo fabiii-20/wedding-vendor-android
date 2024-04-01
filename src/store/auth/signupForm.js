@@ -23,6 +23,8 @@ import {
   REMOVE_DAY_WITH_INTERVALS,
   REMOVE_ALL_DAYSANDINTERVALS,
   REGISTER_SLOTS_TEXTINPUT_INTERVALS,
+  REGISTER_UPDATE_EVENTTYPES,
+  REGISTER_REMOVE_EVENTTYPES,
 } from "../actions/actiontypes";
 
 const initialState = {
@@ -41,8 +43,9 @@ const initialState = {
   selectedAddons: [],
   links: [],
   amenities: [],
-  categoryQusetions: [],
+  categoryQuestions: [],
   daysWithIntervals: [],
+  eventTypes: [],
 };
 
 const signUpreducer = (state = initialState, action) => {
@@ -142,7 +145,7 @@ const signUpreducer = (state = initialState, action) => {
     case REGISTER_CATERGORY_ANSWERS:
       const { question, answer, type } = action.payload;
 
-      const existingQuestionIndex = state.categoryQusetions.findIndex(
+      const existingQuestionIndex = state.categoryQuestions.findIndex(
         (item) => item.question === question
       );
 
@@ -150,7 +153,7 @@ const signUpreducer = (state = initialState, action) => {
         // If the question exists, update the answer
         return {
           ...state,
-          categoryQusetions: state.categoryQusetions.map((item, index) => {
+          categoryQuestions: state.categoryQuestions.map((item, index) => {
             if (index === existingQuestionIndex) {
               return {
                 ...item,
@@ -169,8 +172,8 @@ const signUpreducer = (state = initialState, action) => {
         // If the question doesn't exist, add a new entry
         return {
           ...state,
-          categoryQusetions: [
-            ...state.categoryQusetions,
+          categoryQuestions: [
+            ...state.categoryQuestions,
             {
               question: question,
               answer: [answer],
@@ -182,7 +185,7 @@ const signUpreducer = (state = initialState, action) => {
     case CLEAR_CATEGORY_QUESTIONS:
       return {
         ...state,
-        categoryQusetions: [],
+        categoryQuestions: [],
       };
 
     //for slots
@@ -276,6 +279,21 @@ const signUpreducer = (state = initialState, action) => {
           return day;
         }),
       };
+
+    //eventtypes
+    case REGISTER_UPDATE_EVENTTYPES:
+      return {
+        ...state,
+        eventTypes: action.payload,
+      };
+
+    // case REGISTER_REMOVE_EVENTTYPES:
+    //   return {
+    //     ...state,
+    //     eventTypes: state.eventTypes.filter(
+    //       (_, index) => index !== action.payload.index
+    //     ),
+    //   };
 
     default:
       return state;

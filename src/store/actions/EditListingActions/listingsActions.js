@@ -9,6 +9,7 @@ import {
   EDIT_REGISTER_REMOVE_IMAGES,
   EDIT_REGISTER_UPDATE_ADDONS,
   EDIT_REGISTER_UPDATE_AMENITIES,
+  EDIT_REGISTER_UPDATE_EVENTTYPES,
   EDIT_REGISTER_UPDATE_FORMS,
   EDIT_REGISTER_UPDATE_IMAGES,
   EDIT_REGISTER_UPDATE_LINKS,
@@ -155,3 +156,10 @@ export const editSetCategoryAnswers = (question, answer, type) => ({
 export const editClearCategoryQuestions = () => ({
   type: EDIT_CLEAR_CATEGORY_QUESTIONS,
 });
+
+export const editupdateEventtypes = (item) => {
+  return {
+    type: EDIT_REGISTER_UPDATE_EVENTTYPES,
+    payload: item,
+  };
+};

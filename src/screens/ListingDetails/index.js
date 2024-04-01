@@ -28,6 +28,7 @@ import {
 import { FetchListingData } from "../../store/listings/fetchListings";
 import { FetchBookingsData } from "../../store/bookings/bookings";
 import { useFocusEffect } from "@react-navigation/native";
+import { fetchEventTypes } from "../../store/constants/eventTypes";
 
 const ListingDetails = ({
   navigation,
@@ -59,6 +60,7 @@ const ListingDetails = ({
         },
       })
     );
+    dispatch(fetchEventTypes());
   }, []);
 
   useFocusEffect(
@@ -191,7 +193,7 @@ const ListingDetails = ({
         activeOpacity={0.7}
         onPress={() =>
           navigation.navigate("CalenderPage", {
-            type: "Cart",
+            path: "Listings",
           })
         }
       >

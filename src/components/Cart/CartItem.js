@@ -10,10 +10,12 @@ import {
 import PropTypes from "prop-types"; // Import PropTypes
 import { COLORS, FONTS, images } from "../../constants";
 import { useSelector } from "react-redux";
+import { MaterialIcons } from "@expo/vector-icons";
 
 const CartItems = ({
   cartId,
   listingName,
+  listingID,
   listingAddress,
   selectedDate,
   slots,
@@ -23,6 +25,7 @@ const CartItems = ({
   price,
   onPress,
   onDeletePress,
+  onEditPress,
 }) => {
   const { CartItems_data, CartItems_loading } = useSelector(
     (state) => state.CartItems
@@ -31,11 +34,21 @@ const CartItems = ({
     (state) => state.deleteCartItems
   );
 
+  const { ListingDetails_data, ListingDetails_loading, ListingDetails_ID } =
+    useSelector((state) => state.ListingDetails);
+
   const isLoading = (id) => {
     if (
       (CartItems_loading || deleteCartItems_loading) &&
       id === deleteCartItems_ID
     ) {
+      return true;
+    }
+    return false;
+  };
+
+  const isEditLoading = (ID) => {
+    if (ListingDetails_loading && ID === ListingDetails_ID) {
       return true;
     }
     return false;
@@ -65,25 +78,42 @@ const CartItems = ({
           Price : <Text style={styles.labelhoverTxt}>{price}</Text>
         </Text>
       </View>
-      <TouchableOpacity
-        activeOpacity={0.7}
-        style={styles.buttonCont}
-        onPress={onDeletePress}
-        disabled={isLoading(cartId)}
-      >
-        {isLoading(cartId) ? (
-          <ActivityIndicator size="small" color={COLORS.primary} />
-        ) : (
-          <>
-            <Image
-              source={images.clearIcon}
-              resizeMode="contain"
-              style={styles.deleteicon}
-            />
-            <Text style={styles.buttonTxt}>Delete</Text>
-          </>
-        )}
-      </TouchableOpacity>
+      <View style={styles.buttonMaincont}>
+        <TouchableOpacity
+          activeOpacity={0.7}
+          style={styles.buttonCont}
+          onPress={onEditPress}
+        >
+          {isEditLoading(listingID) ? (
+            <ActivityIndicator size="small" color={COLORS.primary} />
+          ) : (
+            <>
+              <MaterialIcons name="edit" size={14} color="#606060" />
+              <Text style={styles.buttonTxt}>Edit</Text>
+            </>
+          )}
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          activeOpacity={0.7}
+          style={styles.buttonCont}
+          onPress={onDeletePress}
+          disabled={isLoading(cartId)}
+        >
+          {isLoading(cartId) ? (
+            <ActivityIndicator size="small" color={COLORS.primary} />
+          ) : (
+            <>
+              <Image
+                source={images.clearIcon}
+                resizeMode="contain"
+                style={styles.deleteicon}
+              />
+              <Text style={styles.buttonTxt}>Delete</Text>
+            </>
+          )}
+        </TouchableOpacity>
+      </View>
     </TouchableOpacity>
   );
 };
@@ -92,6 +122,7 @@ const CartItems = ({
 CartItems.propTypes = {
   cartId: PropTypes.string,
   listingName: PropTypes.string,
+  listingID: PropTypes.string,
   listingAddress: PropTypes.string,
   selectedDate: PropTypes.string,
   slots: PropTypes.number,
@@ -101,6 +132,7 @@ CartItems.propTypes = {
   price: PropTypes.number,
   onPress: PropTypes.func,
   onDeletePress: PropTypes.func,
+  onEditPress: PropTypes.func,
 };
 
 const styles = StyleSheet.create({
@@ -140,13 +172,19 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.Poppins_500Medium,
     color: COLORS.primary,
   },
+  buttonMaincont: {
+    flexDirection: "row",
+    alignItems: "center",
+    alignSelf: "flex-end",
+    gap: 20,
+    marginHorizontal: 15,
+    marginBottom: 5,
+  },
   buttonCont: {
     flexDirection: "row",
     alignItems: "center",
     alignSelf: "flex-end",
     gap: 5,
-    marginHorizontal: 15,
-    marginBottom: 5,
   },
   buttonTxt: {
     color: "#696969",

@@ -6,6 +6,7 @@ import {
   Image,
   ImageBackground,
   TouchableOpacity,
+  ScrollView,
 } from "react-native";
 import { COLORS, FONTS, images } from "../../constants";
 import { Display, Seperator } from "../../util";
@@ -35,97 +36,108 @@ const Profile = ({ navigation }) => {
   return (
     <View style={Styles.container}>
       <StatusBar translucent backgroundColor="transparent" />
-      <ImageBackground
-        source={images.profileEllispeImage}
-        style={Styles.ellispeImg}
-        resizeMode="stretch"
-      >
-        <View style={Styles.imageCont}>
-          <View
-            style={{
-              width: 100,
-              height: 100,
-              borderRadius: 100 / 2,
-              backgroundColor: "#ccc",
-            }}
+      <ScrollView showsVerticalScrollIndicator={false}>
+        <ImageBackground
+          source={images.profileEllispeImage}
+          style={Styles.ellispeImg}
+          resizeMode="stretch"
+        >
+          <View style={Styles.imageCont}>
+            <Image
+              style={Styles.profileImg}
+              source={images.noProfileImg}
+              resizeMode="contain"
+            />
+          </View>
+        </ImageBackground>
+        <Seperator height={Display.setHeight(6)} />
+        <Text style={Styles.usernameTxt}>{userProfile_data?.name}</Text>
+        <Seperator height={Display.setHeight(2)} />
+        <TouchableOpacity
+          style={Styles.buttonsCont}
+          onPress={() => navigation.navigate("Account")}
+        >
+          <Image
+            style={Styles.buttonImg}
+            source={images.profileOutlineImage}
+            resizeMode="contain"
           />
-        </View>
-      </ImageBackground>
-      <Seperator height={Display.setHeight(6)} />
-      <Text style={Styles.usernameTxt}>{userProfile_data?.name}</Text>
-      <Seperator height={Display.setHeight(2)} />
-      <TouchableOpacity
-        style={Styles.buttonsCont}
-        onPress={() =>
-          navigation.navigate("Bottommenu", {
-            screen: "Listings",
-          })
-        }
-      >
-        <Image
-          style={Styles.buttonImg}
-          source={images.listingOutlineImage}
-          resizeMode="contain"
-        />
-        <Text style={Styles.buttonTxt}>Listings</Text>
-      </TouchableOpacity>
-      <TouchableOpacity
-        style={Styles.buttonsCont}
-        onPress={() =>
-          navigation.navigate("Bottommenu", {
-            screen: "Bookings",
-          })
-        }
-      >
-        <Image
-          style={Styles.buttonImg}
-          source={images.BookingOutlineImage}
-          resizeMode="contain"
-        />
-        <Text style={Styles.buttonTxt}>Bookings</Text>
-      </TouchableOpacity>
-      <TouchableOpacity
-        style={Styles.buttonsCont}
-        onPress={() => navigation.navigate("Account")}
-      >
-        <Image
-          style={Styles.buttonImg}
-          source={images.profileOutlineImage}
-          resizeMode="contain"
-        />
-        <Text style={Styles.buttonTxt}>Account</Text>
-      </TouchableOpacity>
-      <TouchableOpacity
-        style={Styles.buttonsCont}
-        activeOpacity={0.7}
-        onPress={() => navigation.navigate("changePassword")}
-      >
-        <Image
-          style={Styles.buttonImg}
-          source={images.privacyImage}
-          resizeMode="contain"
-        />
-        <Text style={Styles.buttonTxt}>Change Password</Text>
-      </TouchableOpacity>
-      <TouchableOpacity style={Styles.buttonsCont}>
-        <Image
-          style={Styles.buttonImg}
-          source={images.notificationOutlineImage}
-          resizeMode="contain"
-        />
-        <Text style={Styles.buttonTxt}>Notifications</Text>
-      </TouchableOpacity>
-      <TouchableOpacity
-        style={Styles.buttonsCont}
-        onPress={() => dispatch(logout())}
-      >
-        <Image
-          style={Styles.buttonImg}
-          source={images.logoutImage}
-          resizeMode="contain"
-        />
-        <Text style={Styles.buttonTxt}>Logout</Text>
-      </TouchableOpacity>
+          <Text style={Styles.buttonTxt}>Account</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={Styles.buttonsCont}
+          onPress={() =>
+            navigation.navigate("Bottommenu", {
+              screen: "Listings",
+            })
+          }
+        >
+          <Image
+            style={Styles.buttonImg}
+            source={images.listingOutlineImage}
+            resizeMode="contain"
+          />
+          <Text style={Styles.buttonTxt}>Listings</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={Styles.buttonsCont}
+          onPress={() =>
+            navigation.navigate("Bottommenu", {
+              screen: "Bookings",
+            })
+          }
+        >
+          <Image
+            style={Styles.buttonImg}
+            source={images.BookingOutlineImage}
+            resizeMode="contain"
+          />
+          <Text style={Styles.buttonTxt}>Bookings</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={Styles.buttonsCont}
+          onPress={() => navigation.navigate("MyTransactions")}
+        >
+          <Image
+            style={Styles.buttonImg}
+            source={images.transactionIcon}
+            resizeMode="contain"
+          />
+          <Text style={Styles.buttonTxt}>Transactions</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={Styles.buttonsCont}
+          activeOpacity={0.7}
+          onPress={() => navigation.navigate("changePassword")}
+        >
+          <Image
+            style={Styles.buttonImg}
+            source={images.privacyImage}
+            resizeMode="contain"
+          />
+          <Text style={Styles.buttonTxt}>Change Password</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={Styles.buttonsCont}>
+          <Image
+            style={Styles.buttonImg}
+            source={images.notificationOutlineImage}
+            resizeMode="contain"
+          />
+          <Text style={Styles.buttonTxt}>Notifications</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={Styles.buttonsCont}
+          onPress={() => dispatch(logout())}
+        >
+          <Image
+            style={Styles.buttonImg}
+            source={images.logoutImage}
+            resizeMode="contain"
+          />
+          <Text style={Styles.buttonTxt}>Logout</Text>
+        </TouchableOpacity>
+      </ScrollView>
     </View>
   );
 };
@@ -134,6 +146,11 @@ const Styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "white",
+  },
+  profileImg: {
+    width: 100,
+    height: 100,
+    borderRadius: 100 / 2,
   },
   ellispeImg: {
     width: "100%",

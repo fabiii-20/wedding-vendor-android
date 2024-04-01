@@ -19,7 +19,7 @@ import { useEffect, useState } from "react";
 
 import { Display, Seperator } from "../../util";
 import { Checkbox, RadioButton } from "react-native-paper";
-import { Dropdown } from "react-native-element-dropdown";
+import { Dropdown, MultiSelect } from "react-native-element-dropdown";
 import {
   Feather,
   Ionicons,
@@ -59,9 +59,11 @@ import {
   editRemoveSelectedAmenities,
   editRemoveSelectedLinks,
   editSetCategoryAnswers,
+  editupdateEventtypes,
 } from "../../store/actions/EditListingActions/listingsActions";
 import { editAllListingFormdata } from "../../helpers/editListingHelper";
 import { updateListingData } from "../../store/listings/updateListings";
+import EmptyStateMessage from "../Common/emptyData";
 
 const EditListings = ({
   navigation,
@@ -74,6 +76,7 @@ const EditListings = ({
   const dispatch = useDispatch();
   const toast = useToast();
 
+  const { eventTypes_data } = useSelector((state) => state.FetchEventTypes);
   const {
     editName,
     editcategoryName,
@@ -85,18 +88,17 @@ const EditListings = ({
     editAddons,
     editlinks,
     editAmenities,
-    editcategoryQusetions,
+    editcategoryQuestions,
     editslotType,
     editIntervals,
     editcoordinates,
+    editeventType,
   } = useSelector((state) => state.editListings);
-
-  console.log(editcoordinates);
 
   const initialListingFormData = useSelector((state) => state.editListings);
 
   const { categoryList_data } = useSelector((state) => state.CategoryList);
-  const { categoryQuestions_data } = useSelector(
+  const { categoryQuestions_data, categoryQuestions_loading } = useSelector(
     (state) => state.CategoryQuestions
   );
   const { fileImage, fileLoading, fileError } = useSelector(
@@ -166,8 +168,8 @@ const EditListings = ({
 
   const canNavigate = () => {
     return (
-      editcategoryQusetions.length > 0 &&
-      editcategoryQusetions.every(
+      editcategoryQuestions.length > 0 &&
+      editcategoryQuestions.every(
         (item) => item.answer && item.answer.length > 0
       )
     );
@@ -194,7 +196,11 @@ const EditListings = ({
     Keyboard.dismiss();
 
     switch (true) {
-      case !notEmptyIsValid(editName, editDescription, editadvanceAmount):
+      case !notEmptyIsValid(
+        editName,
+        editDescription,
+        editadvanceAmount?.toString()
+      ):
         showToast("Please fill the form");
         nextstep = false;
         break;
@@ -302,6 +308,9 @@ const EditListings = ({
   const renderAttribute = ({ item }) => {
     switch (item.type) {
       case "input":
+        const filteredItem = editcategoryQuestions.find(
+          (event) => event?.question === item?.name
+        );
         return (
           <View style={styles.ctgItemcont}>
             <Text style={[styles.categoryTxt, { marginBottom: 10 }]}>
@@ -311,6 +320,7 @@ const EditListings = ({
               <TextInput
                 style={[styles.placeHolderText]}
                 placeholder="Type here"
+                value={filteredItem?.answer?.[0]}
                 onChangeText={(answer) =>
                   handleAnswerChange(item.name, answer, "input")
                 }
@@ -326,7 +336,7 @@ const EditListings = ({
             <FlatList
               data={item.options}
               renderItem={({ item: option }) => {
-                const isChecked = editcategoryQusetions.some((item) =>
+                const isChecked = editcategoryQuestions.some((item) =>
                   item.answer.includes(option)
                 );
 
@@ -334,6 +344,7 @@ const EditListings = ({
                   <Checkbox.Item
                     label={option}
                     labelStyle={styles.categoryButtonTxt}
+                    color={COLORS.primary}
                     status={isChecked ? "checked" : "unchecked"}
                     onPress={() =>
                       handleAnswerChange(item.name, option, "checkbox")
@@ -352,7 +363,7 @@ const EditListings = ({
             <FlatList
               data={item.options}
               renderItem={({ item: option }) => {
-                const isChecked = editcategoryQusetions.some((item) =>
+                const isChecked = editcategoryQuestions.some((item) =>
                   item.answer.includes(option)
                 );
 
@@ -361,6 +372,7 @@ const EditListings = ({
                     label={option}
                     value={option}
                     labelStyle={styles.categoryButtonTxt}
+                    color={COLORS.primary}
                     status={isChecked ? "checked" : "unchecked"}
                     onPress={() =>
                       handleAnswerChange(item.name, option, "select")
@@ -568,6 +580,27 @@ const EditListings = ({
           <Text style={styles.buttonTxt}>Add</Text>
         </TouchableOpacity>
 
+        <Text style={styles.labelTxt}>Event Types</Text>
+        <MultiSelect
+          style={styles.dropdown}
+          placeholderStyle={styles.placeholderStyle}
+          selectedTextStyle={styles.selectedTextStyle}
+          inputSearchStyle={styles.inputSearchStyle}
+          iconStyle={styles.iconStyle}
+          search
+          data={eventTypes_data}
+          labelField="name"
+          valueField="_id"
+          placeholder="Select Events"
+          searchPlaceholder="Search..."
+          value={editeventType}
+          onChange={(item) => {
+            dispatch(editupdateEventtypes(item));
+          }}
+          selectedStyle={styles.selectedStyle}
+          inside={true}
+        />
+
         <Text style={styles.labelTxt}>Amenities</Text>
 
         <Seperator height={Display.setHeight(1)} />
@@ -606,12 +639,16 @@ const EditListings = ({
 
         <View style={styles.divider} />
 
-        <FlatList
-          scrollEnabled={false}
-          data={categoryQuestions_data}
-          renderItem={renderAttribute}
-          keyExtractor={(item) => item._id}
-        />
+        {categoryQuestions_loading ? (
+          <EmptyStateMessage onLoading={categoryQuestions_loading} />
+        ) : (
+          <FlatList
+            scrollEnabled={false}
+            data={categoryQuestions_data}
+            renderItem={renderAttribute}
+            keyExtractor={(item) => item._id}
+          />
+        )}
 
         <Seperator height={Display.setHeight(3)} />
 
@@ -846,6 +883,9 @@ const styles = StyleSheet.create({
     borderRadius: 5,
     alignItems: "center",
     backgroundColor: "white",
+  },
+  selectedStyle: {
+    borderRadius: 6,
   },
 });
 

@@ -52,26 +52,28 @@ const Description = ({ navigation }) => {
 
   const renderSlots = ({ item, index }) => {
     return (
-      <View style={[styles.slotCont]}>
+      <View style={styles.boxSlotCont}>
         <FlatList
-          horizontal
+          numColumns={2}
           data={item?.day}
           renderItem={({ item: day, index }) => (
-            <Text style={styles.dayTxt}>{day}</Text>
+            <View style={styles.boxSubCont}>
+              <Text style={styles.dayTxt}>{day}</Text>
+            </View>
           )}
         />
-
+        <View style={styles.slotDivider} />
         <FlatList
-          horizontal
           data={item?.intervals}
           renderItem={({ item: intervals, index }) => (
-            <View style={{ alignItems: "center" }}>
-              <Text style={styles.dayTxt}>
+            <View style={styles.timeSlotCont}>
+              <Text style={styles.slotTxt}>
                 {intervals?.totalSlots
                   ? `total slots : ${intervals?.totalSlots}`
                   : `${intervals?.start} - ${intervals?.end}`}
+                {" : "}
+                <Text style={styles.slothoverTxt}>₹{intervals?.price} </Text>
               </Text>
-              <Text style={styles.dayTxt}>₹{intervals?.price}</Text>
             </View>
           )}
         />
@@ -79,7 +81,7 @@ const Description = ({ navigation }) => {
     );
   };
 
-  const renderAmenties = ({ item, index }) => {
+  const renderamenities = ({ item, index }) => {
     return (
       <View
         style={[
@@ -89,25 +91,6 @@ const Description = ({ navigation }) => {
       >
         <Text style={styles.dayTxt}>{item}</Text>
       </View>
-    );
-  };
-
-  const renderDates = ({ item, index }) => {
-    return (
-      <FlatList
-        data={item?.removedDates}
-        keyExtractor={item.date}
-        renderItem={({ item, index }) => (
-          <View
-            style={[
-              styles.slotCont,
-              { paddingHorizontal: 20, borderRadius: 20 },
-            ]}
-          >
-            <Text style={styles.dayTxt}>{item.date}</Text>
-          </View>
-        )}
-      />
     );
   };
 
@@ -124,7 +107,7 @@ const Description = ({ navigation }) => {
       </View>
       <FlatList
         scrollEnabled={false}
-        data={ListingDetails_data?.categoryQusetions}
+        data={ListingDetails_data?.categoryQuestions}
         renderItem={renderItem}
         keyExtractor={(item) => item.question}
       />
@@ -163,7 +146,7 @@ const Description = ({ navigation }) => {
         <Text style={styles.catgTitleTxt}>Slots:</Text>
 
         <FlatList
-          horizontal
+          scrollEnabled={false}
           data={ListingDetails_data?.daysWithIntervals}
           renderItem={renderSlots}
         />
@@ -174,8 +157,8 @@ const Description = ({ navigation }) => {
 
         <FlatList
           horizontal
-          data={ListingDetails_data?.amentiesNames}
-          renderItem={renderAmenties}
+          data={ListingDetails_data?.amenitiesNames}
+          renderItem={renderamenities}
         />
       </View>
 
@@ -312,6 +295,40 @@ const styles = StyleSheet.create({
   deleteIcon: {
     width: 17,
     height: 17,
+  },
+  boxSlotCont: {
+    marginVertical: 10,
+    paddingVertical: 10,
+    paddingHorizontal: 15,
+    borderWidth: 1,
+    borderColor: "#EBEBEB",
+    borderRadius: 6,
+  },
+  boxSubCont: {
+    backgroundColor: COLORS.primary,
+    marginEnd: 10,
+    paddingHorizontal: 20,
+    paddingVertical: 8,
+    marginVertical: 5,
+    borderRadius: 20,
+  },
+  slotDivider: {
+    marginVertical: 15,
+    borderBottomWidth: 1,
+    borderColor: "#DEDEDE",
+  },
+  timeSlotCont: {
+    paddingHorizontal: 5,
+    paddingVertical: 5,
+  },
+  slotTxt: {
+    fontSize: 16,
+    fontFamily: FONTS.Poppins_500Medium,
+  },
+  slothoverTxt: {
+    fontSize: 16,
+    fontFamily: FONTS.Poppins_500Medium,
+    color: COLORS.primary,
   },
 });
 

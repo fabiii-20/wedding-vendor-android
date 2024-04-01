@@ -66,6 +66,7 @@ import AccountPage from "../components/Profiles/myAccount";
 import PaymentsHistory from "../components/Home/paymentHistory";
 import CalenderAgenda from "../components/Home/calenderAgenda";
 import BookingReports from "../components/Home/BookingReport";
+import MyTransactions from "../components/Profiles/myTransactions";
 
 MaterialIcons.loadFont();
 Ionicons.loadFont();
@@ -346,6 +347,19 @@ function MyTabs() {
               options={{
                 headerShown: true,
                 title: "Booking Report",
+                headerTitleAlign: "center",
+                headerStyle: { elevation: 20 },
+                headerTitleStyle: {
+                  fontFamily: FONTS.Poppins_700Bold,
+                },
+              }}
+            />
+            <Stack.Screen
+              name="MyTransactions"
+              component={MyTransactions}
+              options={{
+                headerShown: true,
+                title: "Transactions",
                 headerTitleAlign: "center",
                 headerStyle: { elevation: 20 },
                 headerTitleStyle: {

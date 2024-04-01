@@ -69,11 +69,12 @@ const ScheduleListing = ({ navigation }) => {
     links,
     amenities,
     categoryName,
-    categoryQusetions,
+    categoryQuestions,
     venueName,
     description,
     price,
     advanceAmount,
+    eventTypes,
   } = useSelector((state) => state.signupForm);
 
   const { fileImage } = useSelector((state) => state.fileManager);
@@ -92,33 +93,10 @@ const ScheduleListing = ({ navigation }) => {
     price: "",
   });
 
-  const [selectedSlots, setselectedslots] = useState({
-    totalSlots: "",
-  });
-
   const pickerRef = useRef();
 
   const { daysWithIntervals } = useSelector((state) => state.signupForm);
   const { FinalListing_loading } = useSelector((state) => state.createListings);
-
-  const generatedFormData = generateListingFormData(
-    venueName,
-    token?.user?._id,
-    categoryName?._id,
-    selectedItem,
-    daysWithIntervals,
-    description,
-    location?.formattedAddress,
-    Number(price),
-    Number(advanceAmount),
-    amenities,
-    fileImage,
-    links,
-    categoryQusetions,
-    location?.geometry?.location?.lat,
-    location?.geometry?.location?.lng,
-    selectedAddons
-  );
 
   const onChange = (event, selectedDate) => {
     const currentDate = selectedDate;
@@ -220,6 +198,26 @@ const ScheduleListing = ({ navigation }) => {
   };
 
   const handlePublishevent = async () => {
+    const generatedFormData = generateListingFormData(
+      venueName,
+      token?.user?._id,
+      categoryName?._id,
+      selectedItem,
+      daysWithIntervals,
+      description,
+      location?.formattedAddress,
+      Number(price),
+      Number(advanceAmount),
+      amenities,
+      fileImage,
+      links,
+      categoryQuestions,
+      location?.geometry?.location?.lat,
+      location?.geometry?.location?.lng,
+      selectedAddons,
+      eventTypes
+    );
+
     try {
       if (validateSchedule(daysWithIntervals)) {
         await dispatch(createFinalListingData(generatedFormData)).unwrap();
@@ -348,6 +346,7 @@ const ScheduleListing = ({ navigation }) => {
                   style={styles.placeHolderText}
                   value={selectedTime?.price?.toString()}
                   placeholder="Enter Price"
+                  keyboardType="numeric"
                   onChangeText={(text) =>
                     handleIntervalchanges("price", Number(text))
                   }

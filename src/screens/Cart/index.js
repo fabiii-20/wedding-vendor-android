@@ -21,6 +21,7 @@ import EmptyCart from "../../components/Common/emptyCart";
 import Generalstyles from "../../constants/Genstyles";
 import CartItems from "../../components/Cart/CartItem";
 import { deleteCartItems } from "../../store/cart/deleteCartItems";
+import { fetchListingDetails } from "../../store/listings/fetchListingDetails";
 
 const CartPage = ({ navigation }) => {
   const dispatch = useDispatch();
@@ -50,6 +51,17 @@ const CartPage = ({ navigation }) => {
     }
   };
 
+  const editcartItems = async (id) => {
+    try {
+      await dispatch(fetchListingDetails(id)).unwrap();
+      navigation.navigate("CalenderPage", {
+        path: "EditCart",
+      });
+    } catch (error) {
+      showToast({ msg: error, type: "danger" });
+    }
+  };
+
   const showToast = ({ msg, type }) => {
     toast.show(msg, {
       type: type,
@@ -62,6 +74,7 @@ const CartPage = ({ navigation }) => {
       <CartItems
         cartId={item?._id}
         listingName={item?.listingName}
+        listingID={item?.listingId}
         listingAddress={item?.listingAddress}
         selectedDate={item?.selectedDate}
         slots={item?.slots}
@@ -70,6 +83,7 @@ const CartPage = ({ navigation }) => {
         end={item?.end}
         price={item?.price}
         onDeletePress={() => updateCartItems(item?._id)}
+        onEditPress={() => editcartItems(item?.listingId)}
       />
     );
   };
