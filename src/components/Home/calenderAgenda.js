@@ -90,6 +90,7 @@ const CalenderAgenda = ({ navigation }) => {
           bookingNo: item?.bookingNumber,
           remainingAmount: event?.remainingAmount,
           customerPhone: item?.customerPhoneNo,
+          itemId: event?._id,
         });
       });
     });
@@ -110,7 +111,12 @@ const CalenderAgenda = ({ navigation }) => {
       <TouchableOpacity
         style={styles.item}
         activeOpacity={0.7}
-        onPress={() => navigation.navigate("BookingDetails", { id: item?.id })}
+        onPress={() =>
+          navigation.navigate("BookingDetails", {
+            id: item?.id,
+            ItemId: item?.itemId,
+          })
+        }
       >
         {item?.time && <Text style={styles.slotTxt}>{item.time}</Text>}
         <Text style={styles.listingTxt}>{item.name}</Text>

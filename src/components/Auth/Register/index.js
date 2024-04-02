@@ -21,7 +21,7 @@ import { useNavigation } from "@react-navigation/native";
 import SuccessCard from "../../Common/successCard";
 import { useDispatch, useSelector } from "react-redux";
 import { registerUpdateForms } from "../../../store/actions/registerActions";
-import { userRegister } from "../../../store/auth/authSlice";
+import { setIntro, userRegister } from "../../../store/auth/authSlice";
 import {
   emailIsValid,
   passwordIsValid,
@@ -46,7 +46,7 @@ const RegisterPage = () => {
     dispatch(registerUpdateForms(key, value));
   };
 
-  const onsubmitEvent = () => {
+  const onsubmitEvent = async () => {
     const formData = {
       name: name,
       type: "VENDOR",
@@ -56,6 +56,7 @@ const RegisterPage = () => {
       status: "ACTIVE",
     };
     dispatch(userRegister(formData));
+    dispatch(setIntro(true));
   };
 
   const handleOnNextEvent = () => {

@@ -20,21 +20,27 @@ import Display from "../../util/Display";
 import EmptyStateMessage from "../../components/Common/emptyData";
 import { createCartData } from "../../store/cart/createCart";
 import { StackActions } from "@react-navigation/native";
+import { fetchCartItems } from "../../store/cart/fetchCartItems";
+import { updateCartItems } from "../../store/cart/updateCart";
 
 const AddonsPage = ({
   navigation,
   route: {
-    params: { selectedItem, path },
+    params: { selectedItem, path, cartId },
   },
 }) => {
   const toast = useToast();
   const dispatch = useDispatch();
+
+  console.log("from addons-->", cartId);
 
   const { ListingDetails_data } = useSelector((state) => state.ListingDetails);
 
   const { CreateCart_data, CreateCart_loading } = useSelector(
     (state) => state.createCart
   );
+  const { CartItems_loading } = useSelector((state) => state.CartItems);
+  const { updateCart_loading } = useSelector((state) => state.updateCartItems);
 
   const { _id, addOns, slotType } = ListingDetails_data;
 
@@ -93,9 +99,42 @@ const AddonsPage = ({
 
     try {
       await dispatch(createCartData(formData)).unwrap();
+
       const popAction = StackActions.pop(2);
       navigation.dispatch(popAction);
       showToast({ msg: "Listing Added to Cart Sucessfully", type: "success" });
+    } catch (rejectedValueOrSerializedError) {
+      showToast({ msg: rejectedValueOrSerializedError, type: "danger" });
+    }
+  };
+
+  const updateCartevent = async () => {
+    const toogleForm =
+      slotType === "Time"
+        ? {
+            selectedDate: selectedItem?.date,
+            slotNo: selectedItem?.intervals?.slotNo,
+            start: selectedItem?.intervals?.start,
+            end: selectedItem?.intervals?.end,
+          }
+        : {
+            selectedDate: selectedItem?.date,
+            slots: 1,
+          };
+
+    const formData = {
+      addOns: checked,
+      ...toogleForm,
+    };
+
+    try {
+      await dispatch(
+        updateCartItems({ id: cartId, formData: formData })
+      ).unwrap();
+      await dispatch(fetchCartItems()).unwrap();
+      const popAction = StackActions.pop(2);
+      navigation.dispatch(popAction);
+      showToast({ msg: "Updated Cart Sucessfully", type: "success" });
     } catch (rejectedValueOrSerializedError) {
       showToast({ msg: rejectedValueOrSerializedError, type: "danger" });
     }
@@ -158,8 +197,12 @@ const AddonsPage = ({
               <Text style={styles.buttonTxt}>Add to cart</Text>
             </TouchableOpacity>
           ) : (
-            <TouchableOpacity activeOpacity={0.7} style={styles.buttoncont}>
-              {CreateCart_loading && (
+            <TouchableOpacity
+              activeOpacity={0.7}
+              style={styles.buttoncont}
+              onPress={updateCartevent}
+            >
+              {(CartItems_loading || updateCart_loading) && (
                 <ActivityIndicator
                   size="small"
                   animating={true}
@@ -246,7 +289,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "center",
     alignItems: "center",
-    marginHorizontal: 20,
+    marginHorizontal: 5,
     marginVertical: 10,
     gap: 10,
   },
@@ -266,7 +309,7 @@ const styles = StyleSheet.create({
   buttoncont2: {
     // flex: 1,
     paddingVertical: 10,
-    paddingHorizontal: 20,
+    paddingHorizontal: 30,
     borderRadius: 6,
     borderWidth: 1,
     borderColor: COLORS.primary,

@@ -7,7 +7,7 @@ bookingsService.fetchbookings = async (status, filters, page) => {
   const { data } = await axiosInstance.get(url, {
     params: {
       page: page,
-      limit: 5,
+      limit: page ? 5 : null,
       bookingStatus: status,
       ...filters,
     },
@@ -15,9 +15,13 @@ bookingsService.fetchbookings = async (status, filters, page) => {
   return data;
 };
 
-bookingsService.fetchbookingsDetails = async (id) => {
-  const url = `/booking/${id}`;
-  const { data } = await axiosInstance.get(url);
+bookingsService.fetchbookingsDetails = async (id, itemId) => {
+  const url = `/booking/${id}/item`;
+  const { data } = await axiosInstance.get(url, {
+    params: {
+      itemId: itemId,
+    },
+  });
   return data;
 };
 
@@ -34,6 +38,12 @@ bookingsService.fetchbookingsReports = async (fromDate) => {
       ...fromDate,
     },
   });
+  return data;
+};
+
+bookingsService.updateBookingStatus = async (id, formData) => {
+  const url = `/booking/${id}/updateStatus/admin-vendor`;
+  const { data } = await axiosInstance.patch(url, formData);
   return data;
 };
 

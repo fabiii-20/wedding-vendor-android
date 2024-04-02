@@ -17,7 +17,7 @@ import { useState } from "react";
 import { Display, Seperator } from "../../../util";
 import { Checkbox } from "react-native-paper";
 import { useNavigation } from "@react-navigation/native";
-import { userLoginwithId } from "../../../store/auth/authSlice";
+import { setIntro, userLoginwithId } from "../../../store/auth/authSlice";
 import { useDispatch, useSelector } from "react-redux";
 
 const LoginWithID = () => {
@@ -37,8 +37,8 @@ const LoginWithID = () => {
   };
 
   const onsubmitEvent = () => {
-    // console.log(formData);
     dispatch(userLoginwithId(formData));
+    dispatch(setIntro(false));
   };
 
   return (

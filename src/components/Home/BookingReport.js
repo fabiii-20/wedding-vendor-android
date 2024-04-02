@@ -24,6 +24,7 @@ import ActivityLoader from "../../components/Common/ActivityLoader";
 import Generalstyles from "../../constants/Genstyles";
 import { FetchBookingsData } from "../../store/bookings/bookings";
 import EmptyStateMessage from "../Common/emptyData";
+import { Poppins_600SemiBold } from "@expo-google-fonts/poppins";
 
 const BookingReports = ({
   navigation,
@@ -143,14 +144,20 @@ const BookingReports = ({
     );
   };
 
-  const renderItems = ({ item, index }) => {
+  const renderBookings = ({ item, bookingItem }) => {
     return (
       <TouchableOpacity
         style={styles.subCont}
         activeOpacity={0.7}
-        onPress={() => navigation.navigate("BookingDetails", { id: item?._id })}
+        onPress={() =>
+          navigation.navigate("BookingDetails", {
+            id: item?._id,
+            ItemId: bookingItem?._id,
+          })
+        }
       >
         <View style={styles.flexCont}>
+          <Text style={styles.labelTxt}>{bookingItem?.listingName}</Text>
           <Text style={styles.nameTxt}>Booking Id : {item?.bookingNumber}</Text>
           <Text style={styles.nameTxt}>
             Name : <Text style={styles.namehoverTxt}>{item?.customerName}</Text>
@@ -178,6 +185,18 @@ const BookingReports = ({
           <Entypo name="chevron-right" size={24} color="black" />
         </View>
       </TouchableOpacity>
+    );
+  };
+
+  const renderItems = ({ item, index }) => {
+    return (
+      <FlatList
+        data={item?.items}
+        renderItem={({ item: bookingItem }) =>
+          renderBookings({ bookingItem, item })
+        }
+        keyExtractor={(item) => item?._id}
+      />
     );
   };
 

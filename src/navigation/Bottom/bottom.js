@@ -16,6 +16,7 @@ import ListingsPage from "../../screens/Listings";
 import BookingsPage from "../../screens/Bookings";
 import Home from "../../screens/Home";
 import { HeaderLeft } from "../../components/Common/homeHeader";
+import { useSelector } from "react-redux";
 
 function MyTabBar({ state, descriptors, navigation }) {
   return (
@@ -94,12 +95,14 @@ function MyTabBar({ state, descriptors, navigation }) {
 
 const Tab = createBottomTabNavigator();
 
-export default function Bottomtabs() {
+export default function Bottomtabs({ navigation }) {
+  const { isIntro } = useSelector((state) => state.auth);
+
   return (
     <>
       <StatusBar barStyle="dark-content" backgroundColor="white" translucent />
       <Tab.Navigator
-        initialRouteName="Listings"
+        initialRouteName={isIntro ? "Listings" : "Home"}
         tabBar={(props) => <MyTabBar {...props} />}
         screenOptions={{
           headerStyle: {
@@ -127,7 +130,10 @@ export default function Bottomtabs() {
             headerTitle: "",
 
             headerRight: () => (
-              <HeaderLeft onPress={() => console.log("prese")} />
+              <HeaderLeft
+                onProfilePress={() => navigation.navigate("Profile")}
+                onNotifyPress={() => console.log("notify pressed")}
+              />
             ),
             tabBarLabel: "Home",
             tabBarIcon: ({ focused }) =>

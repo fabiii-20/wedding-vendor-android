@@ -16,6 +16,7 @@ import PropTypes from "prop-types";
 import { COLORS, FONTS, images } from "../../../constants";
 import dayjs from "dayjs";
 import React from "react";
+import { useNavigation } from "@react-navigation/native";
 
 const CardBookings = ({
   Listings,
@@ -25,8 +26,10 @@ const CardBookings = ({
   customerName,
   customerEmail,
   customerPhone,
-  onPress,
+  bookingID,
 }) => {
+  const navigation = useNavigation();
+
   const openDailer = async (number) => {
     await Linking.openURL(`tel:${number}`);
   };
@@ -88,11 +91,16 @@ const CardBookings = ({
                 style={styles.phoneimg}
                 resizeMode="contain"
               />
-              <Text style={styles.buttonTxt}>{customerPhone}</Text>
+              <Text style={styles.buttonTxt}>Contact</Text>
             </TouchableOpacity>
             <TouchableOpacity
               style={styles.buttonsubCont}
-              onPress={onPress}
+              onPress={() =>
+                navigation.navigate("BookingDetails", {
+                  id: bookingID,
+                  ItemId: item?._id,
+                })
+              }
               activeOpacity={0.8}
             >
               <Text style={styles.buttonTxt}>Details</Text>
@@ -117,14 +125,13 @@ const CardBookings = ({
 const styles = StyleSheet.create({
   container: {
     marginHorizontal: 10,
-    marginVertical: 10,
   },
 
   subCont: {
     borderWidth: 1,
     borderColor: "#EBEBEB",
     marginVertical: 10,
-    borderRadius: 5,
+    borderRadius: 12,
     marginHorizontal: 10,
     gap: 10,
   },
@@ -141,14 +148,17 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     marginVertical: 5,
+
     gap: 10,
   },
   buttonsubCont: {
+    flex: 1,
     backgroundColor: COLORS.primary,
     borderWidth: 1,
     borderColor: COLORS.primary,
-    paddingVertical: 10,
-    paddingHorizontal: 35,
+    paddingHorizontal: 20,
+    paddingVertical: 8,
+
     alignItems: "center",
     borderRadius: 20,
   },
@@ -158,11 +168,12 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: "#14C61B",
     backgroundColor: "#14C61B",
-    // marginHorizontal: 10,
-    paddingVertical: 10,
     paddingHorizontal: 20,
+    paddingVertical: 8,
+
     alignItems: "center",
-    gap: 5,
+    justifyContent: "center",
+    gap: 10,
     borderRadius: 20,
   },
   buttonTxt: {
@@ -176,7 +187,7 @@ const styles = StyleSheet.create({
   },
 
   customerCont: {
-    gap: 10,
+    gap: 7,
     borderTopWidth: 1,
     paddingHorizontal: 20,
     paddingVertical: 10,
@@ -184,8 +195,8 @@ const styles = StyleSheet.create({
     borderColor: "#B6B6B6",
     borderStyle: "dashed",
   },
-  customerSubcont: { flexDirection: "row" },
-  thumbnailImg: { width: 120, height: 110 },
+  customerSubcont: { flexDirection: "row", marginTop: 10, marginStart: 10 },
+  thumbnailImg: { width: 120, height: 110, borderRadius: 6 },
   detailsCont: {
     flex: 1,
     marginHorizontal: 10,
@@ -195,10 +206,14 @@ const styles = StyleSheet.create({
 });
 
 CardBookings.propTypes = {
-  // Listings: PropTypes.object,
+  Listings: PropTypes.array,
   createdDate: PropTypes.string,
   bookingNumber: PropTypes.string,
   advanceTotal: PropTypes.PropTypes.string,
+  customerName: PropTypes.string,
+  customerEmail: PropTypes.string,
+  customerPhone: PropTypes.string,
+  bookingID: PropTypes.string,
 };
 
 export default React.memo(CardBookings);

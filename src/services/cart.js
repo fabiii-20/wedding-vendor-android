@@ -20,4 +20,18 @@ cartService.DeleteCartItems = async (id) => {
   return data;
 };
 
+cartService.UpdateCartItems = async (id, formData) => {
+  const url = `/cart/${id}/update`;
+  const { data } = await axiosInstance.put(url, formData);
+
+  return data;
+};
+
+cartService.ClearAllCartItems = async () => {
+  const url = `/cart/delete/all`;
+  const { data } = await axiosInstance.delete(url);
+
+  return data;
+};
+
 export default cartService;

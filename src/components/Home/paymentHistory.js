@@ -70,6 +70,18 @@ const PaymentHistory = ({
     setPage(1);
   };
 
+  const formatPrice = (price) => {
+    if (price >= 10000000) {
+      return `₹${(price / 10000000).toFixed(2)}Cr`;
+    } else if (price >= 100000) {
+      return `₹${(price / 100000).toFixed(2)}L`;
+    } else if (price >= 1000) {
+      return `₹${(price / 1000).toFixed(2)}K`;
+    } else {
+      return `₹${price}`;
+    }
+  };
+
   const renderHeader = () => {
     return (
       <View>
@@ -94,7 +106,7 @@ const PaymentHistory = ({
                 <Feather name="arrow-right" size={24} color="black" />
               </View>
               <Text style={styles.reportTxt2}>
-                {BookingReports_data?.totalReceivedPayment}
+                {formatPrice(BookingReports_data?.totalReceivedPayment)}
               </Text>
             </View>
           </TouchableOpacity>
@@ -105,7 +117,7 @@ const PaymentHistory = ({
                 <Feather name="arrow-right" size={24} color="black" />
               </TouchableOpacity>
               <Text style={styles.reportTxt2}>
-                {BookingReports_data?.totalPendingPayment}
+                {formatPrice(BookingReports_data?.totalPendingPayment)}
               </Text>
             </View>
           </View>

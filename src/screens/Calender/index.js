@@ -20,7 +20,7 @@ import EmptyStateMessage from "../../components/Common/emptyData";
 const CalendarComponent = ({
   navigation,
   route: {
-    params: { path },
+    params: { path, cartId },
   },
 }) => {
   const toast = useToast();
@@ -142,6 +142,7 @@ const CalendarComponent = ({
               }
             : checked,
         path: path,
+        cartId: cartId,
       });
     } else {
       toast.show("Invalid Selection", {

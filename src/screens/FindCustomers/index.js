@@ -45,14 +45,14 @@ const SearchCustomer = ({
     } else {
       try {
         const originalPromiseResult = await dispatch(
-          fetchCustomers(searchQuery)
+          fetchCustomers(`+91${searchQuery}`)
         ).unwrap();
 
         navigation.navigate("Checkout", {
-          name: originalPromiseResult[0]?.name,
-          email: originalPromiseResult[0]?.email,
-          phone: originalPromiseResult[0]?.phoneNo,
-          customerId: originalPromiseResult[0]?._id,
+          name: originalPromiseResult?.name,
+          email: originalPromiseResult?.email,
+          phone: originalPromiseResult?.phoneNo,
+          customerId: originalPromiseResult?._id,
           totalPrice: totalPrice,
         });
       } catch (rejectedValueOrSerializedError) {

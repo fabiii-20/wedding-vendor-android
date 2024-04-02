@@ -40,22 +40,36 @@ const BookingConfirmed = ({ filteronPress }) => {
   );
   const [refreshing, setRefreshing] = useState(false);
 
+  const { tabName, fromDate, toDate, listingId } = useSelector(
+    (state) => state.filtersBookings
+  );
+
+  const filters = {
+    fromDate: fromDate,
+    toDate: toDate,
+    listingId: listingId,
+  };
+
   useFocusEffect(
     useCallback(() => {
       setIsLoading(true);
       dispatch(FilterBookingsUpdateForms("tabName", route?.name));
-      dispatch(FetchBookingsData({ status: "Confirmed" })).then(() =>
-        setIsLoading(false)
-      );
+      dispatch(
+        FetchBookingsData({ status: "Confirmed", refreshing: true })
+      ).then(() => setIsLoading(false));
     }, [])
   );
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
-    dispatch(FetchBookingsData({ status: "Confirmed" })).then(() =>
-      setRefreshing(false)
-    );
-  }, [refreshing]);
+    dispatch(
+      FetchBookingsData({
+        status: "Confirmed",
+        refreshing: true,
+        filters: filters,
+      })
+    ).then(() => setRefreshing(false));
+  }, [refreshing, filters]);
 
   const renderItems = ({ item, index }) => {
     return (
@@ -66,7 +80,8 @@ const BookingConfirmed = ({ filteronPress }) => {
         customerName={item?.customerName}
         customerEmail={item?.customerEmail}
         customerPhone={item?.customerPhoneNo}
-        onPress={() => navigation.navigate("BookingDetails", { id: item?._id })}
+        bookingID={item?._id}
+        // onPress={() => navigation.navigate("BookingDetails", { id: item?._id })}
       />
     );
   };

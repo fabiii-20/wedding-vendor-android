@@ -21,17 +21,35 @@ import { FetchBookingsData } from "../../../store/bookings/bookings";
 import EmptyStateMessage from "../../Common/emptyData";
 import CardBookings from "../CardBookings/cardBookings";
 import Generalstyles from "../../../constants/Genstyles";
-import { useFocusEffect, useRoute } from "@react-navigation/native";
+import {
+  useFocusEffect,
+  useNavigation,
+  useRoute,
+} from "@react-navigation/native";
 import ActivityLoader from "../../Common/ActivityLoader";
-import { FilterBookingsUpdateForms } from "../../../store/actions/BookingActions/BookingActions";
+import {
+  FilterBookingsClearForms,
+  FilterBookingsUpdateForms,
+} from "../../../store/actions/BookingActions/BookingActions";
 
 const BookingPendings = ({ filteronPress }) => {
   const dispatch = useDispatch();
   const route = useRoute();
+  const navigation = useNavigation();
 
   const { Bookings_data, Bookings_loading, Bookings_error } = useSelector(
     (state) => state.BookingsList
   );
+  const { tabName, fromDate, toDate, listingId } = useSelector(
+    (state) => state.filtersBookings
+  );
+
+  const filters = {
+    fromDate: fromDate,
+    toDate: toDate,
+    listingId: listingId,
+  };
+
   const [isLoading, setIsLoading] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
 
@@ -39,18 +57,21 @@ const BookingPendings = ({ filteronPress }) => {
     useCallback(() => {
       setIsLoading(true);
       dispatch(FilterBookingsUpdateForms("tabName", route?.name));
-      dispatch(FetchBookingsData({ status: "Pending" })).then(() =>
-        setIsLoading(false)
+      dispatch(FetchBookingsData({ status: "Pending", refreshing: true })).then(
+        () => setIsLoading(false)
       );
     }, [])
   );
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
-    dispatch(FetchBookingsData({ status: "Pending" })).then(() =>
-      setRefreshing(false)
-    );
-  }, [refreshing]);
+    dispatch(
+      FetchBookingsData({
+        status: "Pending",
+        filters: filters,
+      })
+    ).then(() => setRefreshing(false));
+  }, [refreshing, filters]);
 
   const renderItems = ({ item, index }) => {
     return (
@@ -61,6 +82,7 @@ const BookingPendings = ({ filteronPress }) => {
         customerName={item?.customerName}
         customerEmail={item?.customerEmail}
         customerPhone={item?.customerPhoneNo}
+        bookingID={item?._id}
       />
     );
   };

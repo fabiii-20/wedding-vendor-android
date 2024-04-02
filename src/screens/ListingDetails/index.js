@@ -193,6 +193,7 @@ const ListingDetails = ({
         onPress={() =>
           navigation.navigate("CalenderPage", {
             path: "Listings",
+            cartId: null,
           })
         }
       >

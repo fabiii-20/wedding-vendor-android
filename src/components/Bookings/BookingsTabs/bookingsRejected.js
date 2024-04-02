@@ -35,22 +35,36 @@ const BookingRejected = ({ filteronPress }) => {
   const [isLoading, setIsLoading] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
 
+  const { tabName, fromDate, toDate, listingId } = useSelector(
+    (state) => state.filtersBookings
+  );
+
+  const filters = {
+    fromDate: fromDate,
+    toDate: toDate,
+    listingId: listingId,
+  };
+
   useFocusEffect(
     useCallback(() => {
       setIsLoading(true);
       dispatch(FilterBookingsUpdateForms("tabName", route?.name));
-      dispatch(FetchBookingsData({ status: "Rejected" })).then(() =>
-        setIsLoading(false)
-      );
+      dispatch(
+        FetchBookingsData({ status: "Rejected", refreshing: true })
+      ).then(() => setIsLoading(false));
     }, [])
   );
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
-    dispatch(FetchBookingsData({ status: "Rejected" })).then(() =>
-      setRefreshing(false)
-    );
-  }, [refreshing]);
+    dispatch(
+      FetchBookingsData({
+        status: "Rejected",
+        refreshing: true,
+        filters: filters,
+      })
+    ).then(() => setRefreshing(false));
+  }, [refreshing, filters]);
 
   const renderItems = ({ item, index }) => {
     return (
@@ -61,7 +75,7 @@ const BookingRejected = ({ filteronPress }) => {
         customerName={item?.customerName}
         customerEmail={item?.customerEmail}
         customerPhone={item?.customerPhoneNo}
-        onPress={() => console.log("yes preseed")}
+        bookingID={item?._id}
       />
     );
   };

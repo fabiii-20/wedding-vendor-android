@@ -20,6 +20,7 @@ import { Dropdown } from "react-native-element-dropdown";
 
 import dayjs from "dayjs";
 import { FilterBookingsUpdateForms } from "../../../store/actions/BookingActions/BookingActions";
+import { Ionicons } from "@expo/vector-icons";
 
 const BookingFilters = () => {
   const dispatch = useDispatch();
@@ -63,6 +64,7 @@ const BookingFilters = () => {
             <Text style={styles.placeHolderText}>
               {fromDate ? fromDate : "Select Date"}
             </Text>
+            <Ionicons name="calendar" size={22} color="#666464" />
           </Pressable>
         </View>
         <View style={styles.boxCont}>
@@ -74,11 +76,12 @@ const BookingFilters = () => {
             <Text style={styles.placeHolderText}>
               {toDate ? toDate : "Select Date"}
             </Text>
+            <Ionicons name="calendar" size={22} color="#666464" />
           </Pressable>
         </View>
       </View>
-      <View style={{ marginHorizontal: 20, marginTop: 10 }}>
-        <Text style={styles.FilterlabelTxt}>Category</Text>
+      <View style={{ marginHorizontal: 5, marginTop: 10 }}>
+        <Text style={styles.FilterlabelTxt}>Listings</Text>
         <Dropdown
           style={[styles.dropdown]}
           placeholderStyle={styles.pickerHolderText}
@@ -129,6 +132,7 @@ const styles = StyleSheet.create({
     marginTop: 25,
     marginVertical: 20,
     marginHorizontal: 5,
+    gap: 20,
     flexDirection: "row",
     alignItems: "center",
   },
@@ -142,14 +146,15 @@ const styles = StyleSheet.create({
   },
   boxCont: {
     flex: 1,
-    marginHorizontal: 15,
   },
   searchContainer: {
+    flexDirection: "row",
     borderWidth: 1,
     borderColor: "#A1A1A1",
     paddingVertical: 10,
     borderRadius: 5,
     alignItems: "center",
+    justifyContent: "space-around",
     backgroundColor: "white",
   },
   placeHolderText: {

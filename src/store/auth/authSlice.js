@@ -58,8 +58,13 @@ export const authSlice = createSlice({
     isLoading: false,
     isAuthLoading: false,
     authError: null,
+    isIntro: false,
   },
-  reducers: {},
+  reducers: {
+    setIntro(state, action) {
+      state.isIntro = action.payload;
+    },
+  },
   extraReducers: (builder) => {
     builder
       .addCase(getTokenFromAsyncStorage.pending, (state) => {
@@ -102,21 +107,9 @@ export const authSlice = createSlice({
         state.authError = action.payload;
         state.isLoading = false;
       });
-
-    //   .addCase(logout.pending, (state) => {
-    //     state.isLoading = true;
-    //   })
-    //   .addCase(logout.fulfilled, (state) => {
-    //     state.token = null;
-    //     state.isAuthenticated = false;
-    //     state.isLoading = false;
-    //   })
-    //   .addCase(logout.rejected, (state, action) => {
-    //     state.authError = action.error.message;
-    //     state.isLoading = false;
-    //   });
-    //
   },
 });
+
+export const { setIntro } = authSlice.actions;
 
 export default authSlice.reducer;

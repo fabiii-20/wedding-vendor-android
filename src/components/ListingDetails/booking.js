@@ -30,7 +30,7 @@ const BookingPage = () => {
 
   const navigation = useNavigation();
 
-  const renderItems = ({ item, index }) => {
+  const renderBookings = ({ item, bookingItem }) => {
     return (
       <View style={styles.subCont}>
         <Text style={styles.nameTxt}>Booking Id : {item?.bookingNumber}</Text>
@@ -55,7 +55,10 @@ const BookingPage = () => {
           <Pressable
             style={styles.buttonsubCont}
             onPress={() =>
-              navigation.navigate("BookingDetails", { id: item?._id })
+              navigation.navigate("BookingDetails", {
+                id: item?._id,
+                ItemId: bookingItem?._id,
+              })
             }
           >
             <Text style={styles.buttonTxt}>Details</Text>
@@ -73,6 +76,18 @@ const BookingPage = () => {
           </Pressable>
         </View>
       </View>
+    );
+  };
+
+  const renderItems = ({ item, index }) => {
+    return (
+      <FlatList
+        data={item?.items}
+        renderItem={({ item: bookingItem }) =>
+          renderBookings({ bookingItem, item })
+        }
+        keyExtractor={(item) => item?._id}
+      />
     );
   };
 

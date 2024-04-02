@@ -12,7 +12,7 @@ const CardBookingsDetails = ({
   ListingsDate,
   createdDate,
   bookingNumber,
-  onPress,
+
   advanceAmount,
 }) => {
   return (
@@ -46,13 +46,6 @@ const CardBookingsDetails = ({
           </Text>
         </Text>
       </View>
-      <TouchableOpacity
-        style={styles.paymentButton}
-        activeOpacity={0.7}
-        onPress={onPress}
-      >
-        <Text style={styles.paymentButtonTxt}>Add Payment</Text>
-      </TouchableOpacity>
     </View>
   );
 };
@@ -60,13 +53,9 @@ const CardBookingsDetails = ({
 const styles = StyleSheet.create({
   container: {
     marginVertical: 10,
-    borderWidth: 1,
-    borderColor: "#EBEBEB",
-    marginVertical: 10,
-    borderRadius: 5,
-    marginHorizontal: 10,
+    marginHorizontal: 15,
   },
-  thumbnailImg: { width: "100%", height: 210 },
+  thumbnailImg: { width: "100%", height: 220, borderRadius: 16 },
 
   nameTxt: {
     fontFamily: FONTS.Poppins_500Medium,
@@ -76,9 +65,13 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.Poppins_500Medium,
   },
   subCont: {
-    marginHorizontal: 20,
     marginTop: 15,
-    gap: 5,
+    paddingVertical: 20,
+    paddingHorizontal: 20,
+    borderWidth: 1,
+    borderColor: "#EBEBEB",
+    borderRadius: 16,
+    gap: 8,
   },
 
   buttonCont: {
@@ -126,20 +119,6 @@ const styles = StyleSheet.create({
     marginHorizontal: 10,
     marginVertical: 5,
     gap: 5,
-  },
-  paymentButton: {
-    marginVertical: 15,
-    backgroundColor: COLORS.primary,
-    paddingVertical: 10,
-    paddingHorizontal: 40,
-    alignItems: "center",
-    alignSelf: "center",
-    borderRadius: 10,
-  },
-  paymentButtonTxt: {
-    color: "white",
-    fontFamily: FONTS.Poppins_600SemiBold,
-    fontSize: 16,
   },
 });
 

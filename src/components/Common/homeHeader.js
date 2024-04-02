@@ -2,17 +2,21 @@ import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
 import React from "react";
 import { TouchableOpacity, Image, View, StyleSheet } from "react-native";
 
-export const HeaderLeft = ({ onPress }) => {
+export const HeaderLeft = ({ onProfilePress, onNotifyPress }) => {
   return (
     <View style={styles.headerSubCont}>
       <TouchableOpacity
         activeOpacity={0.8}
         style={styles.iconCont}
-        onPress={onPress}
+        onPress={onNotifyPress}
       >
         <Ionicons name="notifications" size={20} color="#535353" />
       </TouchableOpacity>
-      <TouchableOpacity activeOpacity={0.8} style={styles.iconCont}>
+      <TouchableOpacity
+        activeOpacity={0.8}
+        style={styles.iconCont}
+        onPress={onProfilePress}
+      >
         <MaterialCommunityIcons name="account" size={24} color="#535353" />
       </TouchableOpacity>
     </View>

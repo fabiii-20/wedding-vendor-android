@@ -86,7 +86,9 @@ const BookingsPage = ({ navigation }) => {
           setapplyButton(false);
         })
         .catch((rejectedValueOrSerializedError) => {
+          bottomSheetRef.current?.close();
           showToast({ msg: rejectedValueOrSerializedError, type: "danger" });
+          setapplyButton(false);
         });
     } else {
       // Do something if no filter is selected
@@ -114,6 +116,7 @@ const BookingsPage = ({ navigation }) => {
       })
       .catch((rejectedValueOrSerializedError) => {
         showToast({ msg: rejectedValueOrSerializedError, type: "danger" });
+        setclearButton(false);
       });
   };
 
@@ -142,6 +145,16 @@ const BookingsPage = ({ navigation }) => {
           <BookingFilters />
           <View style={styles.buttonCont}>
             <TouchableOpacity
+              style={styles.buttonsubCont}
+              activeOpacity={0.7}
+              onPress={handleapplyFilters}
+            >
+              {Bookings_loading && applyButton && (
+                <ActivityIndicator size="small" color="white" />
+              )}
+              <Text style={styles.buttonTxt}>Apply Filter</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
               style={styles.buttonsubCont2}
               activeOpacity={0.7}
               onPress={handleresetFilters}
@@ -152,16 +165,6 @@ const BookingsPage = ({ navigation }) => {
               <Text style={[styles.buttonTxt, { color: COLORS.primary }]}>
                 Reset
               </Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={styles.buttonsubCont}
-              activeOpacity={0.7}
-              onPress={handleapplyFilters}
-            >
-              {Bookings_loading && applyButton && (
-                <ActivityIndicator size="small" color="white" />
-              )}
-              <Text style={styles.buttonTxt}>Apply Filter</Text>
             </TouchableOpacity>
           </View>
         </BottomSheetView>
@@ -183,7 +186,8 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     marginVertical: 15,
-    marginHorizontal: 10,
+    marginHorizontal: 25,
+    gap: 10,
   },
   buttonsubCont: {
     flex: 1,
@@ -191,7 +195,6 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.primary,
     borderWidth: 1,
     borderColor: COLORS.primary,
-    marginHorizontal: 15,
     paddingVertical: 10,
     paddingHorizontal: 20,
     alignItems: "center",
@@ -200,15 +203,14 @@ const styles = StyleSheet.create({
     gap: 5,
   },
   buttonsubCont2: {
-    flex: 1,
+    // flex: 1,
     flexDirection: "row",
     gap: 5,
     borderWidth: 1,
     borderColor: COLORS.primary,
     backgroundColor: "white",
-    marginHorizontal: 15,
     paddingVertical: 10,
-    paddingHorizontal: 20,
+    paddingHorizontal: 40,
     alignItems: "center",
     justifyContent: "center",
     borderRadius: 5,

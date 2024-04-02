@@ -31,6 +31,9 @@ import fetchBookingReportsapiSlice from "./bookings/fetchbookingReports";
 import fetchTransactionsApiSlice from "./transactions/fetchTransaction";
 import fetcheventTypesApiSlice from "./constants/eventTypes";
 import fetchamenitiesApiSlice from "./constants/amenities";
+import updateCartItemsApiSlice from "./cart/updateCart";
+import clearCartItemsApiSlice from "./cart/clearAllcartItems";
+import updateBookingstatusApiSlice from "./bookings/updateBookingStatus";
 
 const appReducer = combineReducers({
   auth: authSlice,
@@ -65,6 +68,9 @@ const appReducer = combineReducers({
   FetchTransactions: fetchTransactionsApiSlice,
   FetchEventTypes: fetcheventTypesApiSlice,
   FetchAmenities: fetchamenitiesApiSlice,
+  updateCartItems: updateCartItemsApiSlice,
+  clearCartAllItems: clearCartItemsApiSlice,
+  updateBookingStatus: updateBookingstatusApiSlice,
 });
 
 const rootReducer = (state, action) => {

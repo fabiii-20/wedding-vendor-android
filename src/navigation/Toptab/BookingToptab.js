@@ -17,7 +17,10 @@ import PropTypes from "prop-types";
 import BookingConfirmed from "../../components/Bookings/BookingsTabs/bookingConfirmed";
 import BookingRejected from "../../components/Bookings/BookingsTabs/bookingsRejected";
 import { useDispatch } from "react-redux";
-import { FilterBookingsUpdateForms } from "../../store/actions/BookingActions/BookingActions";
+import {
+  FilterBookingsClearForms,
+  FilterBookingsUpdateForms,
+} from "../../store/actions/BookingActions/BookingActions";
 
 function MyBookingTabBar({ state, descriptors, navigation, position }) {
   return (
@@ -95,12 +98,15 @@ function MyBookingTabBar({ state, descriptors, navigation, position }) {
 const Tab = createMaterialTopTabNavigator();
 
 export default function BookingsTabs({ filteronPress }) {
+  const dispatch = useDispatch();
+
   return (
     <Tab.Navigator
       initialRouteName="Confirmed"
       tabBar={(props) => <MyBookingTabBar {...props} />}
       scrollEventThrottle={16}
       screenOptions={{ lazy: true }}
+      screenListeners={() => dispatch(FilterBookingsClearForms())}
     >
       <Tab.Screen
         name="Pending"

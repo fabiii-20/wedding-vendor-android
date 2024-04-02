@@ -21,11 +21,12 @@ import Generalstyles from "../../constants/Genstyles";
 import EmptyStateMessage from "../../components/Common/emptyData";
 import CardBookingsDetails from "../../components/Bookings/CardBookings/cardbookingDetails";
 import FooterBookingDetails from "../../components/Bookings/CardBookings/FooterBookingDetails";
+import { useFocusEffect } from "@react-navigation/native";
 
 const BookingDetailsPage = ({
   navigation,
   route: {
-    params: { id },
+    params: { id, ItemId = null },
   },
 }) => {
   const dispatch = useDispatch();
@@ -33,15 +34,23 @@ const BookingDetailsPage = ({
   const { BookingDetails_data, BookingDetails_loading, BookingDetails_error } =
     useSelector((state) => state.BookingDetails);
 
+  const bookingItems = BookingDetails_data?.items?.find(
+    (item) => item?._id === ItemId
+  );
+
   const [refreshing, setRefreshing] = useState(false);
 
-  useEffect(() => {
-    dispatch(fetchBookingDetails(id));
-  }, []);
+  useFocusEffect(
+    useCallback(() => {
+      dispatch(fetchBookingDetails({ id: id, itemId: ItemId }));
+    }, [])
+  );
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
-    dispatch(fetchBookingDetails(id)).then(() => setRefreshing(false));
+    dispatch(fetchBookingDetails({ id: id, itemId: ItemId })).then(() =>
+      setRefreshing(false)
+    );
   }, [refreshing]);
 
   const renderItems = ({ item, index }) => {
@@ -53,12 +62,7 @@ const BookingDetailsPage = ({
         createdDate={BookingDetails_data?.createdAt}
         bookingNumber={BookingDetails_data?.bookingNumber}
         advanceAmount={item?.advanceAmount}
-        onPress={() =>
-          navigation.navigate("Transactionpage", {
-            id: BookingDetails_data?._id,
-            bookingItemsId: item?._id,
-          })
-        }
+        bookingID={BookingDetails_data?._id}
       />
     );
   };
@@ -74,11 +78,14 @@ const BookingDetailsPage = ({
       paymentStatus={BookingDetails_data?.paymentStatus}
       bookingStatus={BookingDetails_data?.bookingStatus}
       advanceTotal={BookingDetails_data?.advanceTotal}
+      cartItemId={ItemId}
+      cartItems={bookingItems ? bookingItems : {}}
     />
   );
 
   return (
     <View style={styles.container}>
+      <StatusBar translucent barStyle="dark-content" backgroundColor="white" />
       <FlatList
         contentContainerStyle={Generalstyles.flatlistCont}
         data={BookingDetails_data?.items}
@@ -90,7 +97,13 @@ const BookingDetailsPage = ({
         ListEmptyComponent={() => (
           <EmptyStateMessage onLoading={BookingDetails_loading} />
         )}
-        ListFooterComponent={!BookingDetails_loading ? renderFooter : null}
+        ListFooterComponent={
+          BookingDetails_loading ? (
+            <EmptyStateMessage onLoading={BookingDetails_loading} />
+          ) : (
+            renderFooter
+          )
+        }
       />
     </View>
   );
