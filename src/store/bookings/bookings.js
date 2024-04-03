@@ -20,8 +20,14 @@ export const bookingsApiSlice = createSlice({
     Bookings_loading: false,
     Bookings_error: null,
     Bookings_TotalCount: 0,
+    Bookings_Page: 1,
   },
-  reducers: {},
+  reducers: {
+    setBookingPage(state, action) {
+      console.log("sssvsvv", action);
+      state.Bookings_Page = action.payload;
+    },
+  },
   extraReducers: (builder) => {
     builder
       .addCase(FetchBookingsData.pending, (state) => {
@@ -58,5 +64,7 @@ export const bookingsApiSlice = createSlice({
       });
   },
 });
+
+export const { setBookingPage } = bookingsApiSlice.actions;
 
 export default bookingsApiSlice.reducer;

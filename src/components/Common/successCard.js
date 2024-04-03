@@ -12,17 +12,20 @@ import { Display, Seperator } from "../../util";
 import PropTypes from "prop-types";
 import Generalstyles from "../../constants/Genstyles";
 
-const SuccessCard = ({ title, subTitle, buttonText, path, onActionPress }) => {
+const SuccessCard = ({
+  title,
+  subTitle,
+  buttonText,
+  path,
+  image,
+  onActionPress,
+}) => {
   return (
     <ScrollView
       showsVerticalScrollIndicator={false}
       contentContainerStyle={styles.container}
     >
-      <Image
-        source={images.successImage}
-        style={styles.ellipseImg}
-        resizeMode="contain"
-      />
+      <Image source={image} style={styles.ellipseImg} resizeMode="contain" />
       <Seperator height={Display.setHeight(6)} />
       <View style={styles.textCont}>
         <Text style={styles.headingTxt}>{title}</Text>
@@ -48,7 +51,12 @@ SuccessCard.propTypes = {
   subTitle: PropTypes.string,
   buttonText: PropTypes.string,
   path: PropTypes.string,
+  image: PropTypes.number,
   onActionPress: PropTypes.func,
+};
+
+SuccessCard.defaultProps = {
+  image: images.successImage,
 };
 
 const styles = StyleSheet.create({

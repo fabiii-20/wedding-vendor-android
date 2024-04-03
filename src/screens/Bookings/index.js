@@ -23,7 +23,10 @@ import BottomSheet, {
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import BookingFilters from "../../components/Bookings/BookingFilters/bookingFilters";
 import { FetchCatergoriesListing } from "../../store/listings/fetchListings";
-import { FetchBookingsData } from "../../store/bookings/bookings";
+import {
+  FetchBookingsData,
+  setBookingPage,
+} from "../../store/bookings/bookings";
 import { useToast } from "react-native-toast-notifications";
 import { FilterBookingsClearForms } from "../../store/actions/BookingActions/BookingActions";
 
@@ -78,10 +81,18 @@ const BookingsPage = ({ navigation }) => {
 
     if (isAnyFilterSelected) {
       setapplyButton(true);
-      await dispatch(FetchBookingsData({ status: status, filters }))
+      await dispatch(
+        FetchBookingsData({
+          page: 1,
+          status: status,
+          filters,
+          refreshing: true,
+        })
+      )
         .unwrap()
         .then((originalPromiseResult) => {
           showToast({ msg: "Filter Updated Sucessfully", type: "success" });
+          dispatch(setBookingPage(1));
           bottomSheetRef.current?.close();
           setapplyButton(false);
         })
@@ -106,11 +117,14 @@ const BookingsPage = ({ navigation }) => {
   const handleresetFilters = async () => {
     setclearButton(true);
     const status = tabName;
-    await dispatch(FetchBookingsData({ status: status }))
+    await dispatch(
+      FetchBookingsData({ page: 1, status: status, refreshing: true })
+    )
       .unwrap()
       .then((originalPromiseResult) => {
         setclearButton(false);
         dispatch(FilterBookingsClearForms());
+        dispatch(setBookingPage(1));
         showToast({ msg: "Filter Clear Sucessfully", type: "success" });
         bottomSheetRef.current?.close();
       })

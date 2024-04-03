@@ -21,6 +21,7 @@ import { Feather, Ionicons } from "@expo/vector-icons";
 import {
   addDay,
   addDayWithIntervals,
+  clearRegisterSignupForm,
   registerIntervalslottextInputs,
   registerupdateScheduleListing,
   registerupdateScheduleListinginputs,
@@ -37,6 +38,7 @@ import { TabActions } from "@react-navigation/native";
 import { createFinalListingData } from "../../../store/listings/createListing";
 import { useToast } from "react-native-toast-notifications";
 import { validateSchedule } from "../../../validators/dateIntervalsValidators";
+import Generalstyles from "../../../constants/Genstyles";
 
 const items = [
   {
@@ -221,6 +223,7 @@ const ScheduleListing = ({ navigation }) => {
     try {
       if (validateSchedule(daysWithIntervals)) {
         await dispatch(createFinalListingData(generatedFormData)).unwrap();
+        dispatch(clearRegisterSignupForm());
         setSuccess(true);
         showToast("Listing created sucessfully", "success");
       }
@@ -256,11 +259,17 @@ const ScheduleListing = ({ navigation }) => {
       style={styles.container}
       contentContainerStyle={{ flexGrow: 1 }}
     >
-      <Image
+      <ImageBackground
         source={images.ellipse}
         style={styles.ellipseImg}
         resizeMode="stretch"
-      />
+      >
+        <Image
+          source={images.appIcon}
+          style={Generalstyles.applogo}
+          resizeMode="contain"
+        />
+      </ImageBackground>
       <Seperator height={Display.setHeight(5)} />
       <Text style={styles.headingTxt}>Schedule Your</Text>
       <Text style={styles.headingTxt2}>Listing</Text>
@@ -456,6 +465,8 @@ const styles = StyleSheet.create({
   ellipseImg: {
     width: "100%",
     height: Display.setHeight(25),
+    alignItems: "center",
+    justifyContent: "center",
   },
   headingTxt: {
     fontFamily: FONTS.Poppins_700Bold,
@@ -535,7 +546,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.primary,
     paddingVertical: 10,
     marginHorizontal: 20,
-    marginBottom: 5,
+    marginVertical: 20,
     borderRadius: 10,
     flexDirection: "row-reverse",
     justifyContent: "center",

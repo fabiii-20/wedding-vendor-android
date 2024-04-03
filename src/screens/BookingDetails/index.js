@@ -94,9 +94,7 @@ const BookingDetailsPage = ({
         refreshControl={
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
         }
-        ListEmptyComponent={() => (
-          <EmptyStateMessage onLoading={BookingDetails_loading} />
-        )}
+        // ListEmptyComponent={() => <EmptyStateMessage onLoading={false} />}
         ListFooterComponent={
           BookingDetails_loading ? (
             <EmptyStateMessage onLoading={BookingDetails_loading} />

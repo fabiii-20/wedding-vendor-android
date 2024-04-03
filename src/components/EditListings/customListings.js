@@ -181,7 +181,7 @@ const CustomListings = ({
   const formatDates = (item) => {
     const formattedFromDate = dayjs(item.fromDate).format("DD-MM-YY");
     const formattedToDate = dayjs(item.toDate).format("DD-MM-YY");
-    return `${formattedFromDate} - ${formattedToDate} (₹${item?.price})`;
+    return `${formattedFromDate} to ${formattedToDate} : ₹${item?.price}`;
   };
 
   const renderDates = ({ item, index }) => {

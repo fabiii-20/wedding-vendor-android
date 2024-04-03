@@ -32,6 +32,12 @@ import custompriceIcon from "../../assets/custompriceIcon.png";
 import noProfileImg from "../../assets/noProfileImg.png";
 import transactionIcon from "../../assets/transactionIcon.png";
 
+import appIcon from "../../assets/appIcon.png";
+import applogo from "../../assets/applogo.png";
+
+import emptyListingImg from "../../assets/emptyListing.png";
+import deleteIllustrationImg from "../../assets/deleteIllustration.png";
+
 export default {
   ellipse,
   successImage,
@@ -64,4 +70,8 @@ export default {
   custompriceIcon,
   noProfileImg,
   transactionIcon,
+  emptyListingImg,
+  deleteIllustrationImg,
+  appIcon,
+  applogo,
 };

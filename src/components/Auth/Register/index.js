@@ -29,6 +29,7 @@ import {
   notEmptyIsValid,
 } from "../../../validators/authValidators";
 import { Toast } from "react-native-toast-notifications";
+import Generalstyles from "../../../constants/Genstyles";
 
 const RegisterPage = () => {
   const [checked, setChecked] = useState(false);
@@ -94,11 +95,17 @@ const RegisterPage = () => {
 
   return !LoginSuccess ? (
     <ScrollView style={styles.container}>
-      <Image
+      <ImageBackground
         source={images.ellipse}
         style={styles.ellipseImg}
         resizeMode="stretch"
-      />
+      >
+        <Image
+          source={images.applogo}
+          style={Generalstyles.appIcon}
+          resizeMode="contain"
+        />
+      </ImageBackground>
       <Seperator height={Display.setHeight(3)} />
       <Text style={styles.headingTxt}>Sign Up</Text>
       <Seperator height={Display.setHeight(2)} />
@@ -221,7 +228,9 @@ const styles = StyleSheet.create({
   },
   ellipseImg: {
     width: "100%",
-    height: Display.setHeight(15),
+    height: Display.setHeight(25),
+    alignItems: "center",
+    justifyContent: "center",
   },
   headingTxt: {
     fontFamily: "Poppins_700Bold",

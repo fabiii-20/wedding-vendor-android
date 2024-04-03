@@ -121,14 +121,13 @@ const styles = StyleSheet.create({
   },
   subCont: {
     borderWidth: 1,
-    backgroundColor: "#F7F7F7",
-    borderColor: "#B6B6B6",
-    borderStyle: "dashed",
+    borderColor: "#F7F7F7",
     marginTop: 20,
     marginVertical: 10,
     marginHorizontal: 20,
     paddingVertical: 10,
     paddingHorizontal: 20,
+    borderRadius: 12,
     gap: 10,
   },
   nameTxt: {

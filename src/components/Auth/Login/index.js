@@ -19,6 +19,7 @@ import { Checkbox } from "react-native-paper";
 import { useNavigation } from "@react-navigation/native";
 import { setIntro, userLoginwithId } from "../../../store/auth/authSlice";
 import { useDispatch, useSelector } from "react-redux";
+import Generalstyles from "../../../constants/Genstyles";
 
 const LoginWithID = () => {
   const [formData, setFormData] = useState({
@@ -43,11 +44,17 @@ const LoginWithID = () => {
 
   return (
     <ScrollView style={styles.container}>
-      <Image
+      <ImageBackground
         source={images.ellipse}
         style={styles.ellipseImg}
         resizeMode="stretch"
-      />
+      >
+        <Image
+          source={images.applogo}
+          style={Generalstyles.appIcon}
+          resizeMode="contain"
+        />
+      </ImageBackground>
       <Seperator height={Display.setHeight(3)} />
       <Text style={styles.headingTxt}>Login</Text>
       <Seperator height={Display.setHeight(2)} />
@@ -142,6 +149,8 @@ const styles = StyleSheet.create({
   ellipseImg: {
     width: "100%",
     height: Display.setHeight(25),
+    alignItems: "center",
+    justifyContent: "center",
   },
   headingTxt: {
     fontFamily: "Poppins_700Bold",

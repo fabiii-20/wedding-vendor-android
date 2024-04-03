@@ -17,7 +17,10 @@ import { useDispatch, useSelector } from "react-redux";
 import FilterTabs from "../BookingFilters/filterTabs";
 import PropTypes from "prop-types";
 import { useCallback, useEffect, useState } from "react";
-import { FetchBookingsData } from "../../../store/bookings/bookings";
+import {
+  FetchBookingsData,
+  setBookingPage,
+} from "../../../store/bookings/bookings";
 import EmptyStateMessage from "../../Common/emptyData";
 import CardBookings from "../CardBookings/cardBookings";
 import Generalstyles from "../../../constants/Genstyles";
@@ -37,9 +40,14 @@ const BookingPendings = ({ filteronPress }) => {
   const route = useRoute();
   const navigation = useNavigation();
 
-  const { Bookings_data, Bookings_loading, Bookings_error } = useSelector(
-    (state) => state.BookingsList
-  );
+  const {
+    Bookings_data,
+    Bookings_loading,
+    Bookings_TotalCount,
+    Bookings_Page,
+    Bookings_error,
+  } = useSelector((state) => state.BookingsList);
+
   const { tabName, fromDate, toDate, listingId } = useSelector(
     (state) => state.filtersBookings
   );
@@ -56,19 +64,23 @@ const BookingPendings = ({ filteronPress }) => {
   useFocusEffect(
     useCallback(() => {
       setIsLoading(true);
+      dispatch(setBookingPage(1));
       dispatch(FilterBookingsUpdateForms("tabName", route?.name));
-      dispatch(FetchBookingsData({ status: "Pending", refreshing: true })).then(
-        () => setIsLoading(false)
-      );
+      dispatch(
+        FetchBookingsData({ page: 1, status: "Pending", refreshing: true })
+      ).then(() => setIsLoading(false));
     }, [])
   );
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
+    dispatch(setBookingPage(1));
     dispatch(
       FetchBookingsData({
+        page: 1,
         status: "Pending",
         filters: filters,
+        refreshing: true,
       })
     ).then(() => setRefreshing(false));
   }, [refreshing, filters]);
@@ -85,6 +97,29 @@ const BookingPendings = ({ filteronPress }) => {
         bookingID={item?._id}
       />
     );
+  };
+
+  const fetchData = () => {
+    dispatch(
+      FetchBookingsData({
+        status: "Pending",
+        page: Bookings_Page + 1,
+        filters: filters,
+      })
+    );
+    dispatch(setBookingPage(Bookings_Page + 1));
+  };
+
+  const fetchNextPage = () => {
+    if (Bookings_data?.length < Bookings_TotalCount && !Bookings_loading) {
+      fetchData();
+    }
+  };
+
+  const ListEndLoader = () => {
+    if (Bookings_data?.length < Bookings_TotalCount) {
+      return <ActivityIndicator size="large" color={COLORS.primary} />;
+    }
   };
 
   return (
@@ -104,6 +139,11 @@ const BookingPendings = ({ filteronPress }) => {
           ListEmptyComponent={() => (
             <EmptyStateMessage onLoading={Bookings_loading} />
           )}
+          scrollEventThrottle={16}
+          onEndReachedThreshold={0.1}
+          initialNumToRender={10}
+          onEndReached={fetchNextPage}
+          ListFooterComponent={ListEndLoader}
         />
       )}
     </View>

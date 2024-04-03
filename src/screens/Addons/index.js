@@ -143,7 +143,7 @@ const AddonsPage = ({
   const showToast = ({ msg, type }) => {
     toast.show(msg, {
       type: type,
-      placement: "top",
+      placement: "bottom",
     });
   };
 

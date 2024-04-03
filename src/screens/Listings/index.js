@@ -11,7 +11,7 @@ import {
 } from "react-native";
 import { Entypo, Ionicons } from "@expo/vector-icons";
 import { Display, Seperator } from "../../util";
-import { COLORS, FONTS } from "../../constants";
+import { COLORS, FONTS, images } from "../../constants";
 
 import { useDispatch, useSelector } from "react-redux";
 import { useCallback, useEffect, useState } from "react";
@@ -30,9 +30,8 @@ const ListingsPage = () => {
   const navigation = useNavigation();
   const toast = useToast();
 
-  const { Listings_data, Listing_loading, Listings_TotalData } = useSelector(
-    (state) => state.Listings
-  );
+  const { Listings_data, Listing_loading, Listing_error, Listings_TotalData } =
+    useSelector((state) => state.Listings);
   const [page, setPage] = useState(1);
 
   const { categoryList_data } = useSelector((state) => state.CategoryList);
@@ -137,15 +136,21 @@ const ListingsPage = () => {
         }
         ListEmptyComponent={() =>
           Listing_loading ? (
-            <ActivityIndicator size="large" color={COLORS.primary} />
-          ) : (
+            <EmptyStateMessage onLoading={Listing_loading} />
+          ) : !Listing_error ? (
             <SuccessCard
               title="Ready to showcase your services?"
               subTitle="Add your first listing to start attracting customers and bookings!"
               buttonText="Add New Listings"
+              image={images.emptyListingImg}
               onActionPress={() =>
                 navigation.navigate("BusinessType", { isSkip: true })
               }
+            />
+          ) : (
+            <EmptyStateMessage
+              onLoading={Listing_loading}
+              emptyText={Listing_error}
             />
           )
         }

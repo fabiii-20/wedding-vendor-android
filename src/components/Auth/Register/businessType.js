@@ -30,6 +30,7 @@ import { Fetchcategorylist } from "../../../store/categories/catergoryListslice"
 import EmptyStateMessage from "../../Common/emptyData";
 import { fetchEventTypes } from "../../../store/constants/eventTypes";
 import { fetchAmenities } from "../../../store/constants/amenities";
+import Generalstyles from "../../../constants/Genstyles";
 
 const BusinessType = ({
   navigation,
@@ -95,11 +96,17 @@ const BusinessType = ({
   const renderHeader = () => {
     return (
       <>
-        <Image
+        <ImageBackground
           source={images.ellipse}
           style={styles.ellipseImg}
           resizeMode="stretch"
-        />
+        >
+          <Image
+            source={images.appIcon}
+            style={Generalstyles.applogo}
+            resizeMode="contain"
+          />
+        </ImageBackground>
         <Seperator height={Display.setHeight(5)} />
         <Text style={styles.headingTxt}>Select Your</Text>
         <Text style={styles.headingTxt2}>Business</Text>
@@ -151,6 +158,8 @@ const styles = StyleSheet.create({
   ellipseImg: {
     width: "100%",
     height: Display.setHeight(25),
+    alignItems: "center",
+    justifyContent: "center",
   },
   headingTxt: {
     fontFamily: FONTS.Poppins_700Bold,

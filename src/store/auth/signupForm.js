@@ -25,6 +25,7 @@ import {
   REGISTER_SLOTS_TEXTINPUT_INTERVALS,
   REGISTER_UPDATE_EVENTTYPES,
   REGISTER_REMOVE_EVENTTYPES,
+  REGISTER_EMPTY_FORM,
 } from "../actions/actiontypes";
 
 const initialState = {
@@ -292,6 +293,28 @@ const signUpreducer = (state = initialState, action) => {
     //       (_, index) => index !== action.payload.index
     //     ),
     //   };
+
+    case REGISTER_EMPTY_FORM:
+      return {
+        name: "",
+        email: "",
+        phoneNo: "",
+        password: "",
+        confirmPassword: "",
+        categoryName: "",
+        venueName: "",
+        description: "",
+        price: "",
+        advanceAmount: "",
+        selectedImages: [],
+        location: null,
+        selectedAddons: [],
+        links: [],
+        amenities: [],
+        categoryQuestions: [],
+        daysWithIntervals: [],
+        eventTypes: [],
+      };
 
     default:
       return state;

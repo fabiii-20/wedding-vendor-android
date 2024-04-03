@@ -25,6 +25,7 @@ import {
   REGISTER_SLOTS_TEXTINPUT_INTERVALS,
   REGISTER_UPDATE_EVENTTYPES,
   REGISTER_REMOVE_EVENTTYPES,
+  REGISTER_EMPTY_FORM,
 } from "./actiontypes";
 
 export const registerUpdateForms = (key, value) => {
@@ -178,5 +179,12 @@ export const registerremoveEventtypes = (index) => {
   return {
     type: REGISTER_REMOVE_EVENTTYPES,
     payload: { index },
+  };
+};
+// empty signup form
+
+export const clearRegisterSignupForm = () => {
+  return {
+    type: REGISTER_EMPTY_FORM,
   };
 };

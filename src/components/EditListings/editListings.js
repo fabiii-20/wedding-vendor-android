@@ -630,7 +630,7 @@ const EditListings = ({
           />
         )}
 
-        <Seperator height={Display.setHeight(3)} />
+        <Seperator height={Display.setHeight(1.5)} />
 
         <TouchableOpacity
           style={styles.LoginButtonCont}
@@ -827,6 +827,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.primary,
     paddingVertical: 10,
     marginHorizontal: 20,
+    marginBottom: 20,
     borderRadius: 10,
     flexDirection: "row-reverse",
     justifyContent: "center",

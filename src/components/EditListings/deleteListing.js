@@ -48,45 +48,48 @@ const DeleteListings = ({
   };
 
   return (
-    <ScrollView
-      showsVerticalScrollIndicator={false}
-      contentContainerStyle={styles.container}
-    >
-      <Image
-        source={images.successImage}
-        style={styles.ellipseImg}
-        resizeMode="contain"
-      />
-      <Seperator height={Display.setHeight(5)} />
-      <Text style={styles.headingTxt}>Are You Sure ?</Text>
-      <Seperator height={Display.setHeight(1)} />
-
-      <Text style={styles.placeHolderText}>
-        Are you sure you want to permanently delete this listing? This action
-        cannot be undone, and all associated information, including bookings and
-        reviews, will be removed.
-      </Text>
-      <Seperator height={Display.setHeight(3)} />
-
-      <TouchableOpacity
-        style={styles.LoginButtonCont}
-        activeOpacity={0.7}
-        onPress={handlesubmit}
-        disabled={DeleteListings_loading}
+    <View style={styles.container}>
+      <StatusBar translucent barStyle="dark-content" backgroundColor="white" />
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.scrollCont}
       >
-        <Text style={styles.LoginButton}>Confirm Deletion</Text>
-        {DeleteListings_loading && (
-          <ActivityIndicator size="small" color="white" />
-        )}
-      </TouchableOpacity>
-      <TouchableOpacity
-        style={styles.cancelButtonCont}
-        activeOpacity={0.7}
-        onPress={() => navigation.goBack()}
-      >
-        <Text style={styles.cancelButton}>Cancel</Text>
-      </TouchableOpacity>
-    </ScrollView>
+        <Image
+          source={images.deleteIllustrationImg}
+          style={styles.ellipseImg}
+          resizeMode="contain"
+        />
+        <Seperator height={Display.setHeight(5)} />
+        <Text style={styles.headingTxt}>Are You Sure ?</Text>
+        <Seperator height={Display.setHeight(1)} />
+
+        <Text style={styles.placeHolderText}>
+          Are you sure you want to permanently delete this listing? This action
+          cannot be undone, and all associated information, including bookings
+          and reviews, will be removed.
+        </Text>
+        <Seperator height={Display.setHeight(3)} />
+
+        <TouchableOpacity
+          style={styles.LoginButtonCont}
+          activeOpacity={0.7}
+          onPress={handlesubmit}
+          disabled={DeleteListings_loading}
+        >
+          <Text style={styles.LoginButton}>Confirm Deletion</Text>
+          {DeleteListings_loading && (
+            <ActivityIndicator size="small" color="white" />
+          )}
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={styles.cancelButtonCont}
+          activeOpacity={0.7}
+          onPress={() => navigation.goBack()}
+        >
+          <Text style={styles.cancelButton}>Cancel</Text>
+        </TouchableOpacity>
+      </ScrollView>
+    </View>
   );
 };
 
@@ -94,12 +97,15 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "white",
+  },
+  scrollCont: {
+    flexGrow: 1,
     alignItems: "center",
     justifyContent: "center",
   },
   ellipseImg: {
-    width: 226,
-    height: 277,
+    width: 181,
+    height: 224,
   },
   headingTxt: {
     fontFamily: "Poppins_700Bold",
@@ -136,7 +142,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: COLORS.primary,
     paddingVertical: 10,
-    paddingHorizontal: 40,
+    paddingHorizontal: 82,
     marginVertical: 15,
     marginHorizontal: 20,
     borderRadius: 10,

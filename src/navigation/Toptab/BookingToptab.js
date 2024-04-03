@@ -21,6 +21,7 @@ import {
   FilterBookingsClearForms,
   FilterBookingsUpdateForms,
 } from "../../store/actions/BookingActions/BookingActions";
+import { setBookingPage } from "../../store/bookings/bookings";
 
 function MyBookingTabBar({ state, descriptors, navigation, position }) {
   return (
@@ -100,13 +101,18 @@ const Tab = createMaterialTopTabNavigator();
 export default function BookingsTabs({ filteronPress }) {
   const dispatch = useDispatch();
 
+  const onTabChange = () => {
+    dispatch(setBookingPage(1));
+    dispatch(FilterBookingsClearForms());
+  };
+
   return (
     <Tab.Navigator
       initialRouteName="Confirmed"
       tabBar={(props) => <MyBookingTabBar {...props} />}
       scrollEventThrottle={16}
-      screenOptions={{ lazy: true }}
-      screenListeners={() => dispatch(FilterBookingsClearForms())}
+      screenOptions={{ lazy: true, swipeEnabled: false }}
+      screenListeners={onTabChange}
     >
       <Tab.Screen
         name="Pending"
