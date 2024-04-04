@@ -2,7 +2,7 @@ import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import bookingService from "../../services/bookings";
 
 export const FetchBookingsData = createAsyncThunk(
-  "bookings/fetchbookings",
+  "bookings/fetchbookingsapiSlice",
   async ({ status, filters, page }, { rejectWithValue }) => {
     try {
       const data = await bookingService.fetchbookings(status, filters, page);
@@ -20,22 +20,22 @@ export const bookingsApiSlice = createSlice({
     Bookings_loading: false,
     Bookings_error: null,
     Bookings_TotalCount: 0,
-    Bookings_Page: 1,
+    Bookings_Page: 0,
   },
   reducers: {
     setBookingPage(state, action) {
-      console.log("sssvsvv", action);
       state.Bookings_Page = action.payload;
     },
   },
   extraReducers: (builder) => {
     builder
-      .addCase(FetchBookingsData.pending, (state) => {
+      .addCase(FetchBookingsData.pending, (state, action) => {
         state.Bookings_loading = true;
       })
       .addCase(FetchBookingsData.fulfilled, (state, action) => {
+        console.log("from bookings store-->", action?.payload.total);
         const newData = action.payload.data;
-        const isRefreshing = action.meta.arg.refreshing;
+        const isRefreshing = action?.meta?.arg?.refreshing;
 
         if (isRefreshing) {
           state.Bookings_data = newData;
@@ -44,7 +44,6 @@ export const bookingsApiSlice = createSlice({
             const index = state.Bookings_data.findIndex(
               (existingItem) => existingItem?._id === newItem?._id
             );
-
             if (index !== -1) {
               state.Bookings_data[index] = newItem;
             } else {
@@ -52,6 +51,7 @@ export const bookingsApiSlice = createSlice({
             }
           });
         }
+
         state.Bookings_TotalCount = action.payload?.total;
         state.Bookings_loading = false;
         state.Bookings_error = null;
@@ -59,6 +59,7 @@ export const bookingsApiSlice = createSlice({
       .addCase(FetchBookingsData.rejected, (state, action) => {
         state.Bookings_loading = false;
         state.Bookings_error = action.payload;
+        console.log("error-->", action.payload);
         state.Bookings_TotalCount = 0;
         state.Bookings_data = [];
       });

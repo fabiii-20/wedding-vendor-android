@@ -101,16 +101,16 @@ const Tab = createMaterialTopTabNavigator();
 export default function BookingsTabs({ filteronPress }) {
   const dispatch = useDispatch();
 
-  const onTabChange = () => {
+  const onTabChange = ({ route }) => {
+    dispatch(FilterBookingsUpdateForms("tabName", route?.name));
     dispatch(setBookingPage(1));
     dispatch(FilterBookingsClearForms());
   };
 
   return (
     <Tab.Navigator
-      initialRouteName="Confirmed"
+      // initialRouteName="Confirmed"
       tabBar={(props) => <MyBookingTabBar {...props} />}
-      scrollEventThrottle={16}
       screenOptions={{ lazy: true, swipeEnabled: false }}
       screenListeners={onTabChange}
     >

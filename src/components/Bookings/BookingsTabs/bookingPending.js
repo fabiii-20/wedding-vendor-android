@@ -65,7 +65,6 @@ const BookingPendings = ({ filteronPress }) => {
     useCallback(() => {
       setIsLoading(true);
       dispatch(setBookingPage(1));
-      dispatch(FilterBookingsUpdateForms("tabName", route?.name));
       dispatch(
         FetchBookingsData({ page: 1, status: "Pending", refreshing: true })
       ).then(() => setIsLoading(false));
@@ -100,14 +99,16 @@ const BookingPendings = ({ filteronPress }) => {
   };
 
   const fetchData = () => {
-    dispatch(
-      FetchBookingsData({
-        status: "Pending",
-        page: Bookings_Page + 1,
-        filters: filters,
-      })
-    );
-    dispatch(setBookingPage(Bookings_Page + 1));
+    if (tabName === "Pending") {
+      dispatch(
+        FetchBookingsData({
+          status: "Pending",
+          page: Bookings_Page + 1,
+          filters: filters,
+        })
+      );
+      dispatch(setBookingPage(Bookings_Page + 1));
+    }
   };
 
   const fetchNextPage = () => {

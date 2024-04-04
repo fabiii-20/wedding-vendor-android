@@ -67,6 +67,7 @@ import PaymentsHistory from "../components/Home/paymentHistory";
 import CalenderAgenda from "../components/Home/calenderAgenda";
 import BookingReports from "../components/Home/BookingReport";
 import MyTransactions from "../components/Profiles/myTransactions";
+import ActivityLoader from "../components/Common/ActivityLoader";
 
 MaterialIcons.loadFont();
 Ionicons.loadFont();
@@ -108,7 +109,7 @@ function MyTabs() {
   }, [dispatch]);
 
   if (!fontsLoaded) {
-    return <ActivityIndicator size="large" />;
+    return <ActivityLoader />;
   }
 
   return (

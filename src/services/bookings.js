@@ -3,13 +3,12 @@ import axiosInstance from "./index";
 const bookingsService = {};
 
 bookingsService.fetchbookings = async (status, filters, page) => {
-  console.log("from booking service--->", page);
   const url = "/booking/get/vendor";
   const { data } = await axiosInstance.get(url, {
     params: {
       page: page,
-      limit: page ? 2 : null,
-      bookingStatus: status,
+      limit: page ? 5 : null,
+      itemStatus: status,
       ...filters,
     },
   });

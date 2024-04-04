@@ -44,7 +44,7 @@ const BookingsPage = ({ navigation }) => {
     (state) => state.filtersBookings
   );
 
-  const { Bookings_data, Bookings_loading, Bookings_error } = useSelector(
+  const { Bookings_loading, Bookings_error } = useSelector(
     (state) => state.BookingsList
   );
 

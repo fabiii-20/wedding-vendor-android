@@ -16,7 +16,7 @@ import { useToast } from "react-native-toast-notifications";
 import { useDispatch, useSelector } from "react-redux";
 import FilterTabs from "../BookingFilters/filterTabs";
 import PropTypes from "prop-types";
-import { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import {
   FetchBookingsData,
   setBookingPage,
@@ -63,9 +63,12 @@ const BookingConfirmed = ({ filteronPress }) => {
     useCallback(() => {
       setIsLoading(true);
       dispatch(setBookingPage(1));
-      dispatch(FilterBookingsUpdateForms("tabName", route?.name));
       dispatch(
-        FetchBookingsData({ page: 1, status: "Confirmed", refreshing: true })
+        FetchBookingsData({
+          page: 1,
+          status: "Confirmed",
+          refreshing: true,
+        })
       ).then(() => setIsLoading(false));
     }, [])
   );
@@ -99,14 +102,16 @@ const BookingConfirmed = ({ filteronPress }) => {
   };
 
   const fetchData = () => {
-    dispatch(
-      FetchBookingsData({
-        status: "Pending",
-        page: Bookings_Page + 1,
-        filters: filters,
-      })
-    );
-    dispatch(setBookingPage(Bookings_Page + 1));
+    if (tabName === "Confirmed") {
+      dispatch(
+        FetchBookingsData({
+          status: "Confirmed",
+          page: Bookings_Page + 1,
+          filters: filters,
+        })
+      );
+      dispatch(setBookingPage(Bookings_Page + 1));
+    }
   };
 
   const fetchNextPage = () => {
@@ -129,7 +134,6 @@ const BookingConfirmed = ({ filteronPress }) => {
       ) : (
         <FlatList
           contentContainerStyle={Generalstyles.flatlistCont}
-          disableVirtualization
           data={Bookings_data}
           keyExtractor={(item) => item?._id}
           renderItem={renderItems}

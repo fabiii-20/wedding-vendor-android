@@ -16,7 +16,7 @@ import { useToast } from "react-native-toast-notifications";
 import { useDispatch, useSelector } from "react-redux";
 import FilterTabs from "../BookingFilters/filterTabs";
 import PropTypes from "prop-types";
-import { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import {
   FetchBookingsData,
   setBookingPage,
@@ -40,6 +40,8 @@ const BookingRejected = ({ filteronPress }) => {
     Bookings_error,
   } = useSelector((state) => state.BookingsList);
 
+  // console.log("Booking Page-->", Bookings_Page);
+
   const [isLoading, setIsLoading] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
 
@@ -57,7 +59,6 @@ const BookingRejected = ({ filteronPress }) => {
     useCallback(() => {
       setIsLoading(true);
       dispatch(setBookingPage(1));
-      dispatch(FilterBookingsUpdateForms("tabName", route?.name));
       dispatch(
         FetchBookingsData({ page: 1, status: "Rejected", refreshing: true })
       ).then(() => setIsLoading(false));
@@ -90,16 +91,17 @@ const BookingRejected = ({ filteronPress }) => {
       />
     );
   };
-
   const fetchData = () => {
-    dispatch(
-      FetchBookingsData({
-        status: "Pending",
-        page: Bookings_Page + 1,
-        filters: filters,
-      })
-    );
-    dispatch(setBookingPage(Bookings_Page + 1));
+    if (tabName === "Rejected") {
+      dispatch(
+        FetchBookingsData({
+          status: "Rejected",
+          page: Bookings_Page + 1,
+          filters: filters,
+        })
+      );
+      dispatch(setBookingPage(Bookings_Page + 1));
+    }
   };
 
   const fetchNextPage = () => {
