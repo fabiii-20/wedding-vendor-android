@@ -134,6 +134,7 @@ export default function Bottomtabs({ navigation }) {
               <HeaderLeft
                 onProfilePress={() => navigation.navigate("CartPage")}
                 onNotifyPress={() => console.log("notify pressed")}
+                isNotificationShown={true}
               />
             ),
             headerLeft: () => <HeaderRight />,

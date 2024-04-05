@@ -23,12 +23,32 @@ import { Agenda } from "react-native-calendars";
 import { FetchBookingsData } from "../../store/bookings/bookings";
 import ActivityLoader from "../Common/ActivityLoader";
 import EmptyStateMessage from "../Common/emptyData";
+import { FetchCatergoriesListing } from "../../store/listings/fetchListings";
+import Modal from "react-native-modal";
+import Generalstyles from "../../constants/Genstyles";
+import { RadioButton } from "react-native-paper";
+import { useToast } from "react-native-toast-notifications";
+import { fetchListingDetails } from "../../store/listings/fetchListingDetails";
 
 const CalenderAgenda = ({ navigation }) => {
   const dispatch = useDispatch();
+  const toast = useToast();
+
   const [agendaData, setAgendaData] = useState({});
   const [refreshing, setRefreshing] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [isModalVisible, setModalVisible] = useState(false);
+  const [selectedDate, setSelectedDate] = useState(
+    dayjs().format("YYYY-MM-DD")
+  );
+  const [checked, setChecked] = useState("");
+
+  const { catergoriesListing_data, catergoriesListing_loading } = useSelector(
+    (state) => state.Listings
+  );
+  const { ListingDetails_loading } = useSelector(
+    (state) => state.ListingDetails
+  );
 
   useEffect(() => {
     const fetchData = async () => {
@@ -104,7 +124,10 @@ const CalenderAgenda = ({ navigation }) => {
         <View style={styles.nobookingCont}>
           <Text style={styles.nameTxt}>No Bookings Found!</Text>
         </View>
-        <TouchableOpacity style={styles.addBookingCont}>
+        <TouchableOpacity style={styles.addBookingCont} onPress={handleSubmit}>
+          {catergoriesListing_loading && (
+            <ActivityIndicator size="small" color="white" />
+          )}
           <Text style={styles.addbookingTxt}>Add New Booking</Text>
         </TouchableOpacity>
       </View>
@@ -144,6 +167,48 @@ const CalenderAgenda = ({ navigation }) => {
     );
   };
 
+  const renderListings = ({ item }) => {
+    return (
+      <RadioButton.Item
+        label={item.name}
+        value={item.listingId}
+        style={styles.radioCont}
+        color={COLORS.primary}
+        labelStyle={styles.categoryButtonTxt}
+        status={item?.listingId === checked ? "checked" : "unchecked"}
+        onPress={() => setChecked(item?.listingId)}
+      />
+    );
+  };
+
+  const handleSubmit = async () => {
+    try {
+      await dispatch(FetchCatergoriesListing(selectedDate)).unwrap();
+      setModalVisible(!isModalVisible);
+    } catch (rejectedValueOrSerializedError) {
+      showToast(rejectedValueOrSerializedError);
+    }
+  };
+
+  const handleListings = async () => {
+    try {
+      await dispatch(fetchListingDetails(checked)).unwrap();
+      navigation.navigate("CalenderPage", {
+        path: "Listings",
+        cartId: null,
+      });
+    } catch (rejectedValueOrSerializedError) {
+      showToast(rejectedValueOrSerializedError);
+    }
+  };
+
+  const showToast = (msg) => {
+    toast.show(msg, {
+      type: "danger",
+      placement: "top",
+    });
+  };
+
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar translucent barStyle="dark-content" backgroundColor="white" />
@@ -159,11 +224,51 @@ const CalenderAgenda = ({ navigation }) => {
           showOnlySelectedDayItems
           showClosingKnob={true}
           renderEmptyData={renderEmptyData}
+          onDayPress={({ dateString }) => setSelectedDate(dateString)}
           onRefresh={onRefresh}
-          // Set this true while waiting for new data from a refresh
           refreshing={refreshing}
         />
       )}
+
+      <Modal
+        isVisible={isModalVisible}
+        style={styles.centeredView}
+        onBackdropPress={() => setModalVisible(!isModalVisible)}
+        propagateSwipe={true}
+      >
+        <View style={styles.modalView}>
+          <Ionicons
+            name="close"
+            size={24}
+            color="black"
+            onPress={() => setModalVisible(!isModalVisible)}
+            style={styles.closeButton}
+          />
+          <Text style={styles.headertxt}>Listings</Text>
+          <FlatList
+            data={catergoriesListing_data}
+            contentContainerStyle={Generalstyles.flatlistCont}
+            keyExtractor={(item) => item?.listingId}
+            renderItem={renderListings}
+            ListEmptyComponent={() => (
+              <EmptyStateMessage
+                onLoading={catergoriesListing_loading}
+                emptyText="No Listings found"
+              />
+            )}
+          />
+          <TouchableOpacity
+            activeOpacity={0.7}
+            style={[styles.addBookingCont, { marginBottom: 5 }]}
+            onPress={handleListings}
+          >
+            {ListingDetails_loading && (
+              <ActivityIndicator size="small" color="white" />
+            )}
+            <Text style={styles.addbookingTxt}>Book a Date</Text>
+          </TouchableOpacity>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 };
@@ -217,16 +322,62 @@ const styles = StyleSheet.create({
   },
   addBookingCont: {
     marginTop: "auto",
+    flexDirection: "row",
+
+    gap: 10,
     marginBottom: 20,
     marginHorizontal: 25,
     paddingVertical: 15,
     alignItems: "center",
+    justifyContent: "center",
     backgroundColor: COLORS.primary,
     borderRadius: 6,
   },
   addbookingTxt: {
     color: "white",
     fontFamily: FONTS.Poppins_600SemiBold,
+  },
+
+  centeredView: {
+    flex: 1,
+  },
+
+  modalView: {
+    paddingHorizontal: 10,
+    paddingVertical: 20,
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 4,
+    elevation: 5,
+    backgroundColor: "white",
+    borderRadius: 20,
+    marginTop: 22,
+    minHeight: Display.setHeight(70),
+  },
+  closeButton: {
+    marginLeft: "auto",
+    marginHorizontal: 10,
+  },
+
+  categoryButtonTxt: {
+    fontSize: 14,
+    fontFamily: FONTS.Poppins_400Regular,
+  },
+  radioCont: {
+    flexDirection: "row-reverse",
+    borderTopWidth: 1,
+    paddingVertical: 10,
+    borderColor: "#F1F1F1",
+  },
+  headertxt: {
+    fontFamily: FONTS.Poppins_600SemiBold,
+    textAlign: "center",
+    fontSize: 20,
+    marginBottom: 10,
   },
 });
 

@@ -104,7 +104,6 @@ const CalendarComponent = ({
           isSelected && styles.selectedDay,
         ]}
       >
-        {isBookedDate && <View style={styles.calenderIndicator} />}
         <Text
           style={[
             styles.dayText,
@@ -119,6 +118,7 @@ const CalendarComponent = ({
             {formatPrice(price)}
           </Text>
         )}
+        {isBookedDate && <View style={styles.calenderIndicator} />}
       </TouchableOpacity>
     );
   };

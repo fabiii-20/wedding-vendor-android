@@ -15,9 +15,9 @@ export const FetchListingData = createAsyncThunk(
 
 export const FetchCatergoriesListing = createAsyncThunk(
   "listings/FetchCatergoriesListing",
-  async (_, { rejectWithValue }) => {
+  async (date, { rejectWithValue }) => {
     try {
-      const { data } = await ListingService.fetchCategoriesListings();
+      const { data } = await ListingService.fetchCategoriesListings(date);
       const result = data.map(({ name, _id }) => ({
         name: name || "",
         listingId: _id || "",

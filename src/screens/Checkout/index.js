@@ -27,6 +27,7 @@ import { createBookings } from "../../store/bookings/createBooking";
 import { fetchCartItems } from "../../store/cart/fetchCartItems";
 import { Dropdown } from "react-native-element-dropdown";
 import ActivityLoader from "../../components/Common/ActivityLoader";
+import { notEmptyIsValid } from "../../validators/authValidators";
 
 const Checkout = ({
   navigation,
@@ -64,14 +65,18 @@ const Checkout = ({
       remarks: formData?.remarks,
     };
 
-    try {
-      await dispatch(createBookings(finalData)).unwrap();
-      navigation.navigate("Bottommenu", {
-        screen: "Bookings",
-      });
-      showToast({ msg: "Booking Placed Successfully", type: "success" });
-    } catch (rejectedValueOrSerializedError) {
-      showToast({ msg: rejectedValueOrSerializedError, type: "danger" });
+    if (notEmptyIsValid(formData?.eventTypeId)) {
+      try {
+        await dispatch(createBookings(finalData)).unwrap();
+        navigation.navigate("Bottommenu", {
+          screen: "Bookings",
+        });
+        showToast({ msg: "Booking Placed Successfully", type: "success" });
+      } catch (rejectedValueOrSerializedError) {
+        showToast({ msg: rejectedValueOrSerializedError, type: "danger" });
+      }
+    } else {
+      showToast({ msg: "Event type required", type: "danger" });
     }
   };
 

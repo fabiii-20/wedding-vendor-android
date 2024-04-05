@@ -1,4 +1,4 @@
-import { NavigationContainer } from "@react-navigation/native";
+import { NavigationContainer, useNavigation } from "@react-navigation/native";
 import { createStackNavigator } from "@react-navigation/stack";
 import LoginPage from "../screens/Auth/LoginEmail";
 import {
@@ -68,6 +68,7 @@ import CalenderAgenda from "../components/Home/calenderAgenda";
 import BookingReports from "../components/Home/BookingReport";
 import MyTransactions from "../components/Profiles/myTransactions";
 import ActivityLoader from "../components/Common/ActivityLoader";
+import { HeaderLeft } from "../components/Common/homeHeader";
 
 MaterialIcons.loadFont();
 Ionicons.loadFont();
@@ -330,15 +331,22 @@ function MyTabs() {
             <Stack.Screen
               name="CalenderAgenda"
               component={CalenderAgenda}
-              options={{
+              options={({ route, navigation }) => ({
                 headerShown: true,
                 title: "Agenda",
                 headerTitleAlign: "center",
-                headerStyle: { elevation: 20 },
+                headerStyle: { elevation: 20, height: 100 },
+
+                headerRight: () => (
+                  <HeaderLeft
+                    onProfilePress={() => navigation.navigate("CartPage")}
+                    isNotificationShown={false}
+                  />
+                ),
                 headerTitleStyle: {
                   fontFamily: FONTS.Poppins_700Bold,
                 },
-              }}
+              })}
             />
             <Stack.Screen
               name="BookingReports"
