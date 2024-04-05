@@ -27,8 +27,14 @@ const CalendarComponent = ({
 
   const { ListingDetails_data } = useSelector((state) => state.ListingDetails);
 
-  const { _id, availableDates, removedDates, customPriceDates, slotType } =
-    ListingDetails_data;
+  const {
+    _id,
+    bookedDates,
+    availableDates,
+    removedDates,
+    customPriceDates,
+    slotType,
+  } = ListingDetails_data;
 
   const [checked, setChecked] = useState(false);
   const [selectedDates, setSelectedDates] = useState(null);
@@ -62,6 +68,9 @@ const CalendarComponent = ({
       dayjs(day.dateString).isBefore(currentDate);
 
     const isToday = day.dateString === currentDate;
+    const isBookedDate = bookedDates?.some(
+      (item) => item?.date === day?.dateString
+    );
     //
     const priceData = availableDates?.find(
       (item) => item?.date === day.dateString
@@ -95,6 +104,7 @@ const CalendarComponent = ({
           isSelected && styles.selectedDay,
         ]}
       >
+        {isBookedDate && <View style={styles.calenderIndicator} />}
         <Text
           style={[
             styles.dayText,
@@ -161,7 +171,7 @@ const CalendarComponent = ({
       >
         <Calendar
           dayComponent={({ date }) => renderDay(date)}
-          hideExtraDays={true} // Hide days from other months
+          hideExtraDays={true}
           style={styles.calenderCont}
         />
         {selectedDates && slotType === "Time" && (
@@ -253,6 +263,12 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.Poppins_600SemiBold,
     fontSize: 17,
     color: "white",
+  },
+  calenderIndicator: {
+    width: 5,
+    height: 5,
+    borderRadius: 5 / 2,
+    backgroundColor: "#00adf5",
   },
 });
 

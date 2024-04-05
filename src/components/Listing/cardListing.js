@@ -70,7 +70,7 @@ const CardListing = ({
             <ActivityIndicator size="small" color={COLORS.primary} />
           )}
           <Text style={[styles.buttonTxt, { color: COLORS.primary }]}>
-            Schedule
+            Book a Date
           </Text>
         </TouchableOpacity>
       </View>

@@ -15,8 +15,9 @@ import Profile from "../../screens/Profile";
 import ListingsPage from "../../screens/Listings";
 import BookingsPage from "../../screens/Bookings";
 import Home from "../../screens/Home";
-import { HeaderLeft } from "../../components/Common/homeHeader";
+import { HeaderLeft, HeaderRight } from "../../components/Common/homeHeader";
 import { useSelector } from "react-redux";
+import { Display } from "../../util";
 
 function MyTabBar({ state, descriptors, navigation }) {
   return (
@@ -111,13 +112,13 @@ export default function Bottomtabs({ navigation }) {
               width: 0,
               height: 2,
             },
+            height: 100,
             shadowColor: "#000000",
             shadowOpacity: 1,
             shadowRadius: 3.84,
             elevation: 2,
           },
           headerTitleStyle: { fontFamily: FONTS.Poppins_700Bold },
-
           headerTitleAlign: "center", // Center align the header title
           headerStatusBarHeight: StatusBar.currentHeight,
         }}
@@ -131,10 +132,11 @@ export default function Bottomtabs({ navigation }) {
 
             headerRight: () => (
               <HeaderLeft
-                onProfilePress={() => navigation.navigate("Profile")}
+                onProfilePress={() => navigation.navigate("CartPage")}
                 onNotifyPress={() => console.log("notify pressed")}
               />
             ),
+            headerLeft: () => <HeaderRight />,
             tabBarLabel: "Home",
             tabBarIcon: ({ focused }) =>
               focused ? (
@@ -171,6 +173,12 @@ export default function Bottomtabs({ navigation }) {
                   resizeMode="contain"
                 />
               ),
+            headerRight: () => (
+              <HeaderLeft
+                onProfilePress={() => navigation.navigate("CartPage")}
+                isNotificationShown={false}
+              />
+            ),
           }}
         />
 
@@ -193,6 +201,12 @@ export default function Bottomtabs({ navigation }) {
                   resizeMode="contain"
                 />
               ),
+            headerRight: () => (
+              <HeaderLeft
+                onProfilePress={() => navigation.navigate("CartPage")}
+                isNotificationShown={false}
+              />
+            ),
           }}
         />
         <Tab.Screen

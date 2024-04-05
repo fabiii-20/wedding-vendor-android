@@ -140,14 +140,6 @@ const BookingsPage = ({ navigation }) => {
       <Seperator height={StatusBar.currentHeight} />
       <BookingsTabs filteronPress={openBottomSheet} />
 
-      <TouchableOpacity
-        style={styles.cartIcon}
-        activeOpacity={0.7}
-        onPress={() => navigation.navigate("CartPage")}
-      >
-        <MaterialCommunityIcons name="cart" size={24} color="white" />
-      </TouchableOpacity>
-
       <BottomSheet
         ref={bottomSheetRef}
         snapPoints={snapPoints}

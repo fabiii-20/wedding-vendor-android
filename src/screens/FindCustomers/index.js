@@ -24,6 +24,7 @@ import { useToast } from "react-native-toast-notifications";
 import { useEffect, useState } from "react";
 import { Searchbar } from "react-native-paper";
 import { fetchCustomers } from "../../store/customers/fetchCustomer";
+import { fetchEventTypes } from "../../store/constants/eventTypes";
 
 const SearchCustomer = ({
   navigation,
@@ -38,6 +39,10 @@ const SearchCustomer = ({
   const [searchQuery, setSearchQuery] = useState("");
 
   const onChangeSearch = (query) => setSearchQuery(query);
+
+  useEffect(() => {
+    dispatch(fetchEventTypes());
+  }, []);
 
   const handleNext = async () => {
     if (searchQuery === "") {

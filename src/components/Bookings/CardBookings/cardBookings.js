@@ -82,18 +82,6 @@ const CardBookings = ({
 
           <View style={styles.buttonCont}>
             <TouchableOpacity
-              activeOpacity={0.8}
-              style={styles.buttonsubCont2}
-              onPress={() => openDailer(customerPhone)}
-            >
-              <Image
-                source={images.phoneImg}
-                style={styles.phoneimg}
-                resizeMode="contain"
-              />
-              <Text style={styles.buttonTxt}>Contact</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
               style={styles.buttonsubCont}
               onPress={() =>
                 navigation.navigate("BookingDetails", {
@@ -104,6 +92,18 @@ const CardBookings = ({
               activeOpacity={0.8}
             >
               <Text style={styles.buttonTxt}>Details</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              activeOpacity={0.8}
+              style={styles.buttonsubCont2}
+              onPress={() => openDailer(customerPhone)}
+            >
+              <Image
+                source={images.phoneImg}
+                style={styles.phoneimg}
+                resizeMode="contain"
+              />
+              <Text style={styles.buttonTxt}>Contact</Text>
             </TouchableOpacity>
           </View>
         </View>

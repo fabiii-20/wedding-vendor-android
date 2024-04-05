@@ -76,8 +76,6 @@ const BlockListings = ({
     const endTimestamp = new Date(endDate).getTime();
     const todaysDate = new Date().getTime();
 
-    console.log(startTimestamp, todaysDate, 86400000);
-
     if (startDate === "" || endDate === "") {
       showToast({
         msg: "Invalid start or end date",

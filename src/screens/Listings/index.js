@@ -55,8 +55,9 @@ const ListingsPage = () => {
       dispatch(
         editfetchlistingsApiData(originalPromiseResult?.data, categoryList_data)
       );
-      navigation.navigate("EditScheduleListings", {
-        id: id,
+      navigation.navigate("CalenderPage", {
+        path: "Listings",
+        cartId: null,
       });
     } catch (rejectedValueOrSerializedError) {
       toast.show(rejectedValueOrSerializedError, {

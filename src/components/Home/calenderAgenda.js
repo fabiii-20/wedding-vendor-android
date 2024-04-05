@@ -101,7 +101,12 @@ const CalenderAgenda = ({ navigation }) => {
   const renderEmptyData = () => {
     return (
       <View style={styles.emptyDate}>
-        <Text style={styles.nameTxt}>No Bookings Found!</Text>
+        <View style={styles.nobookingCont}>
+          <Text style={styles.nameTxt}>No Bookings Found!</Text>
+        </View>
+        <TouchableOpacity style={styles.addBookingCont}>
+          <Text style={styles.addbookingTxt}>Add New Booking</Text>
+        </TouchableOpacity>
       </View>
     );
   };
@@ -151,6 +156,7 @@ const CalenderAgenda = ({ navigation }) => {
           rowHasChanged={(r1, r2) => {
             return r1.text !== r2.text;
           }}
+          showOnlySelectedDayItems
           showClosingKnob={true}
           renderEmptyData={renderEmptyData}
           onRefresh={onRefresh}
@@ -182,8 +188,6 @@ const styles = StyleSheet.create({
   },
   emptyDate: {
     flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
   },
   listingTxt: {
     fontSize: 16,
@@ -206,6 +210,23 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontFamily: FONTS.Poppins_400Regular,
     color: "#7D7D7D",
+  },
+  nobookingCont: {
+    marginTop: "auto",
+    alignItems: "center",
+  },
+  addBookingCont: {
+    marginTop: "auto",
+    marginBottom: 20,
+    marginHorizontal: 25,
+    paddingVertical: 15,
+    alignItems: "center",
+    backgroundColor: COLORS.primary,
+    borderRadius: 6,
+  },
+  addbookingTxt: {
+    color: "white",
+    fontFamily: FONTS.Poppins_600SemiBold,
   },
 });
 

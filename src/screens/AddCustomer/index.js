@@ -39,8 +39,6 @@ const AddCustomer = ({
     (state) => state.createCustomer
   );
 
-  console.log(createCustomer_data);
-
   const [searchQuery, setSearchQuery] = useState({
     name: "",
     email: "",
@@ -53,9 +51,7 @@ const AddCustomer = ({
   };
 
   const handleNext = async () => {
-    if (
-      notEmptyIsValid(searchQuery.name, searchQuery.phoneNo, searchQuery.email)
-    ) {
+    if (notEmptyIsValid(searchQuery.name, searchQuery.phoneNo)) {
       try {
         const formData = {
           ...searchQuery,
@@ -103,7 +99,10 @@ const AddCustomer = ({
         <View style={styles.headerCont}>
           <Text style={styles.headerTxt}>Customer Details</Text>
         </View>
-        <Text style={styles.labelTxt}>Name</Text>
+        <Text style={styles.labelTxt}>
+          <Text style={styles.labelhoverTxt}>*</Text>
+          Name
+        </Text>
         <View style={styles.SearchBar}>
           <TextInput
             style={styles.input}
@@ -114,7 +113,10 @@ const AddCustomer = ({
           />
         </View>
         <Seperator height={Display.setHeight(2)} />
-        <Text style={styles.labelTxt}>Phone Number</Text>
+        <Text style={styles.labelTxt}>
+          <Text style={styles.labelhoverTxt}>*</Text>
+          Phone Number
+        </Text>
         <View style={styles.SearchBar}>
           <TextInput
             style={styles.input}
@@ -186,6 +188,9 @@ const styles = StyleSheet.create({
     marginBottom: 5,
     fontFamily: FONTS.Poppins_500Medium,
     fontSize: 17,
+  },
+  labelhoverTxt: {
+    color: COLORS.primary,
   },
   SearchBar: {
     flexDirection: "row",

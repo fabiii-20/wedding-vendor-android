@@ -34,6 +34,7 @@ import transactionIcon from "../../assets/transactionIcon.png";
 
 import appIcon from "../../assets/appIcon.png";
 import applogo from "../../assets/applogo.png";
+import appHeaderlogo from "../../assets/appheaderIcon.png";
 
 import emptyListingImg from "../../assets/emptyListing.png";
 import deleteIllustrationImg from "../../assets/deleteIllustration.png";
@@ -74,4 +75,5 @@ export default {
   deleteIllustrationImg,
   appIcon,
   applogo,
+  appHeaderlogo,
 };
