@@ -96,6 +96,17 @@ const Profile = ({ navigation }) => {
         </TouchableOpacity>
         <TouchableOpacity
           style={Styles.buttonsCont}
+          onPress={() => navigation.navigate("Enquiries")}
+        >
+          <Image
+            style={Styles.buttonImg}
+            source={images.enquiryIcon}
+            resizeMode="contain"
+          />
+          <Text style={Styles.buttonTxt}>Enquiries</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={Styles.buttonsCont}
           onPress={() => navigation.navigate("MyTransactions")}
         >
           <Image

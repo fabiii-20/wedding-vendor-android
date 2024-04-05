@@ -79,3 +79,22 @@ export const months = [
   "November",
   "December",
 ];
+
+export const queryStatus = [
+  {
+    label: "Pending",
+    value: "Pending",
+  },
+  {
+    label: "Completed",
+    value: "Completed",
+  },
+  {
+    label: "Processing",
+    value: "Processing",
+  },
+  {
+    label: "Rejected",
+    value: "Rejected",
+  },
+];

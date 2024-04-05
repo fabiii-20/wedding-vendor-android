@@ -38,6 +38,7 @@ import appHeaderlogo from "../../assets/appheaderIcon.png";
 
 import emptyListingImg from "../../assets/emptyListing.png";
 import deleteIllustrationImg from "../../assets/deleteIllustration.png";
+import enquiryIcon from "../../assets/enquiryIcon.png";
 
 export default {
   ellipse,
@@ -76,4 +77,5 @@ export default {
   appIcon,
   applogo,
   appHeaderlogo,
+  enquiryIcon,
 };

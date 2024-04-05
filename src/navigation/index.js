@@ -69,6 +69,8 @@ import BookingReports from "../components/Home/BookingReport";
 import MyTransactions from "../components/Profiles/myTransactions";
 import ActivityLoader from "../components/Common/ActivityLoader";
 import { HeaderLeft } from "../components/Common/homeHeader";
+import Enquiries from "../components/Profiles/enquiries";
+import EnquiriesDetails from "../components/Enquiry/detailsEnquiries";
 
 MaterialIcons.loadFont();
 Ionicons.loadFont();
@@ -367,6 +369,32 @@ function MyTabs() {
               options={{
                 headerShown: true,
                 title: "Transactions",
+                headerTitleAlign: "center",
+                headerStyle: { elevation: 20 },
+                headerTitleStyle: {
+                  fontFamily: FONTS.Poppins_700Bold,
+                },
+              }}
+            />
+            <Stack.Screen
+              name="Enquiries"
+              component={Enquiries}
+              options={{
+                headerShown: true,
+                title: "Enquiries",
+                headerTitleAlign: "center",
+                headerStyle: { elevation: 20 },
+                headerTitleStyle: {
+                  fontFamily: FONTS.Poppins_700Bold,
+                },
+              }}
+            />
+            <Stack.Screen
+              name="EnquiryDetails"
+              component={EnquiriesDetails}
+              options={{
+                headerShown: true,
+                title: "Enquiry Details",
                 headerTitleAlign: "center",
                 headerStyle: { elevation: 20 },
                 headerTitleStyle: {

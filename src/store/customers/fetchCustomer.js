@@ -34,6 +34,7 @@ export const CustomerApiSlice = createSlice({
       .addCase(fetchCustomers.rejected, (state, action) => {
         state.Customer_loading = false;
         state.Customer_error = action.payload;
+        state.Customer_data = [];
       });
   },
 });
