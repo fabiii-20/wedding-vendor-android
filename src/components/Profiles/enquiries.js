@@ -25,6 +25,7 @@ import Generalstyles from "../../constants/Genstyles";
 import CardTransactions from "../Transactions/cardTransaction";
 import { fetchEnquiries } from "../../store/enquiries/fetchenquiries";
 import CardEnquiries from "../Enquiry/cardEnquiries";
+import { useFocusEffect } from "@react-navigation/native";
 
 const Enquiries = ({ navigation }) => {
   const dispatch = useDispatch();
@@ -36,9 +37,12 @@ const Enquiries = ({ navigation }) => {
     (state) => state.Enquiries
   );
 
-  useEffect(() => {
-    dispatch(fetchEnquiries({ page: 1, refreshing: true }));
-  }, []);
+  useFocusEffect(
+    useCallback(() => {
+      setPage(1);
+      dispatch(fetchEnquiries({ page: 1, refreshing: true }));
+    }, [])
+  );
 
   const renderItems = ({ item }) => {
     return (

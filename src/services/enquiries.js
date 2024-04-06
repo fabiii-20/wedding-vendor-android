@@ -7,7 +7,7 @@ EnquiryService.fetchenquiries = async (page) => {
 
   const { data } = await axiosInstance.get(url, {
     params: {
-      limit: 5,
+      limit: 6,
       page: page,
     },
   });

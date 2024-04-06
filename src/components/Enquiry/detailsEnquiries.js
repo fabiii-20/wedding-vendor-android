@@ -28,6 +28,7 @@ import { Dropdown } from "react-native-element-dropdown";
 import { queryStatus } from "../../constants/GeneralContants";
 import { updateEnquiriesStatus } from "../../store/enquiries/updateEnquiryStatus";
 import Toast, { useToast } from "react-native-toast-notifications";
+import { fetchEnquiries } from "../../store/enquiries/fetchenquiries";
 
 const EnquiriesDetails = ({
   route: {
@@ -47,11 +48,6 @@ const EnquiriesDetails = ({
   );
   const [isModalVisible, setModalVisible] = useState(false);
 
-  const [formData, setFormData] = useState({
-    status: "",
-    remarks: "",
-  });
-
   const {
     eventType,
     listingName,
@@ -63,6 +59,11 @@ const EnquiriesDetails = ({
     message,
     remarks,
   } = enquiriesDetails_data;
+
+  const [formData, setFormData] = useState({
+    status: "",
+    remarks: "",
+  });
 
   useEffect(() => {
     dispatch(fetchEnquiriesDetails(id));
@@ -78,6 +79,10 @@ const EnquiriesDetails = ({
         return "#F06F07";
       case "Confirmed":
         return "#14BF1B";
+
+      case "Completed":
+        return "#14BF1B";
+
       default:
         return "#FF1B1B";
     }

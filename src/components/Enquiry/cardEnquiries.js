@@ -18,6 +18,8 @@ const CardEnquiries = ({
     switch (status) {
       case "Pending":
         return { borderColor: "#F06F07", textColor: "#F06F07" };
+      case "Processing":
+        return { borderColor: "#F06F07", textColor: "#F06F07" };
       case "Rejected":
         return { borderColor: "#FF1B1B", textColor: "#FF1B1B" };
       default:
