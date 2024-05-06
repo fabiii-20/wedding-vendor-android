@@ -37,6 +37,8 @@ import updateBookingstatusApiSlice from "./bookings/updateBookingStatus";
 import EnquiriesApiSlice from "./enquiries/fetchenquiries";
 import EnquiriesDetailsApiSlice from "./enquiries/fetchEnquiresDetails";
 import updateEnquiriesStatus from "./enquiries/updateEnquiryStatus";
+import EnquiryFiltersreducer from "./enquiries/filterEnquiry";
+import createEnquiryApiSlice from "./enquiries/createEnquires";
 
 const appReducer = combineReducers({
   auth: authSlice,
@@ -77,6 +79,8 @@ const appReducer = combineReducers({
   Enquiries: EnquiriesApiSlice,
   EnquiriesDetails: EnquiriesDetailsApiSlice,
   updateEnquiries: updateEnquiriesStatus,
+  filterEnquires: EnquiryFiltersreducer,
+  createEnquiries: createEnquiryApiSlice,
 });
 
 const rootReducer = (state, action) => {

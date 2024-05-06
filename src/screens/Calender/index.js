@@ -141,8 +141,20 @@ const CalendarComponent = ({
     );
   };
 
-  const handleNext = () => {
-    if (checked || slotType === "Slot") {
+  const handleNext = async () => {
+    if (path === "enquiry") {
+      navigation.navigate("AddEnquiry", {
+        selectedItem:
+          slotType === "Slot"
+            ? {
+                date: selectedDates?.date,
+                intervals: selectedDates?.intervals[0],
+              }
+            : checked,
+        listingId: _id,
+        slotType: slotType,
+      });
+    } else if (checked || slotType === "Slot") {
       navigation.navigate("AddonsPage", {
         selectedItem:
           slotType === "Slot"

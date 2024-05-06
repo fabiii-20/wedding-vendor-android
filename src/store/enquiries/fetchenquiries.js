@@ -3,9 +3,9 @@ import EnquiryService from "../../services/enquiries";
 
 export const fetchEnquiries = createAsyncThunk(
   "enquiries/fetchenquiriesData",
-  async ({ page }, { rejectWithValue }) => {
+  async ({ page, filters }, { rejectWithValue }) => {
     try {
-      const data = await EnquiryService.fetchenquiries(page);
+      const data = await EnquiryService.fetchenquiries(page, filters);
       return data;
     } catch (error) {
       return rejectWithValue(error);

@@ -84,7 +84,7 @@
         android:usesCleartextTraffic="true" >
         <meta-data
             android:name="com.google.android.geo.API_KEY"
-            android:value="AIzaSyA5E_Q38Ywq_gHdL5ikMdSXVVec9VqNTHE" />
+            android:value="AIzaSyBucHHSLvAcbRq3CWGkRzzdYo7Da8hIzCQ" />
         <meta-data
             android:name="expo.modules.updates.ENABLED"
             android:value="false" />

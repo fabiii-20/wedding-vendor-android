@@ -117,14 +117,14 @@ const LoginWithID = () => {
 
       <Seperator height={Display.setHeight(2)} />
 
-      <TouchableOpacity
+      {/* <TouchableOpacity
         style={styles.LoginOTPCont}
         activeOpacity={0.7}
         onPress={() => navigation.navigate("LoginwithOTP")}
       >
         <Text style={styles.LoginOTPButton}>Login with OTP</Text>
       </TouchableOpacity>
-      <Seperator height={Display.setHeight(3)} />
+      <Seperator height={Display.setHeight(3)} /> */}
 
       <Pressable
         style={styles.signupCont}

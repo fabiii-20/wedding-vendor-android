@@ -166,7 +166,7 @@
 85-->D:\Riolabz project\eventplanner\android\app\src\main\AndroidManifest.xml:19:5-119
 86            android:name="com.google.android.geo.API_KEY"
 86-->D:\Riolabz project\eventplanner\android\app\src\main\AndroidManifest.xml:19:16-61
-87            android:value="AIzaSyA5E_Q38Ywq_gHdL5ikMdSXVVec9VqNTHE" />
+87            android:value="AIzaSyBucHHSLvAcbRq3CWGkRzzdYo7Da8hIzCQ" />
 87-->D:\Riolabz project\eventplanner\android\app\src\main\AndroidManifest.xml:19:62-117
 88        <meta-data
 88-->D:\Riolabz project\eventplanner\android\app\src\main\AndroidManifest.xml:20:5-83

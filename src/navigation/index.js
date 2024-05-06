@@ -71,6 +71,7 @@ import ActivityLoader from "../components/Common/ActivityLoader";
 import { HeaderLeft } from "../components/Common/homeHeader";
 import Enquiries from "../components/Profiles/enquiries";
 import EnquiriesDetails from "../components/Enquiry/detailsEnquiries";
+import AddEnquiries from "../components/Enquiry/addEnquiries";
 
 MaterialIcons.loadFont();
 Ionicons.loadFont();
@@ -395,6 +396,19 @@ function MyTabs() {
               options={{
                 headerShown: true,
                 title: "Enquiry Details",
+                headerTitleAlign: "center",
+                headerStyle: { elevation: 20 },
+                headerTitleStyle: {
+                  fontFamily: FONTS.Poppins_700Bold,
+                },
+              }}
+            />
+            <Stack.Screen
+              name="AddEnquiry"
+              component={AddEnquiries}
+              options={{
+                headerShown: true,
+                title: "Add Enquiry",
                 headerTitleAlign: "center",
                 headerStyle: { elevation: 20 },
                 headerTitleStyle: {

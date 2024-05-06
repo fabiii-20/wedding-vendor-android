@@ -38,7 +38,7 @@ const CardEnquiries = ({
         <Text style={styles.listingTxt}>
           {dayjs(date).format("h:mm A, D MMMM YYYY")}
         </Text>
-        <Text style={styles.listingTxt}>{slot}</Text>
+        <Text style={styles.listingTxt}>{`Slot: ${slot}`}</Text>
       </View>
       <View style={[styles.flexCont2]}>
         <Text
