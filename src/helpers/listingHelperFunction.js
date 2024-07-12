@@ -1,0 +1,42 @@
+export const generateListingFormData = (
+  name,
+  vendorId,
+  categoryId,
+  slotType,
+  daysWithIntervals,
+  description,
+  address,
+  price,
+  advanceAmount,
+  amenitiesNames,
+  images,
+  videos,
+  categoryQuestions,
+  longitude,
+  latitude,
+  addOns,
+  eventTypes
+) => {
+  return {
+    name,
+    vendorId,
+    categoryId,
+    slotType,
+    daysWithIntervals,
+    description,
+    address,
+    price,
+    advanceAmount,
+    amenitiesNames,
+    images,
+    videos,
+    categoryQuestions,
+    location: {
+      longitude,
+      latitude,
+      locationName: address,
+    },
+    addOns,
+    eventTypes,
+  };
+};

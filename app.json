@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "eventplanner",
+    "slug": "eventplanner",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FF6666"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.eventplanner.app",
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyBucHHSLvAcbRq3CWGkRzzdYo7Da8hIzCQ"
+        }
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "3c3d8990-7d6a-418c-9676-c259c6bc01e5"
+      }
+    }
+  }
+}
