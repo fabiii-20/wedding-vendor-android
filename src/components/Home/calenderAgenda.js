@@ -8,8 +8,8 @@ import {
   FlatList,
   RefreshControl,
   ActivityIndicator,
-  SafeAreaView,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { Entypo, Feather, Ionicons } from "@expo/vector-icons";
 import { Display, Seperator } from "../../util";
 import { COLORS, FONTS, images } from "../../constants";
